@@ -74,14 +74,6 @@ export default defineNuxtPlugin(() => {
               speakable: {
                 '@type': 'SpeakableSpecification',
                 cssSelector: ['h1', '.ms-hero-subtitle']
-              },
-              potentialAction: {
-                '@type': 'SearchAction',
-                target: {
-                  '@type': 'EntryPoint',
-                  urlTemplate: 'https://lex-bell.com/blog/?q={search_term_string}'
-                },
-                'query-input': 'required name=search_term_string'
               }
             },
             {
