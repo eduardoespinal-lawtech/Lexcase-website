@@ -28,7 +28,12 @@ export default defineNuxtPlugin(() => {
       ;(window as any).gtag = gtag
       gtag('js', new Date())
       gtag('config', googleTagId, {
-        send_page_view: true
+        send_page_view: false
+      })
+      gtag('event', 'page_view', {
+        page_path: window.location.pathname + window.location.search,
+        page_location: window.location.href,
+        page_title: document.title
       })
       if (googleAdsId) {
         gtag('config', googleAdsId)
@@ -93,4 +98,18 @@ export default defineNuxtPlugin(() => {
   if (consent.value?.analytics === true) {
     initAnalytics()
   }
+
+  // Registrar vistas de página en navegación SPA de Nuxt para GA4
+  const router = useRouter()
+  router.afterEach((to) => {
+    if (isInitialized && googleTagId && (window as any).gtag) {
+      nextTick(() => {
+        ;(window as any).gtag('event', 'page_view', {
+          page_path: to.fullPath,
+          page_location: window.location.href,
+          page_title: document.title
+        })
+      })
+    }
+  })
 })
