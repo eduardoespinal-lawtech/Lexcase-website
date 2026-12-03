@@ -5,6 +5,7 @@ export default defineNuxtPlugin(() => {
   const googleTagId = (config.public.googleTagId || '').trim()
   const googleAdsId = (config.public.googleAdsId || '').trim()
   const metaPixelId = (config.public.metaPixelId || '').trim()
+  const clarityId = (config.public.clarityId || '').trim()
 
   let isInitialized = false
 
@@ -57,6 +58,27 @@ export default defineNuxtPlugin(() => {
       if ((window as any).fbq) {
         ;(window as any).fbq('init', metaPixelId)
         ;(window as any).fbq('track', 'PageView')
+      }
+    }
+
+    // 3. Initialize Microsoft Clarity
+    if (clarityId && !document.getElementById('ms-clarity-script')) {
+      ;(function (c: any, l: any, a: any, r: any, i: any, t?: any, y?: any) {
+        c[a] =
+          c[a] ||
+          function () {
+            ;(c[a].q = c[a].q || []).push(arguments)
+          }
+        t = l.createElement(r)
+        t.async = 1
+        t.id = 'ms-clarity-script'
+        t.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(i)
+        y = l.getElementsByTagName(r)[0]
+        y.parentNode.insertBefore(t, y)
+      })(window, document, 'clarity', 'script', clarityId)
+
+      if ((window as any).clarity) {
+        ;(window as any).clarity('consent', true)
       }
     }
   }

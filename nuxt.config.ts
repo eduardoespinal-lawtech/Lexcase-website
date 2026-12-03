@@ -7,9 +7,10 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      googleTagId: process.env.NUXT_PUBLIC_GOOGLE_TAG_ID || '',
-      googleAdsId: process.env.NUXT_PUBLIC_GOOGLE_ADS_ID || '',
-      metaPixelId: process.env.NUXT_PUBLIC_META_PIXEL_ID || '',
+      googleTagId: process.env.NUXT_PUBLIC_GOOGLE_TAG_ID || 'G-RQJXEKR4QR',
+      googleAdsId: process.env.NUXT_PUBLIC_GOOGLE_ADS_ID || 'AW-11517925351',
+      metaPixelId: process.env.NUXT_PUBLIC_META_PIXEL_ID || '800461587753013',
+      clarityId: process.env.NUXT_PUBLIC_CLARITY_ID || 'znfq70ygqt',
       appleStoreUrl: process.env.NUXT_PUBLIC_APPLE_STORE_URL || 'https://apps.apple.com/do/app/lexbell-expedientes-legales/id6791787627?mt=12',
       microsoftStoreUrl: process.env.NUXT_PUBLIC_MICROSOFT_STORE_URL || 'https://apps.microsoft.com/detail/9NLZXP46J9G2'
     }
@@ -42,7 +43,7 @@ export default defineNuxtConfig({
         { 'http-equiv': 'Permissions-Policy', content: 'camera=(), microphone=(), geolocation=(), payment=()' },
         {
           'http-equiv': 'Content-Security-Policy',
-          content: "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com https://www.google.com https://www.google-analytics.com; connect-src 'self' https://date.nager.at https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.facebook.com; font-src 'self';"
+          content: "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com https://www.google.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com; connect-src 'self' https://date.nager.at https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.facebook.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com; font-src 'self';"
         },
         // Open Graph
         { property: 'og:type', content: 'website' },
@@ -151,7 +152,7 @@ export default defineNuxtConfig({
           'X-Content-Type-Options': 'nosniff',
           'Referrer-Policy': 'strict-origin-when-cross-origin',
           'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
-          'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com https://www.google.com https://www.google-analytics.com; connect-src 'self' https://date.nager.at https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.facebook.com; font-src 'self'; frame-ancestors 'none';"
+          'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com https://www.google.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com; connect-src 'self' https://date.nager.at https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.facebook.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com; font-src 'self'; frame-ancestors 'none';"
         }
       }
     }

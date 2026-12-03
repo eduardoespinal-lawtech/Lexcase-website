@@ -54,12 +54,23 @@ export const useAnalytics = () => {
       }
     }
 
-    // 3. Fallback dev logging
+    // 3. Microsoft Clarity event
+    if (typeof window !== 'undefined' && (window as any).clarity) {
+      try {
+        ;(window as any).clarity('set', 'last_download_platform', platform)
+        ;(window as any).clarity('event', `download_click_${platform}`)
+      } catch (err) {
+        console.warn('[Analytics] Clarity error:', err)
+      }
+    }
+
+    // 4. Fallback dev logging
     if (process.dev) {
       console.log(`[Analytics] Tracked download click for: ${storeName} (${platform})`, {
         storeUrl,
         hasGtag: typeof window !== 'undefined' && !!(window as any).gtag,
-        hasFbq: typeof window !== 'undefined' && !!(window as any).fbq
+        hasFbq: typeof window !== 'undefined' && !!(window as any).fbq,
+        hasClarity: typeof window !== 'undefined' && !!(window as any).clarity
       })
     }
   }
