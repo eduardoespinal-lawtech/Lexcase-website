@@ -400,7 +400,7 @@ const toggleFaq = (idx: number) => {
 /* === HERO SECTION === */
 .ms-hero-section {
   position: relative;
-  margin-top: -56px;
+  margin-top: -64px;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -408,7 +408,7 @@ const toggleFaq = (idx: number) => {
   background: linear-gradient(135deg, #e3e8f8 0%, #edf1fc 50%, #e1e7f6 100%);
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   overflow: hidden;
-  padding: calc(clamp(32px, 4vw, 48px) + 56px) 24px clamp(40px, 5vw, 64px);
+  padding: calc(clamp(32px, 4vw, 48px) + 64px) 24px clamp(40px, 5vw, 64px);
 }
 
 :root.dark .ms-hero-section {

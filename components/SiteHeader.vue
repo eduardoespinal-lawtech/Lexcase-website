@@ -176,10 +176,10 @@ const links = computed(() => [
   box-shadow: none;
 }
 .site-header-inner {
-  max-width: 1440px;
+  max-width: 1280px;
   margin: 0 auto;
-  height: 56px;
-  padding: 0 24px;
+  height: 64px;
+  padding: 0 clamp(24px, 4vw, 48px);
   display: flex;
   align-items: center;
   justify-content: space-between;
