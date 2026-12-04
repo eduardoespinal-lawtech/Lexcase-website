@@ -166,30 +166,6 @@ const tiles = computed(() => [
       </div>
     </section>
 
-    <!-- ========= SPOTLIGHT 6 · Privacidad por diseño ========= -->
-    <section class="section">
-      <div class="apple-wrap text-center">
-        <span class="module-eyebrow">{{ t('features.sp4Eyebrow') }}</span>
-        <h2 class="h-section mt-2">{{ t('features.sp4Title') }}</h2>
-        <p class="subtitle mt-5 mx-auto" style="max-width: 680px;">{{ t('features.sp4Body') }}</p>
-
-        <div class="privacy-stat-row">
-          <div class="privacy-stat">
-            <div class="privacy-stat-num">0</div>
-            <div class="privacy-stat-label">Trackers</div>
-          </div>
-          <div class="privacy-stat">
-            <div class="privacy-stat-num">0</div>
-            <div class="privacy-stat-label">{{ locale === 'es' ? 'Telemetría' : 'Telemetry' }}</div>
-          </div>
-          <div class="privacy-stat">
-            <div class="privacy-stat-num">100%</div>
-            <div class="privacy-stat-label">{{ locale === 'es' ? 'Privado y Local' : 'Private & Local' }}</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ========= TILES · Y todo lo demás ========= -->
     <section class="section section-gray">
       <div class="apple-wrap text-center">
@@ -286,30 +262,6 @@ const tiles = computed(() => [
   height: auto;
   display: block;
   border-radius: 12px;
-}
-
-/* === Stat row del spotlight de privacidad === */
-.privacy-stat-row {
-  margin-top: 48px;
-  display: inline-flex;
-  gap: 56px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.privacy-stat-num {
-  font-size: clamp(40px, 4.5vw, 56px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--text);
-  line-height: 1;
-}
-.privacy-stat-label {
-  margin-top: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
 }
 
 /* === Tiles minimalistas === */
