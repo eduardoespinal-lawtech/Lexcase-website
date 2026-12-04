@@ -27,7 +27,7 @@ useHead(() => ({
     <article class="apple-wrap prose-legal" style="max-width: 740px;">
       <p>{{ t('cookies.intro') }}</p>
 
-      <div class="my-6 p-4 rounded-xl bg-[var(--bg-section)] border border-[var(--border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="my-6 p-4 rounded-md bg-[var(--bg-section)] border border-[var(--border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <strong class="text-[var(--text)] text-[14px] block">{{ locale === 'es' ? 'Configuración de privacidad' : 'Privacy Preferences' }}</strong>
           <span class="text-[var(--text-muted)] text-[13px] block">{{ locale === 'es' ? 'Puedes revisar o modificar tus preferencias de cookies en cualquier momento.' : 'You can review or modify your cookie preferences at any time.' }}</span>
@@ -35,7 +35,7 @@ useHead(() => ({
         <button
           type="button"
           @click="openModal"
-          class="inline-flex items-center px-4 py-2 text-[13px] font-medium rounded-lg bg-[#0071E3] text-white hover:bg-[#005BB5] transition-colors whitespace-nowrap"
+          class="inline-flex items-center px-4 py-2 text-[13px] font-medium rounded bg-[#0071E3] text-white hover:bg-[#005BB5] transition-colors whitespace-nowrap"
         >
           {{ t('nav.manageCookies') }}
         </button>

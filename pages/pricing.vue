@@ -271,7 +271,7 @@ const pricingFaqs = computed(() => {
   position: relative;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 34px 28px;
   display: flex;
   flex-direction: column;
@@ -340,7 +340,7 @@ const pricingFaqs = computed(() => {
   align-items: center;
   justify-content: center;
   padding: 12px 20px;
-  border-radius: 10px;
+  border-radius: 5px;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -432,7 +432,7 @@ const pricingFaqs = computed(() => {
   text-align: center;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 6px;
   box-shadow: var(--shadow-card);
 }
 
@@ -481,7 +481,7 @@ const pricingFaqs = computed(() => {
 .faq-item {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 6px;
   overflow: hidden;
   transition: border-color 0.15s ease;
 }

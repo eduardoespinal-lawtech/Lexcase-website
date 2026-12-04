@@ -445,7 +445,7 @@ useHead(() => {
 .article-toc {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 18px 22px;
   margin-bottom: 36px;
 }
@@ -593,7 +593,7 @@ useHead(() => {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--bg-elevated);
   color: var(--icon-color);
   font-size: 12.5px;
@@ -610,7 +610,7 @@ useHead(() => {
 .share-icon-btn {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   display: inline-flex;
@@ -708,7 +708,7 @@ useHead(() => {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-left: 4px solid var(--accent);
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 18px 22px;
   margin: 2rem 0;
   font-size: 16px;
@@ -742,7 +742,7 @@ useHead(() => {
   text-decoration: none;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 5px;
   overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }

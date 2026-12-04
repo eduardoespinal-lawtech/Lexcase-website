@@ -78,7 +78,7 @@ useHead(() => {
 .contact-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 5px;
   padding: 32px 28px;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
@@ -97,7 +97,7 @@ useHead(() => {
 .contact-icon {
   width: 42px;
   height: 42px;
-  border-radius: 10px;
+  border-radius: 5px;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   color: var(--icon-color);

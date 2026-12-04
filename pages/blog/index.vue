@@ -212,7 +212,7 @@ function formatDate(iso: string) {
   text-decoration: none;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 5px;
   overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
@@ -345,7 +345,7 @@ function formatDate(iso: string) {
 .post-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 5px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -424,7 +424,7 @@ function formatDate(iso: string) {
 .blog-cta-box {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: clamp(28px, 4vw, 44px);
   display: grid;
   grid-template-columns: 1fr;

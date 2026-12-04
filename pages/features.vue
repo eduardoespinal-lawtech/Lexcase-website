@@ -238,7 +238,7 @@ const tiles = computed(() => [
 
 .apple-window-box {
   width: 100%;
-  border-radius: 12px;
+  border-radius: 6px;
   line-height: 0;
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.12),
@@ -259,7 +259,7 @@ const tiles = computed(() => [
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 /* === Tiles minimalistas === */
@@ -267,7 +267,7 @@ const tiles = computed(() => [
 .ft-tile-icon {
   width: 42px;
   height: 42px;
-  border-radius: 10px;
+  border-radius: 5px;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   color: var(--icon-color);

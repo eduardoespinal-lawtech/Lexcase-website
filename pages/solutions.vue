@@ -397,7 +397,7 @@ const solutions = computed<SolutionItem[]>(() => {
   width: 100%;
   aspect-ratio: 10 / 9;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 6px;
   display: block;
   box-shadow: var(--shadow-card);
 }
@@ -474,7 +474,7 @@ const solutions = computed<SolutionItem[]>(() => {
   font-weight: 600;
   color: #ffffff;
   background: var(--accent);
-  border-radius: 10px;
+  border-radius: 5px;
   text-decoration: none;
   transition: background 0.15s ease, transform 0.15s ease;
 }
@@ -493,7 +493,7 @@ const solutions = computed<SolutionItem[]>(() => {
   color: var(--text);
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 5px;
   text-decoration: none;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
@@ -514,7 +514,7 @@ const solutions = computed<SolutionItem[]>(() => {
   text-align: center;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 .cta-title {

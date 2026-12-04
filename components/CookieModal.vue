@@ -131,7 +131,7 @@ const handleSavePreferences = () => {
 
 .cookie-modal {
   background: var(--card-bg);
-  border-radius: 10px;
+  border-radius: 6px;
   max-width: 540px;
   width: 100%;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);

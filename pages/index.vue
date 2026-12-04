@@ -523,7 +523,7 @@ const toggleFaq = (idx: number) => {
   z-index: 1;
   width: 100%;
   max-width: 660px;
-  border-radius: 10px;
+  border-radius: 5px;
   overflow: hidden;
   background: var(--card-bg);
   border: 1px solid rgba(255, 255, 255, 0.8);
@@ -608,7 +608,7 @@ const toggleFaq = (idx: number) => {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border-radius: 12px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--card-bg);
   box-shadow: var(--shadow-card);
@@ -745,7 +745,7 @@ const toggleFaq = (idx: number) => {
 .faq-item {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 6px;
   overflow: hidden;
   transition: border-color 0.15s ease;
 }
@@ -898,7 +898,7 @@ const toggleFaq = (idx: number) => {
 
 .ms-studio-stage {
   position: relative;
-  border-radius: 12px;
+  border-radius: 6px;
   padding: clamp(24px, 3.5vw, 44px);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -914,7 +914,7 @@ const toggleFaq = (idx: number) => {
 
 .ms-3d-frame {
   position: relative;
-  border-radius: 12px;
+  border-radius: 6px;
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--card-bg);
@@ -967,7 +967,7 @@ const toggleFaq = (idx: number) => {
 .bento-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 5px;
   padding: 28px 28px 0;
   display: flex;
   flex-direction: column;
@@ -1013,7 +1013,7 @@ const toggleFaq = (idx: number) => {
 }
 
 .bento-media {
-  border-radius: 10px 10px 0 0;
+  border-radius: 5px 5px 0 0;
   padding: 20px 20px 0;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -1025,7 +1025,7 @@ const toggleFaq = (idx: number) => {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px 8px 0 0;
+  border-radius: 4px 4px 0 0;
   border: 1px solid var(--border);
   border-bottom: none;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
@@ -1044,7 +1044,7 @@ const toggleFaq = (idx: number) => {
   text-align: center;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: clamp(36px, 5vw, 56px) 24px;
 }
 

@@ -261,7 +261,7 @@ const faqs = computed(() => [
 }
 .table-container {
   overflow-x: auto;
-  border-radius: 10px;
+  border-radius: 5px;
   border: 1px solid var(--border);
   background: var(--card-bg);
   box-shadow: var(--shadow-card);
@@ -319,7 +319,7 @@ const faqs = computed(() => [
   background: var(--accent);
   color: #ffffff;
   padding: 2px 8px;
-  border-radius: 10px;
+  border-radius: 5px;
 }
 .td-feature {
   font-weight: 600;
@@ -351,14 +351,14 @@ const faqs = computed(() => [
 .benefit-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 5px;
   padding: 32px 24px;
   box-shadow: var(--shadow-card);
 }
 .benefit-icon {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
   color: var(--icon-color);
@@ -386,7 +386,7 @@ const faqs = computed(() => [
 .faq-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 5px;
   padding: 24px 28px;
 }
 .faq-q {

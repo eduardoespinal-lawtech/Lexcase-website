@@ -699,7 +699,7 @@ useHead(() => ({
 .calc-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 5px;
   padding: clamp(20px, 3.5vw, 28px);
   box-shadow: var(--shadow-card);
 }
@@ -710,7 +710,7 @@ useHead(() => ({
   grid-template-columns: repeat(3, 1fr);
   background: var(--bg-elevated);
   padding: 3px;
-  border-radius: 10px;
+  border-radius: 5px;
   margin-bottom: 22px;
 }
 
@@ -1077,7 +1077,7 @@ useHead(() => ({
   margin-top: 16px;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 5px;
   overflow-x: auto;
   max-height: 380px;
   overflow-y: auto;

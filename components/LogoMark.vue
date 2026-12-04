@@ -22,7 +22,7 @@ withDefaults(defineProps<{ light?: boolean; size?: number }>(), {
       <path d="M126 0 H464 V464 H360 V104 H126 Z" class="lexbell-mark-accent" />
     </svg>
     <svg
-      :height="Math.round(size * 0.8)"
+      :height="Math.round(size * 0.6)"
       viewBox="0 0 976 185"
       fill="currentColor"
       fill-rule="evenodd"
@@ -40,7 +40,7 @@ withDefaults(defineProps<{ light?: boolean; size?: number }>(), {
 .lexbell-wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   line-height: 1;
 }
 
@@ -52,6 +52,7 @@ withDefaults(defineProps<{ light?: boolean; size?: number }>(), {
 
 .lexbell-text-mark {
   width: auto;
+  opacity: 0.88;
 }
 
 .lexbell-mark-accent {
