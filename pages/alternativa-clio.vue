@@ -141,8 +141,7 @@ const faqs = computed(() => [
     <!-- HERO -->
     <section class="section">
       <div class="apple-wrap text-center">
-        <span class="eyebrow">{{ isEn ? 'SOFTWARE COMPARISON' : 'COMPARATIVA DE SOFTWARE JURÍDICO' }}</span>
-        <h1 class="h-display mt-2" style="text-wrap: balance;">
+        <h1 class="h-display" style="text-wrap: balance;">
           {{ isEn ? 'The Private, Offline Alternative to Clio' : 'La Alternativa Privada y Offline a Clio' }}
         </h1>
         <p class="subtitle mt-5 mx-auto" style="max-width: 720px; text-wrap: pretty;">

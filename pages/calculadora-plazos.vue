@@ -363,8 +363,7 @@ useHead(() => ({
     <!-- HERO SECTION (SOBER & BALANCED) -->
     <section class="calc-hero">
       <div class="apple-wrap text-center">
-        <span class="eyebrow">{{ isEn ? 'LEGAL PRACTICE' : 'PRÁCTICA PROCESAL' }}</span>
-        <h1 class="calc-title mt-2">
+        <h1 class="calc-title">
           {{ isEn ? 'Court Deadline Calculator' : 'Cómputo de Plazos Procesales' }}
         </h1>
         <p class="calc-subtitle mt-3 mx-auto">
@@ -663,7 +662,7 @@ useHead(() => ({
 
 /* HERO SECTION */
 .calc-hero {
-  padding: clamp(48px, 6vw, 68px) 24px 32px;
+  padding: clamp(52px, 6vw, 72px) 24px 32px;
   background: var(--bg);
 }
 

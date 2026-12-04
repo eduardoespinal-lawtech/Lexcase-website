@@ -160,8 +160,12 @@ p, .hero-p, .article-lead,
 
 /* === Section Layouts === */
 .section {
-  padding-top: clamp(80px, 9vw, 130px);
-  padding-bottom: clamp(80px, 9vw, 130px);
+  padding-top: clamp(64px, 7.5vw, 96px);
+  padding-bottom: clamp(64px, 7.5vw, 96px);
+}
+
+main > div > section.section:first-child {
+  padding-top: clamp(52px, 6vw, 72px);
 }
 
 .section-gray {

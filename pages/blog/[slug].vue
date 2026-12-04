@@ -351,7 +351,7 @@ useHead(() => {
       <div class="prose-legal article-content" v-html="postContentWithIds" />
 
       <!-- RELATED ARTICLES -->
-      <footer v-if="relatedPosts.length > 0" class="related-section pt-12 mt-12 border-t border-gray-200">
+      <footer v-if="relatedPosts.length > 0" class="related-section pt-12 mt-12 border-t border-[var(--border)]">
         <h3 class="related-heading">{{ isEn ? 'Recommended Articles' : 'Artículos recomendados' }}</h3>
         <div class="related-grid mt-6">
           <NuxtLink

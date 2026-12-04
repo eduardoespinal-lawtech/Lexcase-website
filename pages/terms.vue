@@ -53,7 +53,7 @@ useHead(() => ({
         </ul>
 
         <h2>5. Sincronización y encargo de tratamiento</h2>
-        <p>La sincronización con tu teléfono es opcional y forma parte de Lexbell Premium. Cuando la activas, tratamos por tu cuenta los datos personales que contienen tus expedientes. Esta cláusula constituye el acuerdo de encargo de tratamiento previsto en el artículo 28 del Reglamento General de Protección de Datos (RGPD) y en la Ley 172-13 de la República Dominicana, y se aplica mientras la sincronización esté activa:</p>
+        <p>La sincronización con tu teléfono es opcional y forma parte de Lexbell Pro. Cuando la activas, tratamos por tu cuenta los datos personales que contienen tus expedientes. Esta cláusula constituye el acuerdo de encargo de tratamiento previsto en el artículo 28 del Reglamento General de Protección de Datos (RGPD) y en la Ley 172-13 de la República Dominicana, y se aplica mientras la sincronización esté activa:</p>
         <ul>
           <li><strong>Objeto y fin:</strong> almacenar y transmitir tus datos entre tu equipo y tu teléfono. Nada más.</li>
           <li><strong>Instrucciones:</strong> tratamos los datos solo según tus instrucciones, que son las acciones que realizas en la Aplicación (generar clave, sincronizar, cerrar sesión). No los usamos para fines propios.</li>
@@ -99,7 +99,7 @@ useHead(() => ({
         <p>Estos Términos se rigen por las leyes de la <strong>República Dominicana</strong>, sin atender a sus principios sobre conflictos de leyes. Cualquier controversia derivada del uso de la Aplicación se someterá a los tribunales competentes del Distrito Nacional. Si resides en la Unión Europea, conservas la protección de las normas imperativas de tu país de residencia y el derecho a acudir a sus tribunales.</p>
 
         <h2>14. Suscripción y compras dentro de la app</h2>
-        <p>Lexbell puede usarse gratis hasta cierto límite de expedientes, y todas las funciones se prueban gratis durante 15 días desde la primera apertura. Después, las funciones ilimitadas se ofrecen mediante <strong>Lexbell Premium</strong>, una <strong>suscripción de renovación automática</strong>, mensual o anual, a tu elección.</p>
+        <p>Lexbell puede usarse gratis hasta cierto límite de expedientes, y todas las funciones se prueban gratis durante 15 días desde la primera apertura. Después, las funciones ilimitadas se ofrecen mediante <strong>Lexbell Pro</strong>, una <strong>suscripción de renovación automática</strong>, mensual o anual, a tu elección.</p>
         <ul>
           <li>El precio y la duración se muestran en la app antes de comprar y en la pantalla de compra de la App Store.</li>
           <li>El pago se carga a tu cuenta de Apple al confirmar la compra.</li>
@@ -139,7 +139,7 @@ useHead(() => ({
         </ul>
 
         <h2>5. Sync and data processing on your behalf</h2>
-        <p>Sync with your phone is optional and part of Lexbell Premium. When you turn it on, we process on your behalf the personal data contained in your cases. This clause is the data processing agreement required by Article 28 of the General Data Protection Regulation (GDPR) and by Law 172-13 of the Dominican Republic, and applies for as long as sync is on:</p>
+        <p>Sync with your phone is optional and part of Lexbell Pro. When you turn it on, we process on your behalf the personal data contained in your cases. This clause is the data processing agreement required by Article 28 of the General Data Protection Regulation (GDPR) and by Law 172-13 of the Dominican Republic, and applies for as long as sync is on:</p>
         <ul>
           <li><strong>Subject matter and purpose:</strong> storing and transmitting your data between your computer and your phone. Nothing else.</li>
           <li><strong>Instructions:</strong> we process the data only on your instructions, which are the actions you take in the App (generate key, sync, sign out). We do not use it for our own purposes.</li>
@@ -185,7 +185,7 @@ useHead(() => ({
         <p>These Terms are governed by the laws of the <strong>Dominican Republic</strong>, without regard to its conflict of laws principles. Any dispute arising from the use of the App will be submitted to the competent courts of the National District. If you reside in the European Union, you keep the protection of the mandatory rules of your country of residence and the right to bring proceedings before its courts.</p>
 
         <h2>14. Subscription and in-app purchases</h2>
-        <p>Lexbell can be used for free up to a certain number of cases, and every feature can be tried free for 15 days from the first launch. After that, unlimited features are offered through <strong>Lexbell Premium</strong>, an <strong>auto-renewable subscription</strong>, monthly or annual, at your choice.</p>
+        <p>Lexbell can be used for free up to a certain number of cases, and every feature can be tried free for 15 days from the first launch. After that, unlimited features are offered through <strong>Lexbell Pro</strong>, an <strong>auto-renewable subscription</strong>, monthly or annual, at your choice.</p>
         <ul>
           <li>The price and duration are shown in the app before purchase and on the App Store purchase screen.</li>
           <li>Payment is charged to your Apple account upon confirming the purchase.</li>

@@ -236,7 +236,6 @@ const solutions = computed<SolutionItem[]>(() => {
   <div class="solutions-page">
     <section class="solutions-hero">
       <div class="solutions-wrap">
-        <span class="eyebrow">{{ isEn ? 'SOLUTIONS' : 'SOLUCIONES' }}</span>
         <h1 class="solutions-hero-title">
           {{ isEn
             ? 'Built around the way you practice law'
@@ -340,7 +339,7 @@ const solutions = computed<SolutionItem[]>(() => {
 }
 
 .solutions-hero {
-  padding: clamp(56px, 7vw, 88px) 0 clamp(40px, 5vw, 56px);
+  padding: clamp(52px, 6vw, 72px) 0 clamp(36px, 4.5vw, 52px);
   text-align: center;
   background: var(--bg);
 }

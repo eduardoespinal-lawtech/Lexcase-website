@@ -46,8 +46,7 @@ const tiles = computed(() => [
     <!-- HERO -->
     <section class="section">
       <div class="apple-wrap text-center">
-        <span class="eyebrow">{{ locale === 'en' ? 'CORE CAPABILITIES' : 'CAPACIDADES DEL SISTEMA' }}</span>
-        <h1 class="h-display mt-2">{{ t('features.title') }}</h1>
+        <h1 class="h-display">{{ t('features.title') }}</h1>
         <p class="subtitle mt-5 mx-auto" style="max-width: 680px;">{{ t('features.subtitle') }}</p>
       </div>
     </section>
@@ -192,12 +191,11 @@ const tiles = computed(() => [
     <!-- ========= CTA FINAL DE DESCARGA ========= -->
     <section class="section">
       <div class="apple-wrap text-center">
-        <span class="eyebrow">{{ locale === 'en' ? 'TRY IT TODAY' : 'PRUÉBALO HOY' }}</span>
-        <h2 class="h-section mt-2">{{ locale === 'en' ? 'Download Lexbell for free' : 'Descarga Lexbell gratis ahora' }}</h2>
+        <h2 class="h-section">{{ locale === 'en' ? 'Download Lexbell for free' : 'Descarga Lexbell gratis ahora' }}</h2>
         <p class="subtitle mt-4 mx-auto" style="max-width: 560px;">
           {{ locale === 'en'
-            ? 'Start with up to 50 active cases on Mac or Windows. 100% local, offline, and without subscriptions.'
-            : 'Comienza con hasta 50 expedientes activos en Mac o Windows. 100% local, sin internet y sin suscripciones obligatorias.' }}
+            ? 'Start with up to 50 active cases on Mac or Windows. 100% local, offline, and no subscription required to start.'
+            : 'Comienza con hasta 50 expedientes activos en Mac o Windows. 100% local, sin internet y sin suscripción obligatoria para empezar.' }}
         </p>
         <div class="mt-8 flex justify-center">
           <AppDownload center />

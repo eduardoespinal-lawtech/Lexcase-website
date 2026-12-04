@@ -107,7 +107,6 @@ const pricingFaqs = computed(() => {
     <!-- Header Hero -->
     <section class="pricing-hero">
       <div class="pricing-wrap text-center max-w-3xl mx-auto">
-        <span class="eyebrow">{{ t('home.pricingEyebrow') }}</span>
         <h1 class="pricing-hero-title">{{ t('home.pricingTitle') }}</h1>
         <p class="pricing-hero-subtitle mt-4">
           {{ t('home.pricingSubtitle') }}
@@ -160,7 +159,6 @@ const pricingFaqs = computed(() => {
 
         <!-- CTA con botones oficiales de descarga -->
         <div id="descargar" class="pricing-download-card">
-          <span class="eyebrow">{{ locale === 'en' ? 'START FREE TODAY' : 'EMPIEZA GRATIS HOY' }}</span>
           <h2 class="pricing-download-title">
             {{ locale === 'en' ? 'Bring order to your legal practice today' : 'Pon orden en tu oficina legal hoy mismo' }}
           </h2>
@@ -183,7 +181,6 @@ const pricingFaqs = computed(() => {
     <section class="pricing-faq-section">
       <div class="pricing-wrap max-w-3xl mx-auto">
         <div class="text-center mb-10">
-          <span class="eyebrow">{{ t('nav.faq') }}</span>
           <h2 class="h-section">{{ locale === 'en' ? 'Frequently Asked Questions about Pricing' : 'Preguntas Frecuentes sobre Precios' }}</h2>
         </div>
 
@@ -228,7 +225,7 @@ const pricingFaqs = computed(() => {
 }
 
 .pricing-hero {
-  padding: clamp(60px, 9vw, 96px) 0 40px;
+  padding: clamp(52px, 6vw, 72px) 0 40px;
   background: var(--bg-section);
   border-bottom: 1px solid var(--border);
 }

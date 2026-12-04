@@ -55,10 +55,7 @@ function formatDate(iso: string) {
     <!-- HERO HEADER -->
     <section class="blog-hero-section">
       <div class="apple-wrap text-center">
-        <span class="eyebrow">
-          {{ isEn ? 'LEGALTECH & PRACTICE' : 'RECURSOS LEGALTECH' }}
-        </span>
-        <h1 class="blog-hero-title mt-2">{{ t('blog.title') }}</h1>
+        <h1 class="blog-hero-title">{{ t('blog.title') }}</h1>
         <p class="subtitle mt-3 mx-auto" style="max-width: 640px;">
           {{ t('blog.subtitle') }}
         </p>
@@ -197,7 +194,7 @@ function formatDate(iso: string) {
 }
 
 .blog-hero-section {
-  padding: clamp(36px, 5vw, 56px) 24px 28px;
+  padding: clamp(52px, 6vw, 72px) 24px 28px;
 }
 
 .blog-hero-title {

@@ -49,8 +49,7 @@ useHead(() => {
   <div class="faq-page">
     <section class="section">
       <div class="apple-wrap text-center">
-        <span class="eyebrow">{{ isEn ? 'FREQUENTLY ASKED QUESTIONS' : 'PREGUNTAS FRECUENTES' }}</span>
-        <h1 class="h-display mt-2">{{ t('faq.title') }}</h1>
+        <h1 class="h-display">{{ t('faq.title') }}</h1>
         <p class="subtitle mt-4 mx-auto" style="max-width: 680px;">{{ t('faq.subtitle') }}</p>
       </div>
     </section>

@@ -28,8 +28,7 @@ useHead(() => {
   <div class="support-page">
     <section class="section">
       <div class="apple-wrap text-center">
-        <span class="eyebrow">{{ locale === 'en' ? 'HELP CENTER & SUPPORT' : 'CENTRO DE ASISTENCIA Y AYUDA' }}</span>
-        <h1 class="h-display mt-2">{{ t('support.title') }}</h1>
+        <h1 class="h-display">{{ t('support.title') }}</h1>
         <p class="subtitle mt-4 mx-auto" style="max-width: 680px;">{{ t('support.subtitle') }}</p>
       </div>
     </section>

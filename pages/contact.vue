@@ -27,8 +27,7 @@ useHead(() => {
   <div class="contact-page">
     <section class="section">
       <div class="apple-wrap text-center">
-        <span class="eyebrow">{{ locale === 'en' ? 'DIRECT COMMUNICATION' : 'CANAL DE COMUNICACIÓN DIRECTA' }}</span>
-        <h1 class="h-display mt-2">{{ t('contact.title') }}</h1>
+        <h1 class="h-display">{{ t('contact.title') }}</h1>
         <p class="subtitle mt-4 mx-auto" style="max-width: 680px;">{{ t('contact.subtitle') }}</p>
       </div>
     </section>

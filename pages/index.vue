@@ -80,54 +80,7 @@ const comparisonRows = computed(() => [
   { title: t('home.cRow7Title'), lexbell: t('home.cRow7Lexbell'), cloud: t('home.cRow7Cloud'), manual: t('home.cRow7Manual'), manualType: 'partial' }
 ])
 
-const testimonials = computed(() => [
-  {
-    id: 1,
-    author: t('home.testimonial1Author'),
-    role: t('home.testimonial1Role'),
-    quote: t('home.testimonial1Quote'),
-    avatar: '/images/testimonials/marcos-valenzuela.webp'
-  },
-  {
-    id: 2,
-    author: t('home.testimonial2Author'),
-    role: t('home.testimonial2Role'),
-    quote: t('home.testimonial2Quote'),
-    avatar: '/images/testimonials/elena-santillan.webp'
-  },
-  {
-    id: 3,
-    author: t('home.testimonial3Author'),
-    role: t('home.testimonial3Role'),
-    quote: t('home.testimonial3Quote'),
-    avatar: '/images/testimonials/david-henriquez.webp'
-  },
-  {
-    id: 4,
-    author: t('home.testimonial4Author'),
-    role: t('home.testimonial4Role'),
-    quote: t('home.testimonial4Quote'),
-    avatar: '/images/testimonials/camila-rodriguez.webp'
-  },
-  {
-    id: 5,
-    author: t('home.testimonial5Author'),
-    role: t('home.testimonial5Role'),
-    quote: t('home.testimonial5Quote'),
-    avatar: '/images/testimonials/roberto-mendez.webp'
-  },
-  {
-    id: 6,
-    author: t('home.testimonial6Author'),
-    role: t('home.testimonial6Role'),
-    quote: t('home.testimonial6Quote'),
-    avatar: '/images/testimonials/sofia-peralta.webp'
-  }
-])
-
-useHead(() => {
-  const isEn = locale.value === 'en'
-  const title = isEn
+const title = isEn
     ? 'Lexbell: Legal Practice Management Software for Mac & Windows'
     : 'Lexbell: Software de Gestión de Casos para Abogados (Mac y Windows)'
   const desc = isEn
@@ -225,7 +178,6 @@ const toggleFaq = (idx: number) => {
     <section class="showcase-section" id="producto">
       <div class="apple-wrap">
         <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="eyebrow">{{ locale === 'en' ? 'INSIDE LEXBELL' : 'EXPLORA LA APP POR DENTRO' }}</span>
           <h2 class="h-section">{{ locale === 'en' ? 'Built for clarity, speed, and zero clutter' : 'Diseñada para trabajar con claridad y rapidez' }}</h2>
           <p class="subtitle mt-3">
             {{ locale === 'en'
@@ -329,7 +281,6 @@ const toggleFaq = (idx: number) => {
     <section class="section">
       <div class="apple-wrap compare-wrap">
         <div class="text-center max-w-2xl mx-auto mb-14">
-          <span class="eyebrow">{{ t('home.compareEyebrow') }}</span>
           <h2 class="h-section">{{ t('home.compareTitle') }}</h2>
           <p class="subtitle mt-3">{{ t('home.compareSubtitle') }}</p>
         </div>
@@ -384,43 +335,10 @@ const toggleFaq = (idx: number) => {
       </div>
     </section>
 
-    <!-- =================== 5. TESTIMONIOS =================== -->
-    <section class="section section-gray">
-      <div class="apple-wrap">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="eyebrow">{{ locale === 'en' ? 'TESTIMONIALS' : 'OPINIONES REALES' }}</span>
-          <h2 class="h-section">{{ locale === 'en' ? 'Trusted by independent legal professionals' : 'Lo que dicen profesionales que usan Lexbell' }}</h2>
-        </div>
-
-        <!-- Testimonios de profesionales reales -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div v-for="item in testimonials" :key="item.id" class="testimonial-card group">
-            <div class="testimonial-watermark" aria-hidden="true">“</div>
-            <p class="testimonial-quote">“{{ item.quote }}”</p>
-            <div class="testimonial-author">
-              <img
-                :src="item.avatar"
-                :alt="item.author"
-                class="testimonial-avatar"
-                width="44"
-                height="44"
-                loading="lazy"
-              />
-              <div class="testimonial-author-info">
-                <strong>{{ item.author }}</strong>
-                <span>{{ item.role }}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- =================== 5. PREGUNTAS FRECUENTES (Acordeón Notion) =================== -->
     <section class="section section-gray" id="faq">
       <div class="apple-wrap max-w-3xl">
         <div class="text-center mb-12">
-          <span class="eyebrow">{{ t('nav.faq') }}</span>
           <h2 class="h-section">{{ t('faq.title') }}</h2>
           <p class="subtitle mt-3">{{ t('faq.subtitle') }}</p>
         </div>
@@ -455,7 +373,6 @@ const toggleFaq = (idx: number) => {
     <section class="final-cta-section">
       <div class="apple-wrap">
         <div class="final-cta-box">
-          <span class="eyebrow">{{ locale === 'en' ? 'START FOR FREE' : 'EMPIEZA GRATIS HOY' }}</span>
           <h2 class="final-cta-title">
             {{ locale === 'en' ? 'Bring order to your legal practice today' : 'Pon orden en tu oficina legal hoy mismo' }}
           </h2>
@@ -814,96 +731,6 @@ const toggleFaq = (idx: number) => {
 .compare-badge.is-partial {
   background: rgba(245, 158, 11, 0.16);
   color: #f59e0b;
-}
-
-/* TESTIMONIOS */
-.testimonial-card {
-  position: relative;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 28px 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.testimonial-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(0, 102, 204, 0.3);
-  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.1);
-}
-
-.testimonial-watermark {
-  position: absolute;
-  top: 10px;
-  right: 18px;
-  font-family: Georgia, serif;
-  font-size: 84px;
-  line-height: 1;
-  color: var(--text);
-  opacity: 0.05;
-  pointer-events: none;
-  user-select: none;
-  font-weight: 700;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.testimonial-card:hover .testimonial-watermark {
-  opacity: 0.1;
-  transform: scale(1.05);
-}
-
-.testimonial-quote {
-  position: relative;
-  z-index: 1;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--text-muted);
-  margin: 0 0 20px;
-}
-
-.testimonial-author {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-top: 1px solid var(--border);
-  padding-top: 16px;
-}
-
-.testimonial-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  object-fit: cover;
-  flex-shrink: 0;
-  border: 1px solid var(--border);
-  background: var(--bg-elevated);
-}
-
-.testimonial-author-info {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.testimonial-author strong {
-  font-size: 13.5px;
-  color: var(--text);
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.testimonial-author span {
-  font-size: 12px;
-  color: var(--text-light);
-  margin-top: 2px;
-  line-height: 1.3;
 }
 
 /* FAQ ACORDEÓN */
