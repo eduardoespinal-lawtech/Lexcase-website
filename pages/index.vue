@@ -291,13 +291,8 @@ const toggleFaq = (idx: number) => {
           <table class="compare-table" :aria-label="locale === 'en' ? 'Comparison of Lexbell versus cloud software and spreadsheets' : 'Comparativa de Lexbell frente a la nube y hojas de cálculo'">
             <thead>
               <tr>
-                <th style="width: 21%;">{{ t('home.compareColFeature') }}</th>
-                <th class="lexbell-col" style="width: 31%;">
-                  <div class="lexbell-th-inner">
-                    <span class="lexbell-pill">{{ locale === 'en' ? 'Recommended' : 'Recomendado' }}</span>
-                    <span>{{ t('home.compareColLexbell') }}</span>
-                  </div>
-                </th>
+                <th style="width: 22%;">{{ t('home.compareColFeature') }}</th>
+                <th class="lexbell-col" style="width: 30%;">{{ t('home.compareColLexbell') }}</th>
                 <th style="width: 24%;">{{ t('home.compareColCloud') }}</th>
                 <th style="width: 24%;">{{ t('home.compareColManual') }}</th>
               </tr>
@@ -624,22 +619,23 @@ const toggleFaq = (idx: number) => {
 }
 
 .compare-table th {
-  padding: 18px 16px 16px;
+  padding: 16px 20px;
   text-align: left;
-  font-weight: 700;
-  font-size: 13.5px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -0.01em;
   background: var(--bg-subtle);
-  border-bottom: 1px solid var(--border);
-  color: var(--text);
-  vertical-align: bottom;
-}
-
-.compare-table td {
-  padding: 15px 16px;
   border-bottom: 1px solid var(--border);
   color: var(--text-muted);
   vertical-align: middle;
-  line-height: 1.45;
+}
+
+.compare-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  vertical-align: middle;
+  line-height: 1.5;
   transition: background-color 0.15s ease;
 }
 
@@ -648,7 +644,7 @@ const toggleFaq = (idx: number) => {
 }
 
 .compare-table tbody tr:hover td.lexbell-col {
-  background: var(--accent-soft);
+  background: var(--bg-elevated);
 }
 
 .compare-table tr:last-child td {
@@ -661,36 +657,18 @@ const toggleFaq = (idx: number) => {
 }
 
 .compare-table th.lexbell-col {
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-left: 1px solid var(--accent-border);
-  border-right: 1px solid var(--accent-border);
-  box-shadow: inset 0 3px 0 var(--accent);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-weight: 700;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  box-shadow: inset 0 2px 0 var(--text);
 }
 
 .compare-table td.lexbell-col {
   background: var(--bg-elevated);
-  border-left: 1px solid var(--accent-border);
-  border-right: 1px solid var(--accent-border);
-}
-
-.lexbell-th-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.lexbell-pill {
-  display: inline-block;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #0066cc;
-  color: #ffffff;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
 }
 
 .compare-cell {
@@ -706,33 +684,27 @@ const toggleFaq = (idx: number) => {
 
 .compare-badge {
   flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
-  border-radius: 999px;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .compare-badge svg {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
 }
 
 .compare-badge.is-check {
-  background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--text);
 }
 
-.compare-badge.is-cross {
-  background: rgba(239, 68, 68, 0.16);
-  color: #ef4444;
-}
-
+.compare-badge.is-cross,
 .compare-badge.is-partial {
-  background: rgba(245, 158, 11, 0.16);
-  color: #f59e0b;
+  color: var(--text-light);
+  opacity: 0.65;
 }
 
 /* FAQ ACORDEÓN */
