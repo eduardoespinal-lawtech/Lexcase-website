@@ -80,7 +80,9 @@ const comparisonRows = computed(() => [
   { title: t('home.cRow7Title'), lexbell: t('home.cRow7Lexbell'), cloud: t('home.cRow7Cloud'), manual: t('home.cRow7Manual'), manualType: 'partial' }
 ])
 
-const title = isEn
+useHead(() => {
+  const isEn = locale.value === 'en'
+  const title = isEn
     ? 'Lexbell: Legal Practice Management Software for Mac & Windows'
     : 'Lexbell: Software de Gestión de Casos para Abogados (Mac y Windows)'
   const desc = isEn
