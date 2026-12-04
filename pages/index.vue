@@ -661,20 +661,23 @@ const toggleFaq = (idx: number) => {
 }
 
 .h-section {
-  font-size: clamp(28px, 4.2vw, 40px);
-  font-weight: 800;
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 700;
   line-height: 1.18;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   color: var(--text);
   margin: 0;
+  text-wrap: balance;
 }
 
 .subtitle {
-  font-size: clamp(15px, 1.8vw, 17px);
+  font-size: clamp(17px, 1.75vw, 20px);
+  font-weight: 400;
   line-height: 1.55;
+  letter-spacing: -0.01em;
   color: var(--text-muted);
   margin: 0;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 /* TABLA COMPARATIVA */

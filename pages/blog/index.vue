@@ -201,10 +201,10 @@ function formatDate(iso: string) {
 }
 
 .blog-hero-title {
-  font-size: clamp(28px, 3.2vw, 40px);
-  line-height: 1.16;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--text);
   text-wrap: balance;
 }

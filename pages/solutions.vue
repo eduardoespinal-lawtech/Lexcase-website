@@ -346,21 +346,25 @@ const solutions = computed<SolutionItem[]>(() => {
 }
 
 .solutions-hero-title {
-  font-size: clamp(32px, 4vw, 46px);
+  font-size: clamp(34px, 4vw, 48px);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.12;
+  line-height: 1.15;
   color: var(--text);
   max-width: 740px;
   margin: 10px auto 16px;
+  text-wrap: balance;
 }
 
 .solutions-hero-subtitle {
-  font-size: clamp(16px, 1.8vw, 18px);
-  line-height: 1.6;
+  font-size: clamp(17px, 1.75vw, 20px);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
   color: var(--text-muted);
-  max-width: 620px;
+  max-width: 640px;
   margin: 0 auto;
+  text-wrap: pretty;
 }
 
 .solution-row {

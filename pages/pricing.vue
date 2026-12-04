@@ -234,18 +234,22 @@ const pricingFaqs = computed(() => {
 }
 
 .pricing-hero-title {
-  font-size: clamp(30px, 3.6vw, 42px);
-  font-weight: 800;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
   color: var(--text);
   margin-top: 10px;
+  text-wrap: balance;
 }
 
 .pricing-hero-subtitle {
-  font-size: clamp(16px, 2vw, 19px);
+  font-size: clamp(17px, 1.75vw, 20px);
+  font-weight: 400;
   line-height: 1.55;
+  letter-spacing: -0.01em;
   color: var(--text-muted);
+  text-wrap: pretty;
 }
 
 .pricing-cards-section {
