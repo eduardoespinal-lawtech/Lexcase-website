@@ -408,7 +408,7 @@ const toggleFaq = (idx: number) => {
   background: linear-gradient(135deg, #e3e8f8 0%, #edf1fc 50%, #e1e7f6 100%);
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   overflow: hidden;
-  padding: calc(clamp(32px, 4vw, 48px) + 64px) 24px clamp(40px, 5vw, 64px);
+  padding: calc(clamp(32px, 4vw, 48px) + 64px) clamp(24px, 4vw, 48px) clamp(40px, 5vw, 64px);
 }
 
 :root.dark .ms-hero-section {
@@ -423,12 +423,12 @@ const toggleFaq = (idx: number) => {
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
-  gap: clamp(40px, 5.5vw, 72px);
+  gap: clamp(32px, 4vw, 56px);
 }
 
 @media (min-width: 960px) {
   .ms-hero-inner {
-    grid-template-columns: 1.05fr 1.15fr;
+    grid-template-columns: 0.9fr 1.32fr;
   }
 }
 
@@ -441,13 +441,13 @@ const toggleFaq = (idx: number) => {
 
 .ms-hero-title {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(36px, 4.2vw, 50px);
+  font-size: clamp(36px, 4vw, 48px);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.14;
   letter-spacing: -0.03em;
   color: #1b1b1b;
   margin: 0 0 18px;
-  max-width: 580px;
+  max-width: 540px;
   text-wrap: balance;
   -webkit-font-smoothing: antialiased;
 }
