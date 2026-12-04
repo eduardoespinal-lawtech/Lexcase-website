@@ -178,7 +178,7 @@ const toggleFaq = (idx: number) => {
 
     <!-- =================== 1.5 PRODUCT SHOWCASE INTERACTIVO (MICROSOFT 365 STYLE) =================== -->
     <section class="showcase-section" id="producto">
-      <div class="apple-wrap">
+      <div class="showcase-wide-wrap">
         <div class="text-center max-w-2xl mx-auto mb-12">
           <h2 class="h-section">{{ locale === 'en' ? 'Built for clarity, speed, and zero clutter' : 'Diseñada para trabajar con claridad y rapidez' }}</h2>
           <p class="subtitle mt-3">
@@ -778,9 +778,15 @@ const toggleFaq = (idx: number) => {
 
 /* PRODUCT SHOWCASE (MICROSOFT 365 SPLIT + 3D STUDIO) */
 .showcase-section {
-  padding: clamp(56px, 7vw, 92px) 24px;
+  padding: clamp(56px, 7vw, 92px) clamp(20px, 3vw, 40px);
   background: var(--bg);
   border-bottom: 1px solid var(--border);
+}
+
+.showcase-wide-wrap {
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
 }
 
 .ms-showcase-split {
@@ -792,8 +798,8 @@ const toggleFaq = (idx: number) => {
 
 @media (min-width: 960px) {
   .ms-showcase-split {
-    grid-template-columns: 0.9fr 1.45fr;
-    gap: 44px;
+    grid-template-columns: 0.72fr 1.55fr;
+    gap: clamp(28px, 3.5vw, 48px);
   }
 }
 
