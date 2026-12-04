@@ -360,11 +360,11 @@ useHead(() => {
             :to="localePath('/blog/' + rel.slug + '/')"
             class="related-card group"
           >
-            <div class="related-card-thumb">
-              <img :src="rel.coverImage" :alt="isEn ? rel.title.en : rel.title.es" class="related-card-img" loading="lazy" />
-              <span class="related-thumb-badge">{{ isEn ? rel.category.en : rel.category.es }}</span>
-            </div>
             <div class="related-card-body">
+              <div class="related-card-meta">
+                <span class="related-cat-badge">{{ isEn ? rel.category.en : rel.category.es }}</span>
+                <span class="related-read-time">{{ isEn ? rel.readTime.en : rel.readTime.es }}</span>
+              </div>
               <h4 class="related-card-title group-hover:text-blue-600 transition-colors">
                 {{ isEn ? rel.title.en : rel.title.es }}
               </h4>
@@ -742,69 +742,60 @@ useHead(() => {
   text-decoration: none;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.05);
-  transition: all 0.25s ease;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .related-card:hover {
-  border-color: rgba(0, 102, 204, 0.35);
-  box-shadow: 0 16px 30px -8px rgba(0, 0, 0, 0.12);
-  transform: translateY(-3px);
+  border-color: var(--border-dark);
+  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.08);
+  transform: translateY(-2px);
 }
 
-.related-card-thumb {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--bg-elevated);
-}
-
-.related-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-  transition: transform 0.35s ease;
-}
-
-.related-card:hover .related-card-img {
-  transform: scale(1.04);
-}
-
-.related-thumb-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 999px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  z-index: 2;
+:root.dark .related-card:hover {
+  box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.45);
 }
 
 .related-card-body {
-  padding: 18px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-.related-card-title {
-  font-size: 15.5px;
-  line-height: 1.35;
-  font-weight: 600;
-  color: var(--text);
+.related-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   margin-bottom: 12px;
+}
+
+.related-cat-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.related-read-time {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.related-card-title {
+  font-size: 16.5px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin-bottom: 16px;
+  text-wrap: balance;
 }
 
 .related-read-more {
