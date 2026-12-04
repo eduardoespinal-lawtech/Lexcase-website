@@ -389,7 +389,7 @@ onMounted(() => {
     position: static;
     background: var(--card-bg);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 20px 22px;
   }
 }
@@ -443,12 +443,12 @@ onMounted(() => {
 .privacy-content {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: 12px;
   padding: 48px 56px;
   box-shadow: var(--shadow-card);
 }
 @media (max-width: 600px) {
-  .privacy-content { padding: 28px 22px; border-radius: 16px; }
+  .privacy-content { padding: 28px 22px; border-radius: 10px; }
 }
 .privacy-content h2 {
   scroll-margin-top: 80px;

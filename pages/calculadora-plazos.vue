@@ -699,7 +699,7 @@ useHead(() => ({
 .calc-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 10px;
   padding: clamp(20px, 3.5vw, 28px);
   box-shadow: var(--shadow-card);
 }

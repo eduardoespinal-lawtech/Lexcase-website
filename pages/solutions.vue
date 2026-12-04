@@ -397,7 +397,7 @@ const solutions = computed<SolutionItem[]>(() => {
   width: 100%;
   aspect-ratio: 10 / 9;
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: 12px;
   display: block;
   box-shadow: var(--shadow-card);
 }
@@ -514,7 +514,7 @@ const solutions = computed<SolutionItem[]>(() => {
   text-align: center;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: 12px;
 }
 
 .cta-title {

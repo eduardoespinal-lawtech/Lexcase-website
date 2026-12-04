@@ -521,7 +521,7 @@ const toggleFaq = (idx: number) => {
   z-index: 1;
   width: 100%;
   max-width: 660px;
-  border-radius: 16px;
+  border-radius: 10px;
   overflow: hidden;
   background: var(--card-bg);
   border: 1px solid rgba(255, 255, 255, 0.8);
@@ -606,7 +606,7 @@ const toggleFaq = (idx: number) => {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border-radius: 20px;
+  border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--card-bg);
   box-shadow: var(--shadow-card);
@@ -896,7 +896,7 @@ const toggleFaq = (idx: number) => {
 
 .ms-studio-stage {
   position: relative;
-  border-radius: 24px;
+  border-radius: 12px;
   padding: clamp(24px, 3.5vw, 44px);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -965,7 +965,7 @@ const toggleFaq = (idx: number) => {
 .bento-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 10px;
   padding: 28px 28px 0;
   display: flex;
   flex-direction: column;
@@ -1011,7 +1011,7 @@ const toggleFaq = (idx: number) => {
 }
 
 .bento-media {
-  border-radius: 14px 14px 0 0;
+  border-radius: 10px 10px 0 0;
   padding: 20px 20px 0;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -1042,7 +1042,7 @@ const toggleFaq = (idx: number) => {
   text-align: center;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: 12px;
   padding: clamp(36px, 5vw, 56px) 24px;
 }
 

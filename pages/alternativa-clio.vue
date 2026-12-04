@@ -261,7 +261,7 @@ const faqs = computed(() => [
 }
 .table-container {
   overflow-x: auto;
-  border-radius: 16px;
+  border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--card-bg);
   box-shadow: var(--shadow-card);
@@ -351,7 +351,7 @@ const faqs = computed(() => [
 .benefit-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 10px;
   padding: 32px 24px;
   box-shadow: var(--shadow-card);
 }
@@ -386,7 +386,7 @@ const faqs = computed(() => [
 .faq-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 10px;
   padding: 24px 28px;
 }
 .faq-q {

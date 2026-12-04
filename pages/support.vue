@@ -89,7 +89,7 @@ useHead(() => {
 .support-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 10px;
   padding: 32px 28px;
   display: flex;
   flex-direction: column;

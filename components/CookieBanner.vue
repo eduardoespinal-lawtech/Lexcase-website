@@ -70,7 +70,7 @@ const { isBannerVisible, acceptAll, rejectOptional, openModal } = useCookieConse
 
 .cookie-banner-inner {
   background: var(--card-bg);
-  border-radius: 16px;
+  border-radius: 10px;
   padding: 20px;
   box-shadow: var(--shadow-card);
   border: 1px solid var(--border);

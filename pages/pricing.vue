@@ -271,7 +271,7 @@ const pricingFaqs = computed(() => {
   position: relative;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 12px;
   padding: 34px 28px;
   display: flex;
   flex-direction: column;
@@ -432,7 +432,7 @@ const pricingFaqs = computed(() => {
   text-align: center;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 12px;
   box-shadow: var(--shadow-card);
 }
 

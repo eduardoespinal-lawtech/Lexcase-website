@@ -742,7 +742,7 @@ useHead(() => {
   text-decoration: none;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 10px;
   overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
