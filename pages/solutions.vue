@@ -249,12 +249,6 @@ const solutions = computed<SolutionItem[]>(() => {
             : 'Sea cual sea tu especialidad, Lexbell organiza tus casos directamente en tu computadora, sin necesidad de internet.'
           }}
         </p>
-
-        <nav class="solutions-anchors" :aria-label="isEn ? 'Practice areas' : 'Áreas de práctica'">
-          <a v-for="sol in solutions" :key="sol.id" :href="`#${sol.id}`" class="anchor-pill">
-            {{ sol.label }}
-          </a>
-        </nav>
       </div>
     </section>
 
@@ -367,34 +361,6 @@ const solutions = computed<SolutionItem[]>(() => {
   color: var(--text-muted);
   max-width: 620px;
   margin: 0 auto;
-}
-
-.solutions-anchors {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 32px;
-}
-
-.anchor-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 16px;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--text-muted);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  text-decoration: none;
-  transition: all 0.15s ease;
-}
-
-.anchor-pill:hover {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
 }
 
 .solution-row {
