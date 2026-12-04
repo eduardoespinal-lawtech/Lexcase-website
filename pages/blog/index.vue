@@ -27,32 +27,13 @@ useHead(() => {
 })
 
 const isEn = computed(() => locale.value === 'en')
-const selectedCategory = ref<string>('all')
-
-// Reset category filter if language toggles
-watch(() => locale.value, () => {
-  selectedCategory.value = 'all'
-})
-
-const categories = computed(() => {
-  const cats = Array.from(new Set(blogPosts.map((p) => (isEn.value ? p.category.en : p.category.es))))
-  return ['all', ...cats]
-})
-
-const filteredPosts = computed(() => {
-  if (selectedCategory.value === 'all') return blogPosts
-  return blogPosts.filter((p) => {
-    const cat = isEn.value ? p.category.en : p.category.es
-    return cat === selectedCategory.value
-  })
-})
 
 const featuredPost = computed<BlogPost | undefined>(() => {
-  return filteredPosts.value[0]
+  return blogPosts[0]
 })
 
 const otherPosts = computed<BlogPost[]>(() => {
-  return filteredPosts.value.slice(1)
+  return blogPosts.slice(1)
 })
 
 function formatDate(iso: string) {
@@ -72,7 +53,7 @@ function formatDate(iso: string) {
 <template>
   <div class="blog-index-page">
     <!-- HERO HEADER -->
-    <section class="section pb-8">
+    <section class="blog-hero-section">
       <div class="apple-wrap text-center">
         <span class="eyebrow">
           {{ isEn ? 'LEGALTECH & PRACTICE' : 'RECURSOS LEGALTECH' }}
@@ -81,19 +62,6 @@ function formatDate(iso: string) {
         <p class="subtitle mt-3 mx-auto" style="max-width: 640px;">
           {{ t('blog.subtitle') }}
         </p>
-
-        <!-- Category Filter Tabs -->
-        <div class="category-tabs mt-8">
-          <button
-            v-for="cat in categories"
-            :key="cat"
-            class="cat-pill"
-            :class="{ active: selectedCategory === cat }"
-            @click="selectedCategory = cat"
-          >
-            {{ cat === 'all' ? t('blog.allCategories') : cat }}
-          </button>
-        </div>
       </div>
     </section>
 
@@ -228,6 +196,10 @@ function formatDate(iso: string) {
   background: var(--bg);
 }
 
+.blog-hero-section {
+  padding: clamp(36px, 5vw, 56px) 24px 28px;
+}
+
 .blog-hero-title {
   font-size: clamp(28px, 3.2vw, 40px);
   line-height: 1.16;
@@ -235,41 +207,6 @@ function formatDate(iso: string) {
   letter-spacing: -0.025em;
   color: var(--text);
   text-wrap: balance;
-}
-
-.category-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.cat-pill {
-  padding: 8px 18px;
-  font-size: 13.5px;
-  font-weight: 500;
-  border-radius: 9999px;
-  background: var(--bg-elevated);
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-
-.cat-pill:hover {
-  border-color: var(--border-dark);
-  color: var(--text);
-}
-
-.cat-pill.active {
-  background: var(--brand-black);
-  color: var(--bg);
-  border-color: transparent;
-}
-
-/* Featured Card (Estilo Editorial con Portada Dividida) */
-.featured-card-wrapper {
-  background: var(--bg);
 }
 
 /* Featured Editorial Card (Big Tech Sin Imágenes) */
