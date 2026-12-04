@@ -242,22 +242,23 @@ const links = computed(() => [
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 9999px;
-  background: var(--bg-elevated);
+  border-radius: 6px;
+  background: transparent;
   border: 1px solid var(--border);
   color: var(--icon-color);
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .theme-toggle-btn:hover {
+  background: var(--bg-elevated);
   border-color: var(--border-dark);
-  transform: translateY(-1px);
 }
 .header-trial-btn {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 7px 18px;
+  height: 32px;
+  padding: 0 15px;
   background: var(--brand-black);
   color: var(--bg);
   border-radius: 6px;
@@ -265,12 +266,11 @@ const links = computed(() => [
   font-weight: 600;
   text-decoration: none;
   letter-spacing: -0.01em;
-  transition: background 0.15s ease, transform 0.1s ease;
+  transition: background 0.15s ease, opacity 0.15s ease;
   white-space: nowrap;
 }
 .header-trial-btn:hover {
   background: var(--brand-black-hover);
-  transform: translateY(-1px);
 }
 @media (min-width: 640px) {
   .header-trial-btn {

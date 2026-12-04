@@ -36,9 +36,10 @@ const switchLocalePath = useSwitchLocalePath()
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  background: var(--bg-elevated);
+  height: 32px;
+  background: transparent;
   border: 1px solid var(--border);
-  border-radius: 9999px;
+  border-radius: 6px;
   padding: 2px 3px 2px 7px;
   user-select: none;
 }
@@ -55,10 +56,10 @@ const switchLocalePath = useSwitchLocalePath()
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  height: 22px;
+  min-width: 26px;
+  height: 24px;
   padding: 0 6px;
-  border-radius: 9999px;
+  border-radius: 4px;
   font-size: 11.5px;
   font-weight: 500;
   color: var(--text-muted);
@@ -73,9 +74,9 @@ const switchLocalePath = useSwitchLocalePath()
 }
 
 .lang-pill-btn.is-active {
-  background: var(--card-bg);
+  background: var(--bg-elevated);
   color: var(--text);
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  border: 1px solid var(--border);
 }
 </style>
