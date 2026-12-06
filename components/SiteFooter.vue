@@ -50,7 +50,7 @@ const legalLinks = computed(() => [
         <!-- Columna de Marca -->
         <div class="footer-brand-col">
           <NuxtLink :to="localePath('index')" class="footer-brand-link" :aria-label="t('common.brand')">
-            <LogoMark :size="20" />
+            <LogoMark :size="44" icon-only />
           </NuxtLink>
         </div>
 
