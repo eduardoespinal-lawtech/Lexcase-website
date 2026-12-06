@@ -160,36 +160,13 @@ const pricingFaqs = computed(() => {
       </div>
     </section>
 
-    <!-- FAQ de Precios -->
+    <!-- FAQ de Precios (Estilo SAP) -->
     <section class="pricing-faq-section">
-      <div class="pricing-wrap max-w-3xl mx-auto">
-        <div class="text-center mb-10">
-          <h2 class="h-section">{{ locale === 'en' ? 'Frequently Asked Questions about Pricing' : 'Preguntas Frecuentes sobre Precios' }}</h2>
-        </div>
-
-        <div class="faq-accordion">
-          <div
-            v-for="(item, idx) in pricingFaqs"
-            :key="idx"
-            class="faq-item"
-            :class="{ 'is-open': openFaq === idx }"
-          >
-            <button
-              type="button"
-              class="faq-question-btn"
-              :aria-expanded="openFaq === idx"
-              @click="toggleFaq(idx)"
-            >
-              <span>{{ item.q }}</span>
-              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div v-show="openFaq === idx" class="faq-answer">
-              <p>{{ item.a }}</p>
-            </div>
-          </div>
-        </div>
+      <div class="pricing-wrap">
+        <SapFaqList
+          :title="locale === 'en' ? 'Frequently asked questions' : 'Preguntas frecuentes'"
+          :items="pricingFaqs"
+        />
       </div>
     </section>
   </div>

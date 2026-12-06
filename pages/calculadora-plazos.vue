@@ -618,37 +618,13 @@ useHead(() => ({
       </div>
     </section>
 
-    <!-- FAQ SECTION (NOTION ACCORDION) -->
+    <!-- FAQ SECTION (ESTILO SAP) -->
     <section class="calc-faq-section">
-      <div class="apple-wrap max-w-3xl mx-auto">
-        <div class="text-center mb-10">
-          <span class="eyebrow">{{ isEn ? 'PROCEDURAL CRITERIA' : 'CRITERIOS PROCESALES' }}</span>
-          <h2 class="h-section mt-2">{{ isEn ? 'Frequently Asked Questions about Deadlines' : 'Preguntas Frecuentes sobre Plazos' }}</h2>
-        </div>
-
-        <div class="faq-accordion">
-          <div
-            v-for="(item, idx) in faqs"
-            :key="idx"
-            class="faq-item"
-            :class="{ 'is-open': openFaq === idx }"
-          >
-            <button
-              type="button"
-              class="faq-question-btn"
-              :aria-expanded="openFaq === idx"
-              @click="toggleFaq(idx)"
-            >
-              <span>{{ item.q }}</span>
-              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div v-show="openFaq === idx" class="faq-answer">
-              <p>{{ item.a }}</p>
-            </div>
-          </div>
-        </div>
+      <div class="apple-wrap">
+        <SapFaqList
+          :title="isEn ? 'Frequently asked questions' : 'Preguntas frecuentes'"
+          :items="faqs"
+        />
       </div>
     </section>
   </div>
@@ -1146,7 +1122,7 @@ useHead(() => ({
 
 /* FAQ SECTION */
 .calc-faq-section {
-  padding: clamp(60px, 7vw, 84px) 24px;
+  padding: clamp(60px, 7vw, 84px) 0;
   background: var(--bg);
   border-top: 1px solid var(--border);
 }

@@ -54,31 +54,9 @@ useHead(() => {
       </div>
     </section>
 
-    <section class="section-tight" style="padding-bottom: 80px;">
-      <div class="apple-wrap" style="max-width: 820px;">
-        <div class="faq-list">
-          <div
-            v-for="(item, i) in items"
-            :key="i"
-            class="faq-item"
-            :class="{ 'is-open': open === i }"
-          >
-            <button
-              type="button"
-              class="faq-summary"
-              :aria-expanded="open === i"
-              @click="toggle(i)"
-            >
-              <span>{{ item.q }}</span>
-              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div v-show="open === i" class="faq-answer">
-              <p>{{ item.a }}</p>
-            </div>
-          </div>
-        </div>
+    <section class="section" style="padding-top: 48px; padding-bottom: 84px;">
+      <div class="apple-wrap">
+        <SapFaqList :items="items" />
       </div>
     </section>
   </div>

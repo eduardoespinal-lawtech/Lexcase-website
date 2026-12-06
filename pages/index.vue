@@ -368,43 +368,10 @@ const toggleFaq = (idx: number) => {
       </div>
     </section>
 
-    <!-- =================== 4. PREGUNTAS FRECUENTES (SPLIT 2 COLUMNAS) =================== -->
+    <!-- =================== 3. PREGUNTAS FRECUENTES (ESTILO SAP) =================== -->
     <section class="section" id="faq">
       <div class="apple-wrap">
-        <div class="faq-split-layout">
-          <div class="faq-split-intro">
-            <h2 class="h-section">{{ t('faq.title') }}</h2>
-            <p class="subtitle mt-3">{{ t('faq.subtitle') }}</p>
-            <NuxtLink :to="localePath('faq')" class="sap-chevron-link mt-5">
-              <span>{{ locale === 'en' ? 'View all questions' : 'Ver todas las preguntas' }}</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-            </NuxtLink>
-          </div>
-
-          <div class="faq-accordion">
-            <div
-              v-for="(item, idx) in faqs"
-              :key="idx"
-              class="faq-item"
-              :class="{ 'is-open': openFaq === idx }"
-            >
-              <button
-                type="button"
-                class="faq-question-btn"
-                :aria-expanded="openFaq === idx"
-                @click="toggleFaq(idx)"
-              >
-                <span>{{ item.q }}</span>
-                <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </button>
-              <div v-show="openFaq === idx" class="faq-answer">
-                <p>{{ item.a }}</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <SapFaqList :title="t('faq.title')" :items="faqs" />
       </div>
     </section>
   </div>
@@ -747,76 +714,6 @@ const toggleFaq = (idx: number) => {
 .compare-badge.is-partial {
   color: var(--text-light);
   opacity: 0.65;
-}
-
-/* FAQ SPLIT 2 COLUMNAS */
-.faq-split-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px;
-  align-items: start;
-}
-
-@media (min-width: 900px) {
-  .faq-split-layout {
-    grid-template-columns: 0.42fr 0.58fr;
-    gap: 64px;
-  }
-}
-
-.faq-accordion {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.faq-item {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-  transition: border-color 0.15s ease;
-}
-
-.faq-item.is-open {
-  border-color: var(--border-dark);
-}
-
-.faq-question-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 22px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  font-size: 15.5px;
-  font-weight: 600;
-  color: var(--text);
-  gap: 16px;
-}
-
-.faq-chevron {
-  transition: transform 0.2s ease;
-  flex-shrink: 0;
-  color: var(--icon-color);
-}
-
-.faq-item.is-open .faq-chevron {
-  transform: rotate(180deg);
-}
-
-.faq-answer {
-  padding: 0 22px 20px;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
-.faq-answer p {
-  margin: 0;
 }
 
 /* PRODUCT SHOWCASE (SAP EDITORIAL RAIL + CLEAN VISUAL STAGE) */
