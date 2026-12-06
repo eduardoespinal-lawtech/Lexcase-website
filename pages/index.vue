@@ -327,84 +327,6 @@ const toggleFaq = (idx: number) => {
           </div>
 
           <div class="ms-studio-stage">
-            <!-- Pieza superior derecha (7 de Lexbell en cristal ahumado 3D) -->
-            <svg
-              class="showcase-glass-mark showcase-glass-tr"
-              viewBox="158 -16 440 440"
-              fill="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="scGlassTrBody" x1="174" y1="0" x2="582" y2="408" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#3B5BDB" stop-opacity="0.82" />
-                  <stop offset="55%" stop-color="#5B35C2" stop-opacity="0.72" />
-                  <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.84" />
-                </linearGradient>
-                <linearGradient id="scGlassTrRim" x1="174" y1="0" x2="582" y2="408" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
-                  <stop offset="50%" stop-color="#C4B5FD" stop-opacity="0.65" />
-                  <stop offset="100%" stop-color="#E0E7FF" stop-opacity="0.9" />
-                </linearGradient>
-                <filter id="scGlassTrShadow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1E1B4B" flood-opacity="0.28" />
-                </filter>
-              </defs>
-              <path
-                d="M190,0 H566 A16,16 0 0 1 582,16 V392 A16,16 0 0 1 566,408 H476 A16,16 0 0 1 460,392 V138 A16,16 0 0 0 444,122 H190 A16,16 0 0 1 174,106 V16 A16,16 0 0 1 190,0 Z"
-                fill="url(#scGlassTrBody)"
-                stroke="url(#scGlassTrRim)"
-                stroke-width="14"
-                stroke-linejoin="round"
-                filter="url(#scGlassTrShadow)"
-              />
-              <path
-                d="M202,22 H554 A6,6 0 0 1 560,28 V380"
-                stroke="#FFFFFF"
-                stroke-opacity="0.62"
-                stroke-width="6"
-                stroke-linecap="round"
-              />
-            </svg>
-
-            <!-- Pieza inferior izquierda (L de Lexbell en cristal ahumado 3D) -->
-            <svg
-              class="showcase-glass-mark showcase-glass-bl"
-              viewBox="-16 106 492 492"
-              fill="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="scGlassBlBody" x1="0" y1="122" x2="460" y2="582" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#2B45B8" stop-opacity="0.80" />
-                  <stop offset="55%" stop-color="#6232C9" stop-opacity="0.70" />
-                  <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.86" />
-                </linearGradient>
-                <linearGradient id="scGlassBlRim" x1="0" y1="122" x2="460" y2="582" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
-                  <stop offset="50%" stop-color="#C4B5FD" stop-opacity="0.58" />
-                  <stop offset="100%" stop-color="#E0E7FF" stop-opacity="0.9" />
-                </linearGradient>
-                <filter id="scGlassBlShadow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1E1B4B" flood-opacity="0.28" />
-                </filter>
-              </defs>
-              <path
-                d="M16,122 H106 A16,16 0 0 1 122,138 V444 A16,16 0 0 0 138,460 H444 A16,16 0 0 1 460,476 V566 A16,16 0 0 1 444,582 H16 A16,16 0 0 1 0,566 V138 A16,16 0 0 1 16,122 Z"
-                fill="url(#scGlassBlBody)"
-                stroke="url(#scGlassBlRim)"
-                stroke-width="14"
-                stroke-linejoin="round"
-                filter="url(#scGlassBlShadow)"
-              />
-              <path
-                d="M24,148 V552 A6,6 0 0 0 30,558 H434"
-                stroke="#FFFFFF"
-                stroke-opacity="0.58"
-                stroke-width="6"
-                stroke-linecap="round"
-              />
-            </svg>
-
             <div class="ms-3d-frame">
               <img
                 :key="showcaseTabs[activeTab].id"
@@ -1114,44 +1036,6 @@ const toggleFaq = (idx: number) => {
 .ms-studio-stage {
   position: relative;
   width: 100%;
-}
-
-.showcase-glass-mark {
-  display: none;
-  position: absolute;
-  pointer-events: none;
-  user-select: none;
-  z-index: 3;
-  will-change: transform;
-}
-
-@media (min-width: 1024px) {
-  .showcase-glass-mark {
-    display: block;
-  }
-}
-
-.showcase-glass-tr {
-  top: -22px;
-  right: -20px;
-  width: 64px;
-  height: 64px;
-  animation: lexbellFloatA 7.2s ease-in-out infinite;
-}
-
-.showcase-glass-bl {
-  bottom: -22px;
-  left: -20px;
-  width: 60px;
-  height: 60px;
-  animation: lexbellFloatB 8.4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .showcase-glass-tr,
-  .showcase-glass-bl {
-    animation: none;
-  }
 }
 
 .ms-3d-frame {
