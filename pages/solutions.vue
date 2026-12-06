@@ -303,9 +303,9 @@ const solutions = computed<SolutionItem[]>(() => {
 }
 
 .solutions-wrap {
-  max-width: 1280px;
+  max-width: var(--sap-max-width);
   margin: 0 auto;
-  padding: 0 clamp(24px, 4vw, 48px);
+  padding: 0 var(--sap-gutter);
 }
 
 .solutions-hero {

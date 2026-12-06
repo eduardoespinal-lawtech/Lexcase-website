@@ -126,10 +126,10 @@ const links = computed(() => [
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 .site-header-inner {
-  max-width: 1280px;
+  max-width: var(--sap-max-width);
   margin: 0 auto;
   height: 64px;
-  padding: 0 clamp(24px, 4vw, 48px);
+  padding: 0 var(--sap-gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -239,9 +239,9 @@ const links = computed(() => [
   background: var(--bg-subtle);
 }
 .site-header-mobile-inner {
-  max-width: 1240px;
+  max-width: var(--sap-max-width);
   margin: 0 auto;
-  padding: 8px 22px 18px;
+  padding: 8px var(--sap-gutter) 18px;
   display: flex;
   flex-direction: column;
 }

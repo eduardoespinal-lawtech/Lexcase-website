@@ -184,9 +184,9 @@ const legalLinks = computed(() => [
 
 .site-footer-inner {
   position: relative;
-  max-width: 1280px;
+  max-width: var(--sap-max-width);
   margin: 0 auto;
-  padding: 56px clamp(24px, 4vw, 48px) 32px;
+  padding: 56px var(--sap-gutter) 32px;
 }
 
 .site-footer-top {
@@ -338,7 +338,7 @@ const legalLinks = computed(() => [
 .footer-top-btn {
   position: absolute;
   top: 44px;
-  right: clamp(16px, 3.2vw, 36px);
+  right: var(--sap-gutter);
   display: inline-flex;
   align-items: center;
   justify-content: center;

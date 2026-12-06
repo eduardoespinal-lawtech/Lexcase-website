@@ -438,9 +438,9 @@ const toggleFaq = (idx: number) => {
 
 .ms-hero-inner {
   width: 100%;
-  max-width: 1280px;
+  max-width: var(--sap-max-width);
   margin: 0 auto;
-  padding: 0 clamp(24px, 4vw, 48px);
+  padding: 0 var(--sap-gutter);
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
@@ -590,7 +590,7 @@ const toggleFaq = (idx: number) => {
 
 /* SECCIONES BASE */
 .section {
-  padding: clamp(60px, 8vw, 96px) 24px;
+  padding: clamp(60px, 8vw, 96px) 0;
 }
 
 .section-gray {
@@ -600,8 +600,10 @@ const toggleFaq = (idx: number) => {
 }
 
 .apple-wrap {
-  max-width: 1280px;
+  max-width: var(--sap-max-width);
   margin: 0 auto;
+  padding-left: var(--sap-gutter);
+  padding-right: var(--sap-gutter);
 }
 
 .eyebrow {
@@ -636,7 +638,7 @@ const toggleFaq = (idx: number) => {
 
 /* TABLA COMPARATIVA */
 .compare-wrap {
-  max-width: 1280px;
+  max-width: var(--sap-max-width);
 }
 
 .compare-table-wrap {
@@ -819,14 +821,15 @@ const toggleFaq = (idx: number) => {
 
 /* PRODUCT SHOWCASE (SAP EDITORIAL RAIL + CLEAN VISUAL STAGE) */
 .showcase-section {
-  padding: clamp(64px, 7.5vw, 96px) clamp(24px, 4vw, 48px);
+  padding: clamp(64px, 7.5vw, 96px) 0;
   background: var(--bg);
 }
 
 .showcase-wide-wrap {
   width: 100%;
-  max-width: 1280px;
+  max-width: var(--sap-max-width);
   margin: 0 auto;
+  padding: 0 var(--sap-gutter);
 }
 
 .ms-showcase-split {
