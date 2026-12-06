@@ -16,10 +16,10 @@ useHead(() => ({
 </script>
 
 <template>
-  <section class="section">
+  <section class="sap-page-hero mb-10">
     <div class="apple-wrap text-center">
-      <h1 class="h-page">{{ t('cookies.title') }}</h1>
-      <p class="mt-4 text-smoke text-[14px]">{{ t('cookies.updated') }}</p>
+      <h1 class="h-display">{{ t('cookies.title') }}</h1>
+      <p class="mt-3 text-[14px] opacity-85">{{ t('cookies.updated') }}</p>
     </div>
   </section>
 

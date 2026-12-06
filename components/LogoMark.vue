@@ -48,8 +48,4 @@ withDefaults(defineProps<{ light?: boolean; size?: number }>(), {
 .lexbell-mark-accent {
   fill: #2260C4;
 }
-
-:root.dark .lexbell-mark-accent {
-  fill: #3b82f6;
-}
 </style>

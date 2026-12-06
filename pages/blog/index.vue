@@ -222,10 +222,6 @@ function formatDate(iso: string) {
   border-color: var(--border-dark);
 }
 
-:root.dark .featured-card:hover {
-  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.45);
-}
-
 .featured-pill {
   background: #0066cc;
   color: #ffffff;
@@ -353,10 +349,6 @@ function formatDate(iso: string) {
 
 .post-card:hover {
   border-color: var(--border-dark);
-}
-
-:root.dark .post-card:hover {
-  box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.45);
 }
 
 .post-card-inner {

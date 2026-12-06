@@ -15,10 +15,10 @@ useHead(() => ({
 </script>
 
 <template>
-  <section class="section">
+  <section class="sap-page-hero mb-10">
     <div class="apple-wrap text-center">
-      <h1 class="h-page">{{ t('terms.title') }}</h1>
-      <p class="mt-4 text-smoke text-[14px]">{{ t('terms.updated') }}</p>
+      <h1 class="h-display">{{ t('terms.title') }}</h1>
+      <p class="mt-3 text-[14px] opacity-85">{{ t('terms.updated') }}</p>
     </div>
   </section>
 

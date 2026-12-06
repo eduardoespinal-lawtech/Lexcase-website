@@ -81,12 +81,11 @@ onMounted(() => {
 
 <template>
   <!-- Hero -->
-  <section class="section">
+  <section class="sap-page-hero">
     <div class="apple-wrap text-center">
-      <span class="eyebrow">Legal</span>
-      <h1 class="h-page mt-2">{{ t('privacy.title') }}</h1>
-      <p class="mt-4 text-smoke text-[13px] uppercase tracking-widest font-semibold">{{ t('privacy.updated') }}</p>
-      <p class="subtitle mt-7 mx-auto" style="max-width: 720px;">{{ t('privacy.intro') }}</p>
+      <h1 class="h-display">{{ t('privacy.title') }}</h1>
+      <p class="mt-3 text-[13px] uppercase tracking-widest font-semibold opacity-80">{{ t('privacy.updated') }}</p>
+      <p class="subtitle mt-5 mx-auto" style="max-width: 720px;">{{ t('privacy.intro') }}</p>
     </div>
   </section>
 

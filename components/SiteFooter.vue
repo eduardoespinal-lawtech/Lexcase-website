@@ -1,9 +1,15 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { openModal } = useCookieConsent()
 
 const year = new Date().getFullYear()
+
+const scrollToTop = () => {
+  if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+}
 
 const productLinks = computed(() => [
   { to: localePath('features'), label: t('nav.features') },
@@ -106,11 +112,22 @@ const legalLinks = computed(() => [
 
       <hr class="footer-divider" />
 
-      <!-- Sub-Footer: Copyright -->
+      <!-- Sub-Footer: Copyright + Back to top -->
       <div class="site-footer-bottom">
         <div class="footer-copyright">
           © {{ year }} Lexbell Technologies. {{ t('footer.rights') }}
         </div>
+        <button
+          type="button"
+          class="footer-top-btn"
+          :aria-label="locale === 'en' ? 'Back to top' : 'Volver arriba'"
+          @click="scrollToTop"
+        >
+          <span>{{ locale === 'en' ? 'Back to top' : 'Volver arriba' }}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6" />
+          </svg>
+        </button>
       </div>
     </div>
   </footer>
@@ -118,7 +135,7 @@ const legalLinks = computed(() => [
 
 <style scoped>
 .site-footer {
-  background: var(--bg-subtle);
+  background: var(--bg-elevated);
   color: var(--text-muted);
   font-size: 13.5px;
   line-height: 1.5;
@@ -239,5 +256,25 @@ const legalLinks = computed(() => [
   gap: 16px;
   font-size: 12.5px;
   color: var(--text-light);
+}
+
+.footer-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.footer-top-btn:hover {
+  color: var(--accent);
+  border-color: var(--border-dark);
 }
 </style>

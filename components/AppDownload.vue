@@ -123,10 +123,16 @@ const msBadgeSrc = computed(() => {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   text-decoration: none;
   line-height: 0;
   user-select: none;
   cursor: pointer;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+.store-badge-link:hover {
+  opacity: 0.92;
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 .store-badge-img {

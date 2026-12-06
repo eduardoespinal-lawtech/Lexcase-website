@@ -130,9 +130,6 @@ const links = computed(() => [
 .site-header.is-scrolled {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
-:root.dark .site-header.is-scrolled {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-}
 .site-header-inner {
   max-width: 1280px;
   margin: 0 auto;
@@ -200,18 +197,18 @@ const links = computed(() => [
   justify-content: center;
   height: 32px;
   padding: 0 15px;
-  background: var(--brand-black);
-  color: var(--bg);
+  background: var(--accent);
+  color: #ffffff;
   border-radius: 6px;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   letter-spacing: -0.01em;
-  transition: background 0.15s ease, opacity 0.15s ease;
+  transition: background-color 0.15s ease;
   white-space: nowrap;
 }
 .header-trial-btn:hover {
-  background: var(--brand-black-hover);
+  background: var(--accent-hover);
 }
 @media (min-width: 640px) {
   .header-trial-btn {
@@ -257,8 +254,8 @@ const links = computed(() => [
   justify-content: center;
   margin-top: 14px;
   padding: 11px 16px;
-  background: var(--brand-black);
-  color: var(--bg);
+  background: var(--accent);
+  color: #ffffff;
   border-radius: 6px;
   font-size: 14px;
   font-weight: 600;
