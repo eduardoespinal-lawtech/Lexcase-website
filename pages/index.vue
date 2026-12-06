@@ -521,7 +521,7 @@ const toggleFaq = (idx: number) => {
 }
 
 .apple-wrap {
-  max-width: 1120px;
+  max-width: 1280px;
   margin: 0 auto;
 }
 
@@ -557,7 +557,7 @@ const toggleFaq = (idx: number) => {
 
 /* TABLA COMPARATIVA */
 .compare-wrap {
-  max-width: 1340px;
+  max-width: 1280px;
 }
 
 .compare-table-wrap {
@@ -734,14 +734,14 @@ const toggleFaq = (idx: number) => {
 
 /* PRODUCT SHOWCASE (MICROSOFT 365 SPLIT + 3D STUDIO) */
 .showcase-section {
-  padding: clamp(56px, 7vw, 92px) clamp(20px, 3vw, 40px);
+  padding: clamp(56px, 7vw, 88px) clamp(24px, 4vw, 48px);
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
 .showcase-wide-wrap {
   width: 100%;
-  max-width: 1680px;
+  max-width: 1280px;
   margin: 0 auto;
 }
 

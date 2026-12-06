@@ -145,7 +145,7 @@ const legalLinks = computed(() => [
 .site-footer-inner {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 56px 24px 32px;
+  padding: 56px clamp(24px, 4vw, 48px) 32px;
 }
 
 .site-footer-top {

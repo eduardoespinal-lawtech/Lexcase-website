@@ -281,28 +281,30 @@ const pricingFaqs = computed(() => {
 }
 
 .pricing-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+  border-color: var(--border-dark);
 }
 
 .pricing-card.is-featured {
-  background: linear-gradient(180deg, var(--accent-soft) 0%, var(--card-bg) 42%);
-  border: 1.5px solid var(--accent);
-  box-shadow: 0 16px 40px rgba(0, 102, 204, 0.16);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 3px 0 var(--accent);
 }
 
 .pricing-card.is-featured:hover {
-  box-shadow: 0 20px 44px rgba(0, 102, 204, 0.22);
+  border-color: var(--border-dark);
 }
 
 .pricing-badge {
   position: absolute;
   top: -12px;
   left: 28px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   background: var(--accent);
   color: #ffffff;
 }

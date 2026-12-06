@@ -222,8 +222,8 @@ const tiles = computed(() => [
 .type-pill {
   display: inline-flex;
   align-items: center;
-  padding: 6px 14px;
-  border-radius: 999px;
+  padding: 5px 12px;
+  border-radius: 4px;
   background: var(--card-bg);
   border: 1px solid var(--border);
   font-size: 13px;
