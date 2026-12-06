@@ -163,17 +163,17 @@ const toggleFaq = (idx: number) => {
           <!-- Pieza superior derecha (7 de Lexbell en cristal 3D traslúcido) -->
           <svg
             class="hero-glass-mark hero-glass-mark-tr"
-            viewBox="158 -16 440 440"
+            viewBox="146 -16 470 520"
             fill="none"
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="glassBodyTr" x1="174" y1="0" x2="582" y2="408" gradientUnits="userSpaceOnUse">
+              <linearGradient id="glassBodyTr" x1="162" y1="0" x2="600" y2="488" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52" />
                 <stop offset="48%" stop-color="#D8C4FF" stop-opacity="0.22" />
                 <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.34" />
               </linearGradient>
-              <linearGradient id="glassRimTr" x1="174" y1="0" x2="582" y2="408" gradientUnits="userSpaceOnUse">
+              <linearGradient id="glassRimTr" x1="162" y1="0" x2="600" y2="488" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
                 <stop offset="50%" stop-color="#E9D5FF" stop-opacity="0.55" />
                 <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.88" />
@@ -184,7 +184,7 @@ const toggleFaq = (idx: number) => {
               </filter>
             </defs>
             <path
-              d="M190,0 H566 A16,16 0 0 1 582,16 V392 A16,16 0 0 1 566,408 H476 A16,16 0 0 1 460,392 V138 A16,16 0 0 0 444,122 H190 A16,16 0 0 1 174,106 V16 A16,16 0 0 1 190,0 Z"
+              d="M190,0 H572 A28,28 0 0 1 600,28 V460 A28,28 0 0 1 572,488 H476 A28,28 0 0 1 448,460 V172 A20,20 0 0 0 428,152 H190 A28,28 0 0 1 162,124 V28 A28,28 0 0 1 190,0 Z"
               fill="url(#glassBodyTr)"
               stroke="url(#glassRimTr)"
               stroke-width="14"
@@ -192,7 +192,7 @@ const toggleFaq = (idx: number) => {
               filter="url(#glassGlowTr)"
             />
             <path
-              d="M202,22 H554 A6,6 0 0 1 560,28 V380"
+              d="M202,24 H564 A12,12 0 0 1 576,36 V452"
               stroke="#FFFFFF"
               stroke-opacity="0.72"
               stroke-width="6"
@@ -203,17 +203,17 @@ const toggleFaq = (idx: number) => {
           <!-- Pieza inferior izquierda (L de Lexbell en cristal 3D traslúcido) -->
           <svg
             class="hero-glass-mark hero-glass-mark-bl"
-            viewBox="-16 106 492 492"
+            viewBox="-16 96 470 520"
             fill="none"
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="glassBodyBl" x1="0" y1="122" x2="460" y2="582" gradientUnits="userSpaceOnUse">
+              <linearGradient id="glassBodyBl" x1="0" y1="112" x2="438" y2="600" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46" />
                 <stop offset="52%" stop-color="#C4B5FD" stop-opacity="0.18" />
                 <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.38" />
               </linearGradient>
-              <linearGradient id="glassRimBl" x1="0" y1="122" x2="460" y2="582" gradientUnits="userSpaceOnUse">
+              <linearGradient id="glassRimBl" x1="0" y1="112" x2="438" y2="600" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
                 <stop offset="50%" stop-color="#DDD6FE" stop-opacity="0.48" />
                 <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.90" />
@@ -224,7 +224,7 @@ const toggleFaq = (idx: number) => {
               </filter>
             </defs>
             <path
-              d="M16,122 H106 A16,16 0 0 1 122,138 V444 A16,16 0 0 0 138,460 H444 A16,16 0 0 1 460,476 V566 A16,16 0 0 1 444,582 H16 A16,16 0 0 1 0,566 V138 A16,16 0 0 1 16,122 Z"
+              d="M28,112 H124 A28,28 0 0 1 152,140 V428 A20,20 0 0 0 172,448 H410 A28,28 0 0 1 438,476 V572 A28,28 0 0 1 410,600 H28 A28,28 0 0 1 0,572 V140 A28,28 0 0 1 28,112 Z"
               fill="url(#glassBodyBl)"
               stroke="url(#glassRimBl)"
               stroke-width="14"
@@ -232,7 +232,7 @@ const toggleFaq = (idx: number) => {
               filter="url(#glassGlowBl)"
             />
             <path
-              d="M24,148 V552 A6,6 0 0 0 30,558 H434"
+              d="M24,148 V564 A12,12 0 0 0 36,576 H402"
               stroke="#FFFFFF"
               stroke-opacity="0.68"
               stroke-width="6"

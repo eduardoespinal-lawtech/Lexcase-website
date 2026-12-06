@@ -42,13 +42,13 @@ export default defineNuxtConfig({
         // Open Graph
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'Lexbell' },
-        { property: 'og:image', content: 'https://lex-bell.com/og-image.png?v=6' },
+        { property: 'og:image', content: 'https://lex-bell.com/og-image.png?v=7' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
         { property: 'og:image:type', content: 'image/png' },
         // Twitter Card
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:image', content: 'https://lex-bell.com/og-image.png?v=6' }
+        { name: 'twitter:image', content: 'https://lex-bell.com/og-image.png?v=7' }
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
@@ -57,12 +57,12 @@ export default defineNuxtConfig({
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
         },
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=6' },
-        { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/icon.png?v=6' },
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=6', sizes: 'any' },
-        { rel: 'mask-icon', href: '/favicon.svg?v=6', color: '#2260C4' },
-        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=6' },
-        { rel: 'manifest', href: '/site.webmanifest?v=6' }
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=7' },
+        { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/icon.png?v=7' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=7', sizes: 'any' },
+        { rel: 'mask-icon', href: '/favicon.svg?v=7', color: '#1664D4' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=7' },
+        { rel: 'manifest', href: '/site.webmanifest?v=7' }
       ]
     }
   },

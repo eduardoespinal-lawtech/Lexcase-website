@@ -14,13 +14,13 @@ withDefaults(defineProps<{ light?: boolean; size?: number; iconOnly?: boolean }>
     <svg
       :width="size"
       :height="size"
-      viewBox="0 0 582 582"
+      viewBox="0 0 600 600"
       fill="none"
       aria-hidden="true"
       class="lexbell-icon-mark"
     >
-      <path d="M16,122 H106 A16,16 0 0 1 122,138 V444 A16,16 0 0 0 138,460 H444 A16,16 0 0 1 460,476 V566 A16,16 0 0 1 444,582 H16 A16,16 0 0 1 0,566 V138 A16,16 0 0 1 16,122 Z" fill="currentColor" />
-      <path d="M190,0 H566 A16,16 0 0 1 582,16 V392 A16,16 0 0 1 566,408 H476 A16,16 0 0 1 460,392 V138 A16,16 0 0 0 444,122 H190 A16,16 0 0 1 174,106 V16 A16,16 0 0 1 190,0 Z" class="lexbell-mark-accent" />
+      <path d="M28,112 H124 A28,28 0 0 1 152,140 V428 A20,20 0 0 0 172,448 H410 A28,28 0 0 1 438,476 V572 A28,28 0 0 1 410,600 H28 A28,28 0 0 1 0,572 V140 A28,28 0 0 1 28,112 Z" fill="currentColor" />
+      <path d="M190,0 H572 A28,28 0 0 1 600,28 V460 A28,28 0 0 1 572,488 H476 A28,28 0 0 1 448,460 V172 A20,20 0 0 0 428,152 H190 A28,28 0 0 1 162,124 V28 A28,28 0 0 1 190,0 Z" class="lexbell-mark-accent" />
     </svg>
     <span v-if="!iconOnly" class="lexbell-text">Lexbell</span>
     <span v-else class="sr-only">Lexbell</span>
@@ -48,6 +48,6 @@ withDefaults(defineProps<{ light?: boolean; size?: number; iconOnly?: boolean }>
 }
 
 .lexbell-mark-accent {
-  fill: #2260C4;
+  fill: #1664D4;
 }
 </style>
