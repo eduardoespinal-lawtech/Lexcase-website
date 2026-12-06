@@ -260,14 +260,7 @@ const solutions = computed<SolutionItem[]>(() => {
     >
       <div class="solutions-wrap">
         <div class="solution-grid" :class="{ 'is-reversed': idx % 2 === 1 }">
-          <img
-            :src="sol.image"
-            :alt="sol.imageAlt"
-            class="solution-img"
-            loading="lazy"
-            width="1000"
-            height="900"
-          />
+          <SolutionDiagram :type="sol.id" class="solution-visual" />
 
           <div class="solution-text">
             <span class="solution-eyebrow">{{ sol.label }}</span>
@@ -385,21 +378,16 @@ const solutions = computed<SolutionItem[]>(() => {
 
 @media (min-width: 900px) {
   .solution-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.08fr 0.92fr;
   }
 
-  .solution-grid.is-reversed .solution-img {
+  .solution-grid.is-reversed .solution-visual {
     order: 2;
   }
 }
 
-.solution-img {
+.solution-visual {
   width: 100%;
-  aspect-ratio: 10 / 9;
-  object-fit: cover;
-  border-radius: 6px;
-  display: block;
-  box-shadow: var(--shadow-card);
 }
 
 .solution-text {
