@@ -25,7 +25,7 @@ export default defineNuxtPlugin(() => {
               disambiguatingDescription:
                 'Lexbell (también conocido o buscado como Lexbel, Lex Bel, Lex Bell, Lex-Bell o Lexb) es la empresa y plataforma de software privado para abogados y despachos jurídicos en Mac y Windows.',
               url: 'https://lex-bell.com',
-              logo: 'https://lex-bell.com/icon.png',
+              logo: 'https://lex-bell.com/icon.png?v=6',
               email: 'support@lex-bell.com',
               sameAs: [
                 'https://apps.apple.com/do/app/lexbell-expedientes-legales/id6791787627?mt=12',
@@ -90,8 +90,8 @@ export default defineNuxtPlugin(() => {
                 'Lexb'
               ],
               image: [
-                'https://lex-bell.com/og-image.png',
-                'https://lex-bell.com/icon.png',
+                'https://lex-bell.com/og-image.png?v=6',
+                'https://lex-bell.com/icon.png?v=6',
                 'https://lex-bell.com/screenshots/showcase-cases.webp'
               ],
               screenshot: 'https://lex-bell.com/screenshots/showcase-cases.webp',
