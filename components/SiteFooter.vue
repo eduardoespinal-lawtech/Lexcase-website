@@ -117,11 +117,13 @@ const legalLinks = computed(() => [
           type="button"
           class="footer-top-btn"
           :aria-label="locale === 'en' ? 'Back to top' : 'Volver arriba'"
+          :title="locale === 'en' ? 'Back to top' : 'Volver arriba'"
           @click="scrollToTop"
         >
-          <span>{{ locale === 'en' ? 'Back to top' : 'Volver arriba' }}</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m18 15-6-6-6 6" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="6" y1="5" x2="18" y2="5" />
+            <line x1="12" y1="19" x2="12" y2="9.5" />
+            <polyline points="8 13.5 12 9.5 16 13.5" />
           </svg>
         </button>
       </div>
@@ -252,21 +254,20 @@ const legalLinks = computed(() => [
 .footer-top-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: none;
   border-radius: 6px;
-  color: var(--text-muted);
-  font-size: 12.5px;
-  font-weight: 500;
+  color: var(--accent-hover);
   cursor: pointer;
-  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .footer-top-btn:hover {
-  color: var(--accent-hover);
-  background: #eaecee;
-  border-color: #475e75;
+  color: var(--link-hover);
+  transform: translateY(-2px);
 }
 </style>
