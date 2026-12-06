@@ -28,7 +28,7 @@ const appleBadgeSrc = computed(() => {
 })
 
 const msBadgeSrc = computed(() => {
-  return locale.value === 'en' ? '/microsoft-store-badge.svg' : '/microsoft-store-badge-es.svg'
+  return locale.value === 'en' ? '/microsoft-store-badge.svg?v=2' : '/microsoft-store-badge-es.svg?v=2'
 })
 </script>
 
