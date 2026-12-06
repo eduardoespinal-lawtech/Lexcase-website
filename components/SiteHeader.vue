@@ -175,7 +175,6 @@ const links = computed(() => [
   .site-header-nav { display: flex; }
 }
 .site-header-link {
-  position: relative;
   display: inline-flex;
   align-items: center;
   height: 64px;
@@ -187,20 +186,6 @@ const links = computed(() => [
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
-.site-header-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background-color: var(--accent);
-  border-radius: 2px 2px 0 0;
-  transform: scaleX(0);
-  transform-origin: center;
-  opacity: 0;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-}
 .site-header-link:hover {
   color: var(--accent);
 }
@@ -208,11 +193,6 @@ const links = computed(() => [
 .site-header-link:active {
   font-weight: 600;
   color: var(--accent-hover);
-}
-.router-link-exact-active.site-header-link::after,
-.site-header-link:active::after {
-  transform: scaleX(1);
-  opacity: 1;
 }
 
 .site-header-tail {
