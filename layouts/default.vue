@@ -3,10 +3,8 @@ const { locale, t } = useI18n()
 const route = useRoute()
 const switchLocalePath = useSwitchLocalePath()
 const { init } = useCookieConsent()
-const { initTheme } = useTheme()
 
 onMounted(() => {
-  initTheme()
   init()
 })
 

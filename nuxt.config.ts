@@ -25,16 +25,10 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'es' },
       title: 'Lexbell — Gestor de expedientes legales para Mac y Windows',
-      script: [
-        {
-          innerHTML:
-            "(function(){try{var t=localStorage.getItem('lexbell-theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}})();"
-        }
-      ],
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#0b0d12' },
+        { name: 'theme-color', content: '#0057D2' },
         { name: 'description', content: 'Lexbell es la app de escritorio para gestionar expedientes legales: casos, plazos, documentos y notas, todo local en tu equipo. Para Mac y Windows.' },
         // Security HTTP Equiv Headers (para hosts estáticos como GitHub Pages)
         { 'http-equiv': 'X-Content-Type-Options', content: 'nosniff' },
@@ -61,7 +55,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap'
+          href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
         },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=5' },
         { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/icon.png?v=5' },

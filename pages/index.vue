@@ -406,17 +406,17 @@ const toggleFaq = (idx: number) => {
   color: var(--text);
 }
 
-/* === HERO SECTION (WARM EDITORIAL LEGAL SYSTEM) === */
+/* === HERO SECTION (SAP CORPORATE ENTERPRISE BLUE) === */
 .ms-hero-section {
   position: relative;
   min-height: calc(100vh - 64px);
   min-height: calc(100svh - 64px);
   display: flex;
   align-items: center;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(125deg, #1E63E9 0%, #0057D2 45%, #16337A 85%, #0F2359 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
   overflow: hidden;
-  padding: clamp(40px, 5.5vw, 68px) clamp(24px, 4vw, 48px);
+  padding: clamp(44px, 5.5vw, 72px) clamp(24px, 4vw, 48px);
 }
 
 .ms-hero-inner {
@@ -431,7 +431,7 @@ const toggleFaq = (idx: number) => {
 
 @media (min-width: 960px) {
   .ms-hero-inner {
-    grid-template-columns: 0.86fr 1.24fr;
+    grid-template-columns: 0.88fr 1.28fr;
   }
 }
 
@@ -444,12 +444,12 @@ const toggleFaq = (idx: number) => {
 
 .ms-hero-title {
   font-family: var(--font-display);
-  font-size: clamp(40px, 4.5vw, 56px);
-  font-weight: 600;
-  line-height: 1.05;
+  font-size: clamp(36px, 4.1vw, 50px);
+  font-weight: 700;
+  line-height: 1.1;
   letter-spacing: -0.03em;
-  color: var(--text);
-  margin: 0 0 20px;
+  color: #ffffff;
+  margin: 0 0 18px;
   max-width: 540px;
   text-wrap: balance;
 }
@@ -460,7 +460,7 @@ const toggleFaq = (idx: number) => {
   font-weight: 400;
   line-height: 1.55;
   letter-spacing: -0.01em;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.88);
   margin: 0 0 28px;
   max-width: 500px;
   text-wrap: pretty;
@@ -478,7 +478,7 @@ const toggleFaq = (idx: number) => {
   margin: 2px 0 0;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--text-light);
+  color: rgba(255, 255, 255, 0.78);
   font-weight: 400;
 }
 
@@ -499,7 +499,8 @@ const toggleFaq = (idx: number) => {
   border-radius: 6px;
   overflow: hidden;
   background: var(--card-bg);
-  border: 1px solid var(--border-dark);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 24px 52px -12px rgba(5, 16, 46, 0.45);
 }
 
 .hero-app-img {
@@ -977,7 +978,7 @@ const toggleFaq = (idx: number) => {
   text-decoration: underline;
 }
 
-/* FINAL CTA SECTION (WARM EDITORIAL BAND) */
+/* FINAL CTA SECTION (SAP PALE ICE-BLUE BANNER) */
 .final-cta-section {
   padding: clamp(48px, 6vw, 72px) 24px;
   background: var(--bg);
@@ -987,19 +988,19 @@ const toggleFaq = (idx: number) => {
   max-width: 1280px;
   margin: 0 auto;
   text-align: center;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
+  background: #F0F6FF;
+  border: 1px solid rgba(0, 102, 204, 0.18);
   border-radius: 6px;
   padding: clamp(40px, 5.5vw, 60px) 24px;
 }
 
 .final-cta-title {
   font-family: var(--font-display);
-  font-size: clamp(30px, 3.8vw, 44px);
-  font-weight: 600;
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 700;
   color: var(--text);
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
   margin: 0 0 12px;
   text-wrap: balance;
 }
