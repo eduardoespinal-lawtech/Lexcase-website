@@ -158,18 +158,20 @@ const toggleFaq = (idx: number) => {
           </div>
         </div>
 
-        <!-- Columna Derecha: Captura de la aplicación -->
+        <!-- Columna Derecha: Captura de la aplicación con marco traslúcido estilo SAP -->
         <div class="hero-app-col">
-          <div class="hero-app-frame">
-            <img
-              src="/screenshots/showcase-tribunal.webp?v=1.1.22"
-              :alt="locale === 'en' ? 'Lexbell Desktop App Interface' : 'Interfaz de la aplicación Lexbell'"
-              class="hero-app-img"
-              width="2000"
-              height="1185"
-              loading="eager"
-              fetchpriority="high"
-            />
+          <div class="hero-glass-bezel">
+            <div class="hero-app-frame">
+              <img
+                src="/screenshots/showcase-tribunal.webp?v=1.1.22"
+                :alt="locale === 'en' ? 'Lexbell Desktop App Interface' : 'Interfaz de la aplicación Lexbell'"
+                class="hero-app-img"
+                width="2000"
+                height="1185"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -231,6 +233,23 @@ const toggleFaq = (idx: number) => {
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- =================== 2. FLUJOS CLAVE (BAND GRIS SUAVE ESTILO SAP) =================== -->
+    <section class="section section-gray">
+      <div class="apple-wrap">
+        <div class="max-w-2xl mb-12">
+          <h2 class="h-section">
+            {{ locale === 'en' ? 'Every deadline and party under control' : 'Control absoluto sobre plazos y partes procesales' }}
+          </h2>
+          <p class="subtitle mt-3">
+            {{ locale === 'en'
+              ? 'Built around the real daily workflows of independent litigation and legal practice.'
+              : 'Diseñado alrededor del trabajo real del litigio y la práctica jurídica diaria.' }}
+          </p>
+        </div>
+
         <!-- Bento Grid de 2 Columnas (Plazos y Contactos) -->
         <div class="bento-grid">
           <div class="bento-card">
@@ -288,10 +307,10 @@ const toggleFaq = (idx: number) => {
       </div>
     </section>
 
-    <!-- =================== 2. TABLA COMPARATIVA DE ARQUITECTURA =================== -->
+    <!-- =================== 3. TABLA COMPARATIVA DE ARQUITECTURA =================== -->
     <section class="section">
       <div class="apple-wrap compare-wrap">
-        <div class="text-center max-w-2xl mx-auto mb-14">
+        <div class="max-w-2xl mb-12">
           <h2 class="h-section">{{ t('home.compareTitle') }}</h2>
           <p class="subtitle mt-3">{{ t('home.compareSubtitle') }}</p>
         </div>
@@ -341,58 +360,66 @@ const toggleFaq = (idx: number) => {
       </div>
     </section>
 
-    <!-- =================== 5. PREGUNTAS FRECUENTES (Acordeón Notion) =================== -->
+    <!-- =================== 4. PREGUNTAS FRECUENTES (SPLIT 2 COLUMNAS) =================== -->
     <section class="section section-gray" id="faq">
-      <div class="apple-wrap max-w-3xl">
-        <div class="text-center mb-12">
-          <h2 class="h-section">{{ t('faq.title') }}</h2>
-          <p class="subtitle mt-3">{{ t('faq.subtitle') }}</p>
-        </div>
+      <div class="apple-wrap">
+        <div class="faq-split-layout">
+          <div class="faq-split-intro">
+            <h2 class="h-section">{{ t('faq.title') }}</h2>
+            <p class="subtitle mt-3">{{ t('faq.subtitle') }}</p>
+            <NuxtLink :to="localePath('faq')" class="sap-chevron-link mt-5">
+              <span>{{ locale === 'en' ? 'View all questions' : 'Ver todas las preguntas' }}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </NuxtLink>
+          </div>
 
-        <div class="faq-accordion">
-          <div
-            v-for="(item, idx) in faqs"
-            :key="idx"
-            class="faq-item"
-            :class="{ 'is-open': openFaq === idx }"
-          >
-            <button
-              type="button"
-              class="faq-question-btn"
-              :aria-expanded="openFaq === idx"
-              @click="toggleFaq(idx)"
+          <div class="faq-accordion">
+            <div
+              v-for="(item, idx) in faqs"
+              :key="idx"
+              class="faq-item"
+              :class="{ 'is-open': openFaq === idx }"
             >
-              <span>{{ item.q }}</span>
-              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div v-show="openFaq === idx" class="faq-answer">
-              <p>{{ item.a }}</p>
+              <button
+                type="button"
+                class="faq-question-btn"
+                :aria-expanded="openFaq === idx"
+                @click="toggleFaq(idx)"
+              >
+                <span>{{ item.q }}</span>
+                <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div v-show="openFaq === idx" class="faq-answer">
+                <p>{{ item.a }}</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================== 6. CTA FINAL DE DESCARGA =================== -->
+    <!-- =================== 5. CTA FINAL HORIZONTAL (ESTILO SAP) =================== -->
     <section class="final-cta-section">
       <div class="apple-wrap">
         <div class="final-cta-box">
-          <h2 class="final-cta-title">
-            {{ locale === 'en' ? 'Bring order to your legal practice today' : 'Pon orden en tu oficina legal hoy mismo' }}
-          </h2>
-          <p class="final-cta-sub">
-            {{ locale === 'en'
-              ? 'Download Lexbell for Mac or Windows. Up to 50 active cases free, 100% local and private.'
-              : 'Descarga Lexbell para Mac o Windows. Hasta 50 expedientes activos gratis, 100% local y privado.' }}
-          </p>
-          <div class="final-cta-downloads">
-            <AppDownload center />
+          <div class="final-cta-copy">
+            <h2 class="final-cta-title">
+              {{ locale === 'en' ? 'Bring order to your legal practice today' : 'Pon orden en tu oficina legal hoy mismo' }}
+            </h2>
+            <p class="final-cta-sub">
+              {{ locale === 'en'
+                ? 'Download Lexbell for Mac or Windows. Up to 50 active cases free, 100% local and private.'
+                : 'Descarga Lexbell para Mac o Windows. Hasta 50 expedientes activos gratis, 100% local y privado.' }}
+            </p>
+            <p class="final-cta-note">
+              {{ locale === 'en' ? 'Installs in under 1 minute · No credit card required' : 'Instalación en menos de 1 minuto · Sin tarjeta de crédito' }}
+            </p>
           </div>
-          <p class="final-cta-note">
-            {{ locale === 'en' ? 'Installs in under 1 minute · No credit card required' : 'Instalación en menos de 1 minuto · Sin tarjeta de crédito' }}
-          </p>
+          <div class="final-cta-downloads">
+            <AppDownload />
+          </div>
         </div>
       </div>
     </section>
@@ -413,7 +440,7 @@ const toggleFaq = (idx: number) => {
   min-height: calc(100svh - 64px);
   display: flex;
   align-items: center;
-  background: linear-gradient(125deg, #1E63E9 0%, #0057D2 45%, #16337A 85%, #0F2359 100%);
+  background: linear-gradient(125deg, #2B72E8 0%, #1752D0 44%, #1A3A9C 82%, #182972 100%);
   border-bottom: 1px solid rgba(15, 23, 42, 0.12);
   overflow: hidden;
   padding: clamp(44px, 5.5vw, 72px) clamp(24px, 4vw, 48px);
@@ -491,16 +518,26 @@ const toggleFaq = (idx: number) => {
   width: 100%;
 }
 
+.hero-glass-bezel {
+  width: 100%;
+  max-width: 700px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 28px 60px -14px rgba(10, 22, 68, 0.45);
+}
+
 .hero-app-frame {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 680px;
-  border-radius: 6px;
+  border-radius: 4px;
   overflow: hidden;
   background: var(--card-bg);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 24px 52px -12px rgba(5, 16, 46, 0.45);
+  border: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .hero-app-img {
@@ -668,7 +705,21 @@ const toggleFaq = (idx: number) => {
   opacity: 0.65;
 }
 
-/* FAQ ACORDEÓN */
+/* FAQ SPLIT 2 COLUMNAS */
+.faq-split-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .faq-split-layout {
+    grid-template-columns: 0.42fr 0.58fr;
+    gap: 64px;
+  }
+}
+
 .faq-accordion {
   display: flex;
   flex-direction: column;
@@ -888,10 +939,10 @@ const toggleFaq = (idx: number) => {
 
 /* BENTO GRID */
 .bento-grid {
-  margin: 48px auto 0;
+  margin: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 28px;
 }
 
 @media (min-width: 820px) {
@@ -901,12 +952,14 @@ const toggleFaq = (idx: number) => {
 }
 
 .bento-card {
-  background: transparent;
-  border-top: 1px solid var(--border);
-  padding: 28px 0 0;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 28px 28px 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  overflow: hidden;
 }
 
 .bento-copy {
@@ -978,51 +1031,63 @@ const toggleFaq = (idx: number) => {
   text-decoration: underline;
 }
 
-/* FINAL CTA SECTION (SAP PALE ICE-BLUE BANNER) */
+/* FINAL CTA SECTION (SAP HORIZONTAL PALE-BLUE BANNER) */
 .final-cta-section {
-  padding: clamp(48px, 6vw, 72px) 24px;
+  padding: clamp(56px, 6.5vw, 84px) 0;
   background: var(--bg);
 }
 
 .final-cta-box {
-  max-width: 1280px;
-  margin: 0 auto;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  text-align: left;
   background: #F0F6FF;
   border: 1px solid rgba(0, 102, 204, 0.18);
   border-radius: 6px;
-  padding: clamp(40px, 5.5vw, 60px) 24px;
+  padding: clamp(32px, 4.5vw, 48px);
+}
+
+@media (min-width: 960px) {
+  .final-cta-box {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.final-cta-copy {
+  max-width: 580px;
 }
 
 .final-cta-title {
   font-family: var(--font-display);
-  font-size: clamp(28px, 3.6vw, 40px);
+  font-size: clamp(24px, 3vw, 34px);
   font-weight: 700;
   color: var(--text);
   letter-spacing: -0.025em;
-  line-height: 1.12;
-  margin: 0 0 12px;
+  line-height: 1.15;
+  margin: 0 0 10px;
   text-wrap: balance;
 }
 
 .final-cta-sub {
   font-size: 16px;
   color: var(--text-muted);
-  max-width: 540px;
-  margin: 0 auto 28px;
+  margin: 0;
   line-height: 1.55;
-  text-wrap: balance;
 }
 
 .final-cta-downloads {
   display: flex;
-  justify-content: center;
+  flex-shrink: 0;
 }
 
 .final-cta-note {
-  margin: 14px 0 0;
-  font-size: 13px;
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
   color: var(--text-light);
-  font-weight: 500;
 }
 </style>
