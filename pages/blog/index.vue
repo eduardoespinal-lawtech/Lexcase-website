@@ -28,12 +28,36 @@ useHead(() => {
 
 const isEn = computed(() => locale.value === 'en')
 
-const featuredPost = computed<BlogPost | undefined>(() => {
-  return blogPosts[0]
+const selectedTopic = ref<string>('all')
+const sortOrder = ref<'newest' | 'oldest'>('newest')
+const openMenu = ref<'topic' | 'sort' | null>(null)
+const toolbarRef = ref<HTMLElement | null>(null)
+
+const topics = computed(() => {
+  const map = new Map<string, string>()
+  for (const post of blogPosts) {
+    const key = post.category.es
+    const label = isEn.value ? post.category.en : post.category.es
+    if (!map.has(key)) map.set(key, label)
+  }
+  return Array.from(map.entries()).map(([key, label]) => ({ key, label }))
 })
 
-const otherPosts = computed<BlogPost[]>(() => {
-  return blogPosts.slice(1)
+const selectedTopicLabel = computed(() => {
+  if (selectedTopic.value === 'all') return isEn.value ? 'Topic' : 'Tema'
+  const found = topics.value.find(item => item.key === selectedTopic.value)
+  return found ? found.label : (isEn.value ? 'Topic' : 'Tema')
+})
+
+const filteredPosts = computed<BlogPost[]>(() => {
+  const list = selectedTopic.value === 'all'
+    ? [...blogPosts]
+    : blogPosts.filter(p => p.category.es === selectedTopic.value)
+
+  return list.sort((a, b) => {
+    const diff = new Date(b.date).getTime() - new Date(a.date).getTime()
+    return sortOrder.value === 'newest' ? diff : -diff
+  })
 })
 
 function formatDate(iso: string) {
@@ -48,112 +72,143 @@ function formatDate(iso: string) {
     return iso
   }
 }
+
+const onClickOutside = (e: MouseEvent) => {
+  if (toolbarRef.value && !toolbarRef.value.contains(e.target as Node)) {
+    openMenu.value = null
+  }
+}
+
+const onKeydown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape') openMenu.value = null
+}
+
+onMounted(() => {
+  document.addEventListener('click', onClickOutside)
+  document.addEventListener('keydown', onKeydown)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', onClickOutside)
+  document.removeEventListener('keydown', onKeydown)
+})
 </script>
 
 <template>
   <div class="blog-index-page">
-    <!-- HERO HEADER -->
-    <section class="sap-page-hero mb-10">
-      <div class="apple-wrap text-center">
-        <h1 class="blog-hero-title">{{ t('blog.title') }}</h1>
-        <p class="subtitle mt-3 mx-auto" style="max-width: 640px;">
-          {{ t('blog.subtitle') }}
-        </p>
-      </div>
-    </section>
-
-    <!-- MAIN CONTENT -->
-    <section class="pb-24">
+    <!-- MAIN SAP EDITORIAL BLOG CATALOG -->
+    <section class="blog-catalog-section">
       <div class="apple-wrap-wide">
-        <!-- FEATURED POST CARD (ESTILO EDITORIAL BIG TECH SIN IMÁGENES) -->
-        <div v-if="featuredPost" class="featured-card-wrapper mb-10">
-          <NuxtLink
-            :to="localePath('/blog/' + featuredPost.slug + '/')"
-            class="featured-card group"
-          >
-            <div class="featured-card-body">
-              <div class="post-meta-row">
-                <span class="featured-pill">
-                  {{ isEn ? 'Featured' : 'Destacado' }}
-                </span>
-                <span class="post-cat-badge">
-                  {{ isEn ? featuredPost.category.en : featuredPost.category.es }}
-                </span>
-                <span class="post-dot">·</span>
-                <span class="post-date">{{ formatDate(featuredPost.date) }}</span>
-                <span class="post-dot">·</span>
-                <span class="post-readtime">
-                  {{ isEn ? featuredPost.readTime.en : featuredPost.readTime.es }}
-                </span>
-              </div>
+        <h1 class="blog-page-heading">
+          {{ isEn ? 'Explore the latest blogs' : 'Explora los últimos artículos' }}
+        </h1>
 
-              <h2 class="featured-title group-hover:text-blue-600 transition-colors">
-                {{ isEn ? featuredPost.title.en : featuredPost.title.es }}
-              </h2>
+        <!-- SAP Filter & Sort Toolbar -->
+        <div ref="toolbarRef" class="blog-toolbar">
+          <div class="blog-toolbar-left">
+            <div class="blog-filter-wrap">
+              <button
+                type="button"
+                class="blog-filter-trigger"
+                :aria-expanded="openMenu === 'topic'"
+                @click="openMenu = openMenu === 'topic' ? null : 'topic'"
+              >
+                <span>{{ selectedTopicLabel }}</span>
+                <svg class="blog-filter-chevron" :class="{ 'is-open': openMenu === 'topic' }" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
 
-              <p class="featured-desc">
-                {{ isEn ? featuredPost.description.en : featuredPost.description.es }}
-              </p>
-
-              <div class="featured-footer">
-                <div class="author-block">
-                  <span class="author-name">{{ featuredPost.author.name }}</span>
-                  <span class="author-sep">·</span>
-                  <span class="author-role">
-                    {{ isEn ? featuredPost.author.role.en : featuredPost.author.role.es }}
-                  </span>
-                </div>
-
-                <span class="read-link">
-                  {{ t('blog.readArticle') }}
-                  <svg class="w-4 h-4 ml-1.5 inline-block transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </span>
+              <div v-if="openMenu === 'topic'" class="blog-dropdown-menu" role="listbox">
+                <button
+                  type="button"
+                  class="blog-dropdown-item"
+                  :class="{ 'is-active': selectedTopic === 'all' }"
+                  @click="selectedTopic = 'all'; openMenu = null"
+                >
+                  {{ isEn ? 'All topics' : 'Todos los temas' }}
+                </button>
+                <button
+                  v-for="item in topics"
+                  :key="item.key"
+                  type="button"
+                  class="blog-dropdown-item"
+                  :class="{ 'is-active': selectedTopic === item.key }"
+                  @click="selectedTopic = item.key; openMenu = null"
+                >
+                  {{ item.label }}
+                </button>
               </div>
             </div>
-          </NuxtLink>
+          </div>
+
+          <div class="blog-toolbar-right">
+            <div class="blog-filter-wrap">
+              <button
+                type="button"
+                class="blog-filter-trigger"
+                :aria-expanded="openMenu === 'sort'"
+                @click="openMenu = openMenu === 'sort' ? null : 'sort'"
+              >
+                <span class="blog-sort-prefix">{{ isEn ? 'Sort by:' : 'Ordenar por:' }}</span>
+                <strong>{{ sortOrder === 'newest' ? (isEn ? 'Latest' : 'Último') : (isEn ? 'Oldest' : 'Más antiguo') }}</strong>
+                <svg class="blog-filter-chevron" :class="{ 'is-open': openMenu === 'sort' }" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+
+              <div v-if="openMenu === 'sort'" class="blog-dropdown-menu is-right" role="listbox">
+                <button
+                  type="button"
+                  class="blog-dropdown-item"
+                  :class="{ 'is-active': sortOrder === 'newest' }"
+                  @click="sortOrder = 'newest'; openMenu = null"
+                >
+                  {{ isEn ? 'Latest' : 'Último' }}
+                </button>
+                <button
+                  type="button"
+                  class="blog-dropdown-item"
+                  :class="{ 'is-active': sortOrder === 'oldest' }"
+                  @click="sortOrder = 'oldest'; openMenu = null"
+                >
+                  {{ isEn ? 'Oldest' : 'Más antiguo' }}
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- POSTS GRID (EDITORIAL BIG TECH SIN IMÁGENES) -->
-        <div v-if="otherPosts.length > 0" class="posts-grid">
+        <p class="blog-results-count">
+          {{ filteredPosts.length }} {{ isEn ? (filteredPosts.length === 1 ? 'result' : 'results') : (filteredPosts.length === 1 ? 'resultado' : 'resultados') }}
+        </p>
+
+        <!-- SAP 4-COLUMN BLOG CARDS GRID -->
+        <div class="sap-blog-grid">
           <article
-            v-for="post in otherPosts"
+            v-for="(post, idx) in filteredPosts"
             :key="post.slug"
-            class="post-card group"
+            class="sap-blog-card"
           >
             <NuxtLink
               :to="localePath('/blog/' + post.slug + '/')"
-              class="post-card-inner"
+              class="sap-blog-card-link"
             >
-              <div class="post-card-content">
-                <div class="post-meta-row mb-4">
-                  <span class="post-cat-badge">
-                    {{ isEn ? post.category.en : post.category.es }}
-                  </span>
-                  <span class="post-dot">·</span>
-                  <span class="post-date">{{ formatDate(post.date) }}</span>
-                  <span class="post-dot">·</span>
-                  <span class="post-readtime">
-                    {{ isEn ? post.readTime.en : post.readTime.es }}
-                  </span>
-                </div>
+              <BlogCardCover :slug="post.slug" :index="idx" />
 
-                <h3 class="post-title group-hover:text-blue-600 transition-colors">
+              <div class="sap-blog-card-body">
+                <span class="sap-blog-card-tag">
+                  {{ isEn ? post.category.en : post.category.es }}
+                </span>
+
+                <h2 class="sap-blog-card-title">
                   {{ isEn ? post.title.en : post.title.es }}
-                </h3>
+                </h2>
 
-                <p class="post-desc">
-                  {{ isEn ? post.description.en : post.description.es }}
-                </p>
-
-                <div class="post-footer-row mt-auto pt-5">
-                  <span class="post-author-name">{{ post.author.name }}</span>
-                  <span class="read-link-sm">
-                    {{ t('blog.readArticle') }}
-                    <svg class="w-3.5 h-3.5 ml-1 inline-block transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
+                <div class="sap-blog-card-meta">
+                  <span class="sap-blog-card-author">{{ post.author.name }}</span>
+                  <span class="sap-blog-card-date">
+                    {{ isEn ? 'Published' : 'Publicado el' }} {{ formatDate(post.date) }}
                   </span>
                 </div>
               </div>
@@ -168,221 +223,239 @@ function formatDate(iso: string) {
 <style scoped>
 .blog-index-page {
   background: var(--bg);
+  color: var(--text);
 }
 
-.blog-hero-section {
-  padding: clamp(52px, 6vw, 72px) 24px 28px;
+.blog-catalog-section {
+  padding: clamp(44px, 5.5vw, 72px) 0 clamp(72px, 8vw, 104px);
 }
 
-.blog-hero-title {
+.blog-page-heading {
   font-family: var(--font-display);
-  font-size: clamp(36px, 4.2vw, 52px);
-  line-height: 1.06;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  color: var(--text);
-  text-wrap: balance;
-}
-
-/* Featured Editorial Card (Big Tech Sin Imágenes) */
-.featured-card {
-  display: block;
-  text-decoration: none;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.featured-card:hover {
-  border-color: var(--border-dark);
-}
-
-.featured-pill {
-  background: #0066cc;
-  color: #ffffff;
-  padding: 3px 9px;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.featured-card-body {
-  padding: clamp(28px, 4vw, 44px);
-  display: flex;
-  flex-direction: column;
-}
-
-.post-meta-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--text-light);
-}
-
-.post-cat-badge {
-  background: var(--accent-soft);
-  color: var(--accent);
-  padding: 3px 9px;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 11.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.post-dot {
-  color: var(--border-dark);
-}
-
-.featured-title {
-  font-size: clamp(24px, 2.8vw, 34px);
-  line-height: 1.2;
+  font-size: clamp(32px, 3.6vw, 44px);
   font-weight: 700;
-  letter-spacing: -0.025em;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
   color: var(--text);
-  margin-top: 16px;
-  margin-bottom: 14px;
-  max-width: 820px;
-  text-wrap: balance;
+  margin: 0 0 32px;
+  text-align: left;
 }
 
-.featured-desc {
-  font-size: clamp(15px, 1.3vw, 17px);
-  line-height: 1.65;
-  color: var(--text-muted);
-  max-width: 780px;
-  margin-bottom: 28px;
-  text-wrap: pretty;
-}
-
-.featured-footer {
+/* SAP Minimalist Filter & Sort Bar */
+.blog-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 16px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
+  margin-bottom: 24px;
 }
 
-.author-block {
+.blog-toolbar-left,
+.blog-toolbar-right {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  gap: 24px;
 }
 
-.author-name {
-  font-size: 13.5px;
+.blog-filter-wrap {
+  position: relative;
+}
+
+.blog-filter-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  background: transparent;
+  border: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #223548;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.blog-filter-trigger:hover {
+  color: var(--accent);
+}
+
+.blog-sort-prefix {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.blog-filter-trigger strong {
   font-weight: 600;
   color: var(--text);
 }
 
-.author-sep {
-  color: var(--border-dark);
+.blog-filter-chevron {
+  transition: transform 0.2s ease;
+  color: #475569;
 }
 
-.author-role {
-  font-size: 13px;
-  color: var(--text-light);
+.blog-filter-chevron.is-open {
+  transform: rotate(180deg);
 }
 
-.read-link {
-  font-size: 14px;
-  font-weight: 600;
+.blog-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 210px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.blog-dropdown-menu.is-right {
+  left: auto;
+  right: 0;
+}
+
+.blog-dropdown-item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #223548;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.blog-dropdown-item:hover {
+  background: var(--bg-subtle);
   color: var(--accent);
-  display: inline-flex;
-  align-items: center;
 }
 
-/* Posts Grid (Editorial Big Tech Sin Imágenes) */
-.posts-grid {
+.blog-dropdown-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.blog-results-count {
+  font-size: 13.5px;
+  color: #354a5f;
+  margin: 0 0 24px;
+}
+
+/* SAP 4-Column Card Grid */
+.sap-blog-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
 }
 
-@media (min-width: 768px) {
-  .posts-grid {
+@media (min-width: 640px) {
+  .sap-blog-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-.post-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 5px;
+@media (min-width: 1024px) {
+  .sap-blog-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1360px) {
+  .sap-blog-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.sap-blog-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
   overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
-.post-card:hover {
-  border-color: var(--border-dark);
+.sap-blog-card:hover {
+  transform: translateY(-3px);
+  border-color: #d1d5db;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
 }
 
-.post-card-inner {
+.sap-blog-card:hover :deep(.blog-cover-svg) {
+  transform: scale(1.03);
+}
+
+.sap-blog-card-link {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  color: inherit;
 }
 
-.post-card-content {
-  padding: 28px;
+.sap-blog-card-body {
+  padding: 20px 22px 22px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-.post-author-name {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-light);
-}
-
-.post-title {
-  font-size: 20px;
-  line-height: 1.32;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text);
+.sap-blog-card-tag {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
   margin-bottom: 10px;
-  text-wrap: balance;
 }
 
-.post-desc {
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--text-muted);
-  margin-bottom: 20px;
+.sap-blog-card-title {
+  font-family: var(--font-display);
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
+  transition: color 0.2s ease;
 }
 
-.post-footer-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid var(--border);
-  padding-top: 16px;
-}
-
-.read-link-sm {
-  font-size: 13.5px;
-  font-weight: 600;
+.sap-blog-card:hover .sap-blog-card-title {
   color: var(--accent);
-  display: inline-flex;
-  align-items: center;
+}
+
+.sap-blog-card-meta {
+  margin-top: auto;
+  padding-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sap-blog-card-author {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sap-blog-card-date {
+  font-size: 12.5px;
+  color: #64748b;
 }
 </style>
