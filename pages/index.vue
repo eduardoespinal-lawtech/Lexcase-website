@@ -286,10 +286,10 @@ const toggleFaq = (idx: number) => {
       </div>
     </section>
 
-    <!-- =================== 1.5 PRODUCT SHOWCASE INTERACTIVO (MICROSOFT 365 STYLE) =================== -->
+    <!-- =================== 1.5 PRODUCT SHOWCASE INTERACTIVO (ESTILO SAP EDITORIAL) =================== -->
     <section class="showcase-section" id="producto">
       <div class="showcase-wide-wrap">
-        <div class="max-w-2xl mb-10">
+        <div class="max-w-3xl mb-12">
           <h2 class="h-section">{{ locale === 'en' ? 'Built for clarity, speed, and zero clutter' : 'Diseñada para trabajar con claridad y rapidez' }}</h2>
           <p class="subtitle mt-3">
             {{ locale === 'en'
@@ -298,33 +298,32 @@ const toggleFaq = (idx: number) => {
           </p>
         </div>
 
-        <!-- Microsoft 365 Split: Acordeón Izquierda + Escenario 3D Azul Derecha -->
+        <!-- SAP Split: Rail vertical izquierdo limpio + Ventana grande limpia derecha -->
         <div class="ms-showcase-split">
           <div class="ms-accordion" role="tablist" aria-label="Módulos de Lexbell">
-            <button
+            <div
               v-for="(tab, idx) in showcaseTabs"
               :key="tab.id"
-              type="button"
-              role="tab"
-              :aria-selected="activeTab === idx"
               class="ms-acc-item"
               :class="{ 'is-active': activeTab === idx }"
-              @click="activeTab = idx"
             >
-              <div class="ms-acc-header">
-                <span class="ms-acc-label-wrap">
-                  <span class="ms-acc-num">{{ String(idx + 1).padStart(2, '0') }}</span>
-                  <span class="ms-acc-label">{{ tab.label }}</span>
-                </span>
-                <svg class="ms-acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </div>
+              <button
+                type="button"
+                role="tab"
+                :aria-selected="activeTab === idx"
+                class="ms-acc-trigger"
+                @click="activeTab = idx"
+              >
+                <span class="ms-acc-heading">{{ tab.title }}</span>
+              </button>
               <div v-show="activeTab === idx" class="ms-acc-body">
-                <h3 class="ms-acc-title">{{ tab.title }}</h3>
                 <p class="ms-acc-desc">{{ tab.desc }}</p>
+                <NuxtLink :to="localePath('features')" class="ms-acc-link">
+                  {{ locale === 'en' ? 'Explore features' : 'Ver características' }}
+                  <span aria-hidden="true">›</span>
+                </NuxtLink>
               </div>
-            </button>
+            </div>
           </div>
 
           <div class="ms-studio-stage">
@@ -929,11 +928,10 @@ const toggleFaq = (idx: number) => {
   margin: 0;
 }
 
-/* PRODUCT SHOWCASE (MICROSOFT 365 SPLIT + 3D STUDIO) */
+/* PRODUCT SHOWCASE (SAP EDITORIAL RAIL + CLEAN VISUAL STAGE) */
 .showcase-section {
-  padding: clamp(56px, 7vw, 88px) clamp(24px, 4vw, 48px);
+  padding: clamp(64px, 7.5vw, 96px) clamp(24px, 4vw, 48px);
   background: var(--bg);
-  border-bottom: 1px solid var(--border);
 }
 
 .showcase-wide-wrap {
@@ -945,86 +943,61 @@ const toggleFaq = (idx: number) => {
 .ms-showcase-split {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
+  gap: 36px;
   align-items: center;
 }
 
 @media (min-width: 960px) {
   .ms-showcase-split {
-    grid-template-columns: 0.72fr 1.55fr;
-    gap: clamp(28px, 3.5vw, 48px);
+    grid-template-columns: 0.78fr 1.32fr;
+    gap: clamp(36px, 4.5vw, 64px);
   }
 }
 
 .ms-accordion {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
 }
 
 .ms-acc-item {
-  width: 100%;
-  text-align: left;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--border);
-  border-left: 3px solid transparent;
-  padding: 16px 18px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.ms-acc-item:hover {
-  background: var(--bg-subtle);
+  position: relative;
+  margin-left: -1.5px;
+  padding: 13px 0 13px 22px;
+  border-left: 2.5px solid transparent;
+  transition: border-color 0.22s ease;
 }
 
 .ms-acc-item.is-active {
   border-left-color: var(--accent);
-  background: var(--accent-soft);
+  padding-top: 16px;
+  padding-bottom: 18px;
 }
 
-.ms-acc-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+.ms-acc-trigger {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
-.ms-acc-label-wrap {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.ms-acc-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-light);
-}
-
-.ms-acc-item.is-active .ms-acc-num {
-  color: var(--accent);
-}
-
-.ms-acc-label {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text);
+.ms-acc-heading {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
   letter-spacing: -0.015em;
+  color: var(--text);
+  transition: color 0.2s ease;
 }
 
-.ms-acc-item.is-active .ms-acc-label {
+.ms-acc-trigger:hover .ms-acc-heading {
   color: var(--accent);
 }
 
-.ms-acc-chevron {
-  color: var(--icon-color);
-  transition: transform 0.2s ease, color 0.2s ease;
-  flex-shrink: 0;
-}
-
-.ms-acc-item.is-active .ms-acc-chevron {
-  transform: rotate(180deg);
+.ms-acc-item.is-active .ms-acc-heading {
   color: var(--accent);
 }
 
@@ -1032,43 +1005,54 @@ const toggleFaq = (idx: number) => {
   margin-top: 10px;
 }
 
-.ms-acc-title {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--text);
-  margin: 0 0 4px;
-  line-height: 1.35;
-}
-
 .ms-acc-desc {
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: var(--text-muted);
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.6;
   text-wrap: pretty;
+}
+
+.ms-acc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.25s ease, gap 0.2s ease;
+}
+
+.ms-acc-link:hover {
+  color: var(--link-hover);
+  gap: 8px;
+  text-decoration: underline;
 }
 
 .ms-studio-stage {
   position: relative;
-  border-radius: 6px;
-  padding: clamp(16px, 2.5vw, 28px);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  overflow: hidden;
+  width: 100%;
 }
 
 .ms-3d-frame {
   position: relative;
-  border-radius: 5px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid var(--border-dark);
-  background: var(--card-bg);
+  background: transparent;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.08),
+    0 20px 50px -14px rgba(15, 23, 42, 0.16);
 }
 
 .showcase-img {
   display: block;
   width: 100%;
   height: auto;
+  transform: scale(1.005);
   animation: showcaseFadeIn 0.25s ease-out;
 }
 
