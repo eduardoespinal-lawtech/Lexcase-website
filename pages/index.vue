@@ -158,8 +158,117 @@ const toggleFaq = (idx: number) => {
           </div>
         </div>
 
-        <!-- Columna Derecha: Captura de la aplicación con marco traslúcido estilo SAP -->
+        <!-- Columna Derecha: Captura de la aplicación con marco traslúcido y piezas 3D de vidrio Lexbell -->
         <div class="hero-app-col">
+          <!-- Pieza superior derecha (7 de Lexbell en cristal 3D traslúcido) -->
+          <svg
+            class="hero-glass-mark hero-glass-mark-tr"
+            viewBox="158 -16 440 440"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="glassBodyTr" x1="174" y1="0" x2="582" y2="408" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52" />
+                <stop offset="48%" stop-color="#D8C4FF" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.34" />
+              </linearGradient>
+              <linearGradient id="glassRimTr" x1="174" y1="0" x2="582" y2="408" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+                <stop offset="50%" stop-color="#E9D5FF" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.88" />
+              </linearGradient>
+              <filter id="glassGlowTr" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1E1054" flood-opacity="0.34" />
+                <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#E9D5FF" flood-opacity="0.35" />
+              </filter>
+            </defs>
+            <path
+              d="M190,0 H566 A16,16 0 0 1 582,16 V392 A16,16 0 0 1 566,408 H476 A16,16 0 0 1 460,392 V138 A16,16 0 0 0 444,122 H190 A16,16 0 0 1 174,106 V16 A16,16 0 0 1 190,0 Z"
+              fill="url(#glassBodyTr)"
+              stroke="url(#glassRimTr)"
+              stroke-width="14"
+              stroke-linejoin="round"
+              filter="url(#glassGlowTr)"
+            />
+            <path
+              d="M202,22 H554 A6,6 0 0 1 560,28 V380"
+              stroke="#FFFFFF"
+              stroke-opacity="0.72"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <!-- Pieza inferior izquierda (L de Lexbell en cristal 3D traslúcido) -->
+          <svg
+            class="hero-glass-mark hero-glass-mark-bl"
+            viewBox="-16 106 492 492"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="glassBodyBl" x1="0" y1="122" x2="460" y2="582" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46" />
+                <stop offset="52%" stop-color="#C4B5FD" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.38" />
+              </linearGradient>
+              <linearGradient id="glassRimBl" x1="0" y1="122" x2="460" y2="582" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+                <stop offset="50%" stop-color="#DDD6FE" stop-opacity="0.48" />
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.90" />
+              </linearGradient>
+              <filter id="glassGlowBl" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#151042" flood-opacity="0.34" />
+                <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#BFDBFE" flood-opacity="0.3" />
+              </filter>
+            </defs>
+            <path
+              d="M16,122 H106 A16,16 0 0 1 122,138 V444 A16,16 0 0 0 138,460 H444 A16,16 0 0 1 460,476 V566 A16,16 0 0 1 444,582 H16 A16,16 0 0 1 0,566 V138 A16,16 0 0 1 16,122 Z"
+              fill="url(#glassBodyBl)"
+              stroke="url(#glassRimBl)"
+              stroke-width="14"
+              stroke-linejoin="round"
+              filter="url(#glassGlowBl)"
+            />
+            <path
+              d="M24,148 V552 A6,6 0 0 0 30,558 H434"
+              stroke="#FFFFFF"
+              stroke-opacity="0.68"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <!-- Acento flotante inferior derecho (monograma Lexbell mini en cristal) -->
+          <svg
+            class="hero-glass-mark hero-glass-mark-br"
+            viewBox="-24 -24 630 630"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="glassBodyBr" x1="0" y1="0" x2="582" y2="582" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.54" />
+                <stop offset="100%" stop-color="#E9D5FF" stop-opacity="0.22" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M16,122 H106 A16,16 0 0 1 122,138 V444 A16,16 0 0 0 138,460 H444 A16,16 0 0 1 460,476 V566 A16,16 0 0 1 444,582 H16 A16,16 0 0 1 0,566 V138 A16,16 0 0 1 16,122 Z"
+              fill="url(#glassBodyBr)"
+              stroke="#FFFFFF"
+              stroke-opacity="0.88"
+              stroke-width="18"
+            />
+            <path
+              d="M190,0 H566 A16,16 0 0 1 582,16 V392 A16,16 0 0 1 566,408 H476 A16,16 0 0 1 460,392 V138 A16,16 0 0 0 444,122 H190 A16,16 0 0 1 174,106 V16 A16,16 0 0 1 190,0 Z"
+              fill="url(#glassBodyBr)"
+              stroke="#FFFFFF"
+              stroke-opacity="0.92"
+              stroke-width="18"
+            />
+          </svg>
+
           <div class="hero-glass-bezel">
             <div class="hero-app-frame">
               <img
@@ -492,7 +601,7 @@ const toggleFaq = (idx: number) => {
   font-weight: 500;
 }
 
-/* Columna Derecha: Captura de la aplicación con iluminación ambiental suave */
+/* Columna Derecha: Captura de la aplicación con piezas flotantes de cristal 3D Lexbell */
 .hero-app-col {
   position: relative;
   display: flex;
@@ -502,6 +611,8 @@ const toggleFaq = (idx: number) => {
 }
 
 .hero-glass-bezel {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 700px;
   padding: 10px;
@@ -511,6 +622,66 @@ const toggleFaq = (idx: number) => {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 28px 60px -14px rgba(10, 22, 68, 0.45);
+}
+
+.hero-glass-mark {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .hero-glass-mark {
+    display: block;
+  }
+}
+
+.hero-glass-mark-tr {
+  top: -30px;
+  right: -28px;
+  width: 78px;
+  height: 78px;
+  z-index: 3;
+  animation: lexbellFloatA 7s ease-in-out infinite;
+}
+
+.hero-glass-mark-bl {
+  bottom: -28px;
+  left: -26px;
+  width: 74px;
+  height: 74px;
+  z-index: 3;
+  animation: lexbellFloatB 8.5s ease-in-out infinite;
+}
+
+.hero-glass-mark-br {
+  bottom: -22px;
+  right: 26px;
+  width: 44px;
+  height: 44px;
+  z-index: 3;
+  filter: drop-shadow(0 10px 18px rgba(18, 12, 58, 0.36));
+  animation: lexbellFloatA 6.2s ease-in-out infinite reverse;
+}
+
+@keyframes lexbellFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes lexbellFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 7px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glass-mark-tr,
+  .hero-glass-mark-bl,
+  .hero-glass-mark-br {
+    animation: none;
+  }
 }
 
 .hero-app-frame {
