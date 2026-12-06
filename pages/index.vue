@@ -440,7 +440,14 @@ const toggleFaq = (idx: number) => {
   min-height: calc(100svh - 64px);
   display: flex;
   align-items: center;
-  background: linear-gradient(125deg, #2B72E8 0%, #1752D0 44%, #1A3A9C 82%, #182972 100%);
+  background-color: #2B45B8;
+  background-image:
+    radial-gradient(ellipse 65% 75% at 0% 0%, #6E9DF5 0%, rgba(110, 157, 245, 0) 62%),
+    radial-gradient(ellipse 60% 70% at 100% 30%, #A970F2 0%, rgba(169, 112, 242, 0) 60%),
+    radial-gradient(ellipse 65% 75% at 58% 12%, #6232C9 0%, rgba(98, 50, 201, 0) 65%),
+    radial-gradient(ellipse 60% 75% at 88% 100%, #7E3FD6 0%, rgba(126, 63, 214, 0) 62%),
+    radial-gradient(ellipse 70% 80% at 18% 95%, #2345B8 0%, rgba(35, 69, 184, 0) 68%),
+    linear-gradient(115deg, #3A6BE0 0%, #4E39C4 48%, #6B39CC 100%);
   border-bottom: 1px solid rgba(15, 23, 42, 0.12);
   overflow: hidden;
   padding: clamp(44px, 5.5vw, 72px) clamp(24px, 4vw, 48px);
