@@ -52,10 +52,6 @@ const legalLinks = computed(() => [
           <NuxtLink :to="localePath('index')" class="footer-brand-link" :aria-label="t('common.brand')">
             <LogoMark :size="20" />
           </NuxtLink>
-
-          <p class="footer-brand-tagline">
-            {{ t('footer.tagline') }}
-          </p>
         </div>
 
         <!-- Columnas de Enlaces -->
@@ -156,12 +152,12 @@ const legalLinks = computed(() => [
 
 @media (min-width: 960px) {
   .site-footer-top {
-    grid-template-columns: 360px 1fr;
-    gap: 60px;
+    grid-template-columns: 220px 1fr;
+    gap: 48px;
   }
 }
 
-/* Columna de Marca y Descargas */
+/* Columna de Marca */
 .footer-brand-col {
   display: flex;
   flex-direction: column;
@@ -171,15 +167,6 @@ const legalLinks = computed(() => [
 .footer-brand-link {
   display: inline-flex;
   text-decoration: none;
-  margin-bottom: 14px;
-}
-
-.footer-brand-tagline {
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--text-muted);
-  margin: 0;
-  max-width: 330px;
 }
 
 /* Grid de Enlaces */
