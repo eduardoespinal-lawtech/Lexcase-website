@@ -122,10 +122,45 @@ const legalLinks = computed(() => [
 
       <hr class="footer-divider" />
 
-      <!-- Sub-Footer: Copyright -->
+      <!-- Sub-Footer: Copyright + Redes Sociales (Estilo SAP) -->
       <div class="site-footer-bottom">
         <div class="footer-copyright">
           © {{ year }} Lexbell Technologies. {{ t('footer.rights') }}
+        </div>
+        <div class="footer-socials" aria-label="Redes sociales">
+          <a
+            href="https://www.instagram.com/golexbell/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-social-btn"
+            aria-label="Instagram"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="footer-social-btn"
+            aria-label="X"
+            @click.prevent
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="footer-social-btn"
+            aria-label="LinkedIn"
+            @click.prevent
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z" />
+            </svg>
+          </button>
         </div>
       </div>
     </div>
@@ -246,12 +281,39 @@ const legalLinks = computed(() => [
 /* Sub-footer */
 .site-footer-bottom {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  font-size: 13px;
+  color: #354a5f;
+}
+
+.footer-socials {
+  display: flex;
   align-items: center;
-  gap: 16px;
-  font-size: 12.5px;
-  color: var(--text-light);
+  gap: 12px;
+}
+
+.footer-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 6px;
+  color: #223548;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-social-btn:hover {
+  color: var(--accent);
+  background: #f8fafc;
+  border-color: var(--border-dark);
 }
 
 .footer-top-btn {
