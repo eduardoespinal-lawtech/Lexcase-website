@@ -45,6 +45,20 @@ const legalLinks = computed(() => [
 <template>
   <footer class="site-footer">
     <div class="site-footer-inner">
+      <button
+        type="button"
+        class="footer-top-btn"
+        :aria-label="locale === 'en' ? 'Back to top' : 'Volver arriba'"
+        :title="locale === 'en' ? 'Back to top' : 'Volver arriba'"
+        @click="scrollToTop"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="6" y1="5" x2="18" y2="5" />
+          <line x1="12" y1="19" x2="12" y2="9.5" />
+          <polyline points="8 13.5 12 9.5 16 13.5" />
+        </svg>
+      </button>
+
       <!-- Grid Principal: Identidad de Marca + 4 Columnas de Enlaces -->
       <div class="site-footer-top">
         <!-- Columna de Marca -->
@@ -108,24 +122,11 @@ const legalLinks = computed(() => [
 
       <hr class="footer-divider" />
 
-      <!-- Sub-Footer: Copyright + Back to top -->
+      <!-- Sub-Footer: Copyright -->
       <div class="site-footer-bottom">
         <div class="footer-copyright">
           © {{ year }} Lexbell Technologies. {{ t('footer.rights') }}
         </div>
-        <button
-          type="button"
-          class="footer-top-btn"
-          :aria-label="locale === 'en' ? 'Back to top' : 'Volver arriba'"
-          :title="locale === 'en' ? 'Back to top' : 'Volver arriba'"
-          @click="scrollToTop"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="6" y1="5" x2="18" y2="5" />
-            <line x1="12" y1="19" x2="12" y2="9.5" />
-            <polyline points="8 13.5 12 9.5 16 13.5" />
-          </svg>
-        </button>
       </div>
     </div>
   </footer>
@@ -141,6 +142,7 @@ const legalLinks = computed(() => [
 }
 
 .site-footer-inner {
+  position: relative;
   max-width: 1280px;
   margin: 0 auto;
   padding: 56px clamp(24px, 4vw, 48px) 32px;
@@ -150,6 +152,7 @@ const legalLinks = computed(() => [
   display: grid;
   grid-template-columns: 1fr;
   gap: 40px;
+  padding-right: 48px;
 }
 
 @media (min-width: 960px) {
@@ -252,11 +255,14 @@ const legalLinks = computed(() => [
 }
 
 .footer-top-btn {
+  position: absolute;
+  top: 44px;
+  right: clamp(16px, 3.2vw, 36px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   background: transparent;
   border: none;
