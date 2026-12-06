@@ -13,13 +13,13 @@ withDefaults(defineProps<{ light?: boolean; size?: number }>(), {
     <svg
       :width="size"
       :height="size"
-      viewBox="0 0 464 464"
+      viewBox="0 0 582 582"
       fill="none"
       aria-hidden="true"
       class="lexbell-icon-mark"
     >
-      <path d="M0 0 H104 V360 H338 V464 H0 Z" fill="currentColor" />
-      <path d="M126 0 H464 V464 H360 V104 H126 Z" class="lexbell-mark-accent" />
+      <path d="M16,122 H106 A16,16 0 0 1 122,138 V444 A16,16 0 0 0 138,460 H444 A16,16 0 0 1 460,476 V566 A16,16 0 0 1 444,582 H16 A16,16 0 0 1 0,566 V138 A16,16 0 0 1 16,122 Z" fill="currentColor" />
+      <path d="M190,0 H566 A16,16 0 0 1 582,16 V392 A16,16 0 0 1 566,408 H476 A16,16 0 0 1 460,392 V138 A16,16 0 0 0 444,122 H190 A16,16 0 0 1 174,106 V16 A16,16 0 0 1 190,0 Z" class="lexbell-mark-accent" />
     </svg>
     <span class="lexbell-text">Lexbell</span>
   </span>
@@ -46,7 +46,7 @@ withDefaults(defineProps<{ light?: boolean; size?: number }>(), {
 }
 
 .lexbell-mark-accent {
-  fill: #1D5FD6;
+  fill: #2260C4;
 }
 
 :root.dark .lexbell-mark-accent {

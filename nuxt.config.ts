@@ -57,11 +57,11 @@ export default defineNuxtConfig({
         { name: 'twitter:image', content: 'https://lex-bell.com/og-image.png' }
       ],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=3' },
-        { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/icon.png?v=3' },
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=3', sizes: 'any' },
-        { rel: 'mask-icon', href: '/favicon.svg?v=3', color: '#1D5FD6' },
-        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=3' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=4' },
+        { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/icon.png?v=4' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=4', sizes: 'any' },
+        { rel: 'mask-icon', href: '/favicon.svg?v=4', color: '#2260C4' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=4' },
         { rel: 'manifest', href: '/site.webmanifest' }
       ]
     }
