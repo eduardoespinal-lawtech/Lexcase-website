@@ -134,6 +134,16 @@ export default defineNuxtConfig({
         '/en/blog/secreto-profesional-abogados-nube-seguridad/',
         '/blog/mejores-programas-gestion-expedientes-abogados-2026/',
         '/en/blog/mejores-programas-gestion-expedientes-abogados-2026/',
+        '/blog/como-detectar-conflictos-interes-despacho-legal/',
+        '/en/blog/como-detectar-conflictos-interes-despacho-legal/',
+        '/blog/organizar-expedientes-digitales-abogados-sin-nube/',
+        '/en/blog/organizar-expedientes-digitales-abogados-sin-nube/',
+        '/blog/control-honorarios-gastos-reembolsables-abogados/',
+        '/en/blog/control-honorarios-gastos-reembolsables-abogados/',
+        '/blog/estrategia-respaldos-locales-cifrados-oficina-legal/',
+        '/en/blog/estrategia-respaldos-locales-cifrados-oficina-legal/',
+        '/blog/gestion-audiencias-diligencias-sin-internet-tribunales/',
+        '/en/blog/gestion-audiencias-diligencias-sin-internet-tribunales/',
         '/sitemap.xml',
         '/robots.txt'
       ]

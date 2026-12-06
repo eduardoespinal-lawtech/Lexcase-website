@@ -5,10 +5,14 @@ const props = defineProps<{
 }>()
 
 const variant = computed(() => {
+  if (props.slug.includes('conflictos')) return 'network'
+  if (props.slug.includes('honorarios')) return 'finance'
+  if (props.slug.includes('respaldos')) return 'backup'
+  if (props.slug.includes('audiencias')) return 'courtroom'
   if (props.slug.includes('plazos')) return 'deadlines'
   if (props.slug.includes('secreto') || props.slug.includes('privacidad')) return 'privacy'
-  if (props.slug.includes('programas') || props.slug.includes('expedientes')) return 'software'
-  const fallbacks = ['deadlines', 'privacy', 'software']
+  if (props.slug.includes('programas') || props.slug.includes('organizar') || props.slug.includes('expedientes')) return 'software'
+  const fallbacks = ['deadlines', 'privacy', 'software', 'network', 'finance', 'backup', 'courtroom']
   return fallbacks[props.index % fallbacks.length]
 })
 </script>
@@ -78,6 +82,93 @@ const variant = computed(() => {
       <!-- Orbit nodes -->
       <circle cx="134" cy="135" r="4.5" fill="#93C5FD" />
       <circle cx="346" cy="135" r="4.5" fill="#C4B5FD" />
+    </svg>
+
+    <!-- 4. NETWORK / CONFLICT OF INTEREST TOPOLOGY -->
+    <svg v-else-if="variant === 'network'" viewBox="0 0 480 270" fill="none" class="blog-cover-svg">
+      <defs>
+        <linearGradient id="bcNetBg" x1="0" y1="0" x2="480" y2="270" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1E293B" />
+          <stop offset="50%" stop-color="#2B45B8" />
+          <stop offset="100%" stop-color="#6232C9" />
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bcNetBg)" />
+      <circle cx="240" cy="135" r="96" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="4 6" />
+      <line x1="138" y1="84" x2="240" y2="135" stroke="#93C5FD" stroke-width="2" />
+      <line x1="342" y1="84" x2="240" y2="135" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" />
+      <line x1="138" y1="186" x2="240" y2="135" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" />
+      <line x1="342" y1="186" x2="240" y2="135" stroke="#C4B5FD" stroke-width="2" />
+      <circle cx="138" cy="84" r="14" fill="#FFFFFF" fill-opacity="0.18" stroke="#93C5FD" stroke-width="2" />
+      <circle cx="342" cy="84" r="14" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.8" />
+      <circle cx="138" cy="186" r="14" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.8" />
+      <circle cx="342" cy="186" r="14" fill="#FFFFFF" fill-opacity="0.18" stroke="#C4B5FD" stroke-width="2" />
+      <circle cx="240" cy="135" r="24" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="2.2" />
+      <circle cx="240" cy="135" r="8" fill="#FFFFFF" />
+    </svg>
+
+    <!-- 5. FINANCE / FEES & DISBURSEMENTS LEDGER -->
+    <svg v-else-if="variant === 'finance'" viewBox="0 0 480 270" fill="none" class="blog-cover-svg">
+      <defs>
+        <linearGradient id="bcFinBg" x1="0" y1="0" x2="480" y2="270" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1D4ED8" />
+          <stop offset="55%" stop-color="#3730A3" />
+          <stop offset="100%" stop-color="#581C87" />
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bcFinBg)" />
+      <line x1="96" y1="210" x2="384" y2="210" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.6" />
+      <rect x="128" y="156" width="38" height="54" rx="5" fill="#FFFFFF" fill-opacity="0.2" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.2" />
+      <rect x="188" y="128" width="38" height="82" rx="5" fill="#FFFFFF" fill-opacity="0.28" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.2" />
+      <rect x="248" y="102" width="38" height="108" rx="5" fill="#93C5FD" fill-opacity="0.42" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.4" />
+      <rect x="308" y="74" width="38" height="136" rx="5" fill="#FFFFFF" fill-opacity="0.88" />
+      <path d="M147 142 L207 114 L267 88 L327 60" stroke="#FFFFFF" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round" />
+      <circle cx="327" cy="60" r="5" fill="#FFFFFF" />
+    </svg>
+
+    <!-- 6. BACKUP / 3-2-1 LOCAL RESILIENCE -->
+    <svg v-else-if="variant === 'backup'" viewBox="0 0 480 270" fill="none" class="blog-cover-svg">
+      <defs>
+        <linearGradient id="bcBakBg" x1="0" y1="0" x2="480" y2="270" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0F172A" />
+          <stop offset="50%" stop-color="#1E40AF" />
+          <stop offset="100%" stop-color="#6D28D9" />
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bcBakBg)" />
+      <!-- Three stacked encrypted disk layers -->
+      <rect x="136" y="64" width="208" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.6" />
+      <rect x="136" y="116" width="208" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.16" stroke="#93C5FD" stroke-opacity="0.6" stroke-width="1.5" />
+      <rect x="136" y="168" width="208" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.12" stroke="#C4B5FD" stroke-opacity="0.55" stroke-width="1.5" />
+      <circle cx="164" cy="83" r="5" fill="#FFFFFF" />
+      <circle cx="164" cy="135" r="5" fill="#93C5FD" />
+      <circle cx="164" cy="187" r="5" fill="#C4B5FD" />
+      <line x1="184" y1="83" x2="316" y2="83" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="184" y1="135" x2="292" y2="135" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="184" y1="187" x2="276" y2="187" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" />
+    </svg>
+
+    <!-- 7. COURTROOM / OFFLINE ACCESS -->
+    <svg v-else-if="variant === 'courtroom'" viewBox="0 0 480 270" fill="none" class="blog-cover-svg">
+      <defs>
+        <linearGradient id="bcCrtBg" x1="0" y1="0" x2="480" y2="270" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2563EB" />
+          <stop offset="55%" stop-color="#4338CA" />
+          <stop offset="100%" stop-color="#7E22CE" />
+        </linearGradient>
+      </defs>
+      <rect width="480" height="270" fill="url(#bcCrtBg)" />
+      <!-- Minimalist legal pillars & scales geometry -->
+      <line x1="126" y1="210" x2="354" y2="210" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="240" y1="62" x2="240" y2="210" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2" />
+      <line x1="152" y1="102" x2="328" y2="102" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="240" cy="102" r="7" fill="#FFFFFF" />
+      <rect x="128" y="148" width="56" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.24" stroke="#FFFFFF" stroke-width="1.5" />
+      <rect x="296" y="148" width="56" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.24" stroke="#FFFFFF" stroke-width="1.5" />
+      <line x1="156" y1="102" x2="140" y2="148" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.3" />
+      <line x1="156" y1="102" x2="172" y2="148" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.3" />
+      <line x1="324" y1="102" x2="308" y2="148" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.3" />
+      <line x1="324" y1="102" x2="340" y2="148" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.3" />
     </svg>
 
     <!-- 3. SOFTWARE / ARCHITECTURE & MODULAR SYSTEMS -->

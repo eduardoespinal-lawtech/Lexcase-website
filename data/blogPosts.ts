@@ -466,6 +466,433 @@ export const blogPosts: BlogPost[] = [
         <p class="mt-4">To examine the regulatory and ethical consequences of storing client documents on shared cloud servers, read our deep dive on <a href="/en/blog/secreto-profesional-abogados-nube-seguridad/">attorney-client privilege in the digital age and cloud risks</a>.</p>
       `
     }
+  },
+  {
+    slug: 'como-detectar-conflictos-interes-despacho-legal',
+    coverImage: '/screenshots/showcase-connections.webp',
+    title: {
+      es: 'Cómo detectar conflictos de interés en tu despacho antes de aceptar un caso',
+      en: 'How to Detect Conflicts of Interest in Your Law Firm Before Taking a Case'
+    },
+    description: {
+      es: 'Establece un protocolo de verificación de partes, empresas vinculadas y contrapartes previas para proteger tu ética profesional y evitar nulidades o recusaciones.',
+      en: 'Build a reliable conflict-checking workflow across parties, corporate entities, and former counterparties to safeguard professional ethics and avoid disqualification.'
+    },
+    category: {
+      es: 'Práctica Procesal',
+      en: 'Court Practice'
+    },
+    date: '2026-12-04',
+    readTime: {
+      es: '5 min de lectura',
+      en: '5 min read'
+    },
+    author: {
+      name: 'Equipo Legal de Lexbell',
+      role: {
+        es: 'Especialistas en Derecho Procesal y LegalTech',
+        en: 'Specialists in Procedural Law and LegalTech'
+      }
+    },
+    keywords: {
+      es: [
+        'conflicto de interés abogados',
+        'mapa de vínculos despacho legal',
+        'ética profesional abogacía',
+        'control de contrapartes',
+        'verificación de clientes'
+      ],
+      en: [
+        'legal conflict of interest check',
+        'law firm conflict checking',
+        'party relationship mapping',
+        'legal ethics compliance'
+      ]
+    },
+    content: {
+      es: `
+        <p class="lead">Aceptar un expediente sin verificar antes si tu oficina ya representó a la contraparte —o a una sociedad vinculada— es uno de los riesgos éticos y reputacionales más costosos en el ejercicio independiente.</p>
+
+        <h2>1. Por qué la memoria y las hojas de cálculo fallan</h2>
+        <p>Cuando un abogado maneja decenas o cientos de expedientes a lo largo de los años, confiar únicamente en la memoria o en búsquedas aisladas de texto suele dejar pasar vínculos indirectos: socios comerciales, garantes solidarios, representantes legales o filiales corporativas con distinto nombre comercial.</p>
+
+        <h2>2. Qué debes cruzar antes de abrir cada expediente</h2>
+        <ul>
+          <li><strong>Partes directas:</strong> nombres completos, cédulas, pasaportes y RNC de demandantes, demandados, querellantes e imputados.</li>
+          <li><strong>Entidades relacionadas:</strong> compañías donde el prospecto figura como socio, gerente o apoderado.</li>
+          <li><strong>Historial de asuntos cerrados:</strong> un conflicto de interés no desaparece automáticamente cuando un proceso concluye por sentencia o acuerdo.</li>
+        </ul>
+
+        <h2>3. Mapeo visual de vínculos en segundos</h2>
+        <p>En lugar de revisar carpetas manualmente, un <strong>mapa de conexiones local</strong> permite visualizar en un grafo cómo se relacionan clientes, contrapartes, testigos y expedientes anteriores en tu propia base de datos, sin exponer nombres confidenciales en servicios externos.</p>
+
+        <div class="callout-tip">
+          <strong>Buena práctica de admisión:</strong> Antes de recibir documentación sensible de un cliente potencial, registra únicamente los nombres de las partes involucradas y ejecuta la búsqueda de vínculos. Así previenes cualquier contaminación informativa.
+        </div>
+
+        <h2>4. Conclusión</h2>
+        <p>Un control previo de conflictos de interés toma menos de un minuto cuando tus contactos y expedientes están estructurados en una misma base local, blindando tu reputación y la validez de tu representación en juicio.</p>
+      `,
+      en: `
+        <p class="lead">Accepting a new matter without checking whether your practice previously represented the opposing party—or an affiliated company—is one of the costliest ethical and reputational risks in independent legal practice.</p>
+
+        <h2>1. Why Memory and Spreadsheets Break Down</h2>
+        <p>As a solo practice accumulates dozens or hundreds of matters over time, relying on memory or scattered spreadsheets misses indirect relationships: co-signers, corporate officers, parent companies, and former counterparties operating under a different trade name.</p>
+
+        <h2>2. What to Cross-Check Before Opening a Matter</h2>
+        <ul>
+          <li><strong>Direct parties:</strong> full names and tax or national IDs of plaintiffs, defendants, and key witnesses.</li>
+          <li><strong>Related entities:</strong> companies where a prospective client or opponent serves as director, shareholder, or legal representative.</li>
+          <li><strong>Closed matters:</strong> confidentiality and conflict duties survive long after a case closes or settles.</li>
+        </ul>
+
+        <h2>3. Visual Relationship Mapping in Seconds</h2>
+        <p>Rather than manually searching folders, a <strong>local connection map</strong> reveals how clients, opposing parties, companies, and archived cases intersect directly on your machine—without uploading sensitive names to a third-party server.</p>
+
+        <div class="callout-tip">
+          <strong>Intake best practice:</strong> Run the conflict check with party names before reviewing confidential evidence from a prospective client so you avoid any accidental information taint.
+        </div>
+
+        <h2>4. Conclusion</h2>
+        <p>When contacts and case records live in one structured local database, running a thorough conflict check takes seconds and protects both your ethical standing and your clients.</p>
+      `
+    }
+  },
+  {
+    slug: 'organizar-expedientes-digitales-abogados-sin-nube',
+    coverImage: '/screenshots/showcase-docs.webp',
+    title: {
+      es: 'Cómo organizar tus expedientes digitales sin depender de la nube ni carpetas caóticas',
+      en: 'How to Organize Digital Case Files Without Relying on the Cloud or Messy Folders'
+    },
+    description: {
+      es: 'Diseña una estructura local limpia para escritos, pruebas, sentencias y anexos en PDF que puedas encontrar al instante en tu computadora.',
+      en: 'Design a clean local folder and indexing structure for pleadings, exhibits, rulings, and PDFs so you can locate any document instantly on your computer.'
+    },
+    category: {
+      es: 'LegalTech y Software',
+      en: 'LegalTech & Software'
+    },
+    date: '2026-11-28',
+    readTime: {
+      es: '6 min de lectura',
+      en: '6 min read'
+    },
+    author: {
+      name: 'Equipo de Producto Lexbell',
+      role: {
+        es: 'Ingeniería de Software Legal',
+        en: 'Legal Software Engineering'
+      }
+    },
+    keywords: {
+      es: [
+        'organizar expedientes digitales',
+        'carpetas legales abogados',
+        'gestión documental local',
+        'archivos pdf jurídicos',
+        'oficina sin papel abogados'
+      ],
+      en: [
+        'organize legal case files',
+        'digital legal filing system',
+        'local legal document management',
+        'paperless law office'
+      ]
+    },
+    content: {
+      es: `
+        <p class="lead">Tener miles de PDFs sueltos en el Escritorio o en subcarpetas infinitas como <em>"Demanda_final_v3_CORREGIDA.pdf"</em> cuesta horas cada semana y aumenta el riesgo de depositar el documento equivocado ante el tribunal.</p>
+
+        <h2>1. Convención de nombres que sí se mantiene en el tiempo</h2>
+        <p>La regla más efectiva para cualquier abogado litigante es iniciar cada archivo con la fecha en formato internacional <code>AAAA-MM-DD</code> seguida del tipo de pieza procesal:</p>
+        <ul>
+          <li><code>2026-11-12_Acto_Emplazamiento.pdf</code></li>
+          <li><code>2026-11-20_Escrito_Defensa.pdf</code></li>
+          <li><code>2026-12-01_Inventario_Documentos.pdf</code></li>
+        </ul>
+        <p>De esta forma, el orden cronológico del expediente se mantiene automáticamente sin importar el sistema operativo.</p>
+
+        <h2>2. Separar por etapas, no solo por tipo de archivo</h2>
+        <p>Agrupa los documentos dentro de cada expediente en cuatro bloques claros: <strong>1. Actos y escritos</strong>, <strong>2. Pruebas y anexos</strong>, <strong>3. Resoluciones y sentencias</strong>, y <strong>4. Comunicaciones y recibos</strong>.</p>
+
+        <h2>3. Vista previa instantánea sin abrir diez ventanas</h2>
+        <p>Con una aplicación nativa de escritorio como <strong>Lexbell</strong>, tus carpetas y archivos permanecen directamente en tu disco duro, pero vinculados al expediente, con vista previa rápida de PDFs y búsqueda instantánea sin esperar descargas ni depender de internet.</p>
+
+        <h2>4. Conclusión</h2>
+        <p>El orden documental no requiere subir los secretos de tus clientes a servidores de terceros. Una nomenclatura consistente combinada con una bóveda local estructurada te devuelve velocidad y tranquilidad en cada audiencia.</p>
+      `,
+      en: `
+        <p class="lead">Leaving thousands of loose PDFs on your Desktop or buried inside nested folders named <em>"Motion_final_v3_REVISED.pdf"</em> wastes hours every week and increases the risk of filing the wrong version with the court.</p>
+
+        <h2>1. A Naming Convention That Actually Sticks</h2>
+        <p>The simplest discipline for litigators is starting every file with an ISO date (<code>YYYY-MM-DD</code>) followed by the document type:</p>
+        <ul>
+          <li><code>2026-11-12_Summons_Complaint.pdf</code></li>
+          <li><code>2026-11-20_Answer_Brief.pdf</code></li>
+          <li><code>2026-12-01_Exhibit_Index.pdf</code></li>
+        </ul>
+        <p>This guarantees chronological sorting automatically across Mac and Windows.</p>
+
+        <h2>2. Group by Procedural Stage</h2>
+        <p>Inside each matter, divide files into four predictable buckets: <strong>1. Pleadings & Filings</strong>, <strong>2. Evidence & Exhibits</strong>, <strong>3. Orders & Rulings</strong>, and <strong>4. Correspondence & Receipts</strong>.</p>
+
+        <h2>3. Instant Previews Without Cloud Lag</h2>
+        <p>With a native desktop app like <strong>Lexbell</strong>, your folders and PDFs stay on your own drive while remaining linked directly to each case—giving you instant previews and search without waiting on uploads or browser tabs.</p>
+
+        <h2>4. Conclusion</h2>
+        <p>Clean legal document management does not require handing client files to third-party cloud vendors. Consistent naming paired with a local vault delivers speed and full ownership.</p>
+      `
+    }
+  },
+  {
+    slug: 'control-honorarios-gastos-reembolsables-abogados',
+    coverImage: '/screenshots/showcase-billing.webp',
+    title: {
+      es: 'Control de honorarios, suplidos y cuentas por cobrar para el abogado independiente',
+      en: 'Managing Legal Fees, Client Disbursements, and Receivables for Solo Attorneys'
+    },
+    description: {
+      es: 'Evita fugas de ingresos por gastos de alguacil, impuestos y diligencias no cobradas llevando un registro claro de honorarios y saldos por expediente.',
+      en: 'Stop losing revenue on unbilled court fees, process servers, and disbursements by tracking fees and balances cleanly per matter.'
+    },
+    category: {
+      es: 'Gestión de Despachos',
+      en: 'Law Firm Management'
+    },
+    date: '2026-11-21',
+    readTime: {
+      es: '5 min de lectura',
+      en: '5 min read'
+    },
+    author: {
+      name: 'Equipo Legal de Lexbell',
+      role: {
+        es: 'Consultores en Gestión Jurídica',
+        en: 'Legal Operations Consultants'
+      }
+    },
+    keywords: {
+      es: [
+        'control de honorarios abogados',
+        'gastos reembolsables despacho',
+        'suplidos legales',
+        'cuentas por cobrar abogados',
+        'facturación legal'
+      ],
+      en: [
+        'legal fee tracking',
+        'law firm disbursements',
+        'solo attorney billing',
+        'legal accounts receivable'
+      ]
+    },
+    content: {
+      es: `
+        <p class="lead">Muchos abogados independientes pierden entre un 10% y un 18% de sus ingresos anuales no por falta de trabajo, sino por olvidar registrar gastos menores de alguacil, certificaciones, copias y avances que terminan saliendo de su propio bolsillo.</p>
+
+        <h2>1. Distingue siempre honorarios de gastos reembolsables</h2>
+        <p>Mezclar los honorarios profesionales con los gastos operativos del proceso (tasas judiciales, impuestos de registro, traslados de alguacil) distorsiona la rentabilidad real de cada caso y genera fricción al rendir cuentas al cliente.</p>
+
+        <h2>2. Registra el movimiento en el momento en que ocurre</h2>
+        <p>Anotar un gasto al final del mes casi siempre garantiza olvidos. Mantener el registro de pagos y desembolsos dentro del mismo expediente —con fecha, concepto y moneda (DOP o USD)— te permite saber el saldo exacto en cualquier llamada con el cliente.</p>
+
+        <h2>3. Seguimiento claro de igualas y cuotas acordadas</h2>
+        <ul>
+          <li>Define desde el inicio el monto total pactado o la estructura por etapas procesales.</li>
+          <li>Registra cada abono parcial para visualizar el saldo pendiente en tiempo real.</li>
+          <li>Conserva los comprobantes dentro de la carpeta del caso para responder dudas sin buscar en correos antiguos.</li>
+        </ul>
+
+        <h2>4. Conclusión</h2>
+        <p>No necesitas un ERP contable complejo para tener finanzas sanas en tu oficina legal. Un control por expediente claro, rápido y local te asegura cobrar lo justo por cada hora y cada gestión realizada.</p>
+      `,
+      en: `
+        <p class="lead">Many independent attorneys quietly lose 10% to 18% of annual revenue not from lack of clients, but from forgetting to log process-server costs, filing stamps, certifications, and client advances paid out of pocket.</p>
+
+        <h2>1. Separate Professional Fees from Reimbursable Expenses</h2>
+        <p>Blending legal fees with court costs and filing disbursements hides the true margin of each case and creates confusion when presenting statements to clients.</p>
+
+        <h2>2. Log Every Entry Inside the Matter Immediately</h2>
+        <p>Waiting until month-end guarantees missed items. Recording fees, advances, and partial payments inside the case itself—in USD or DOP—lets you answer any client balance question in seconds.</p>
+
+        <h2>3. Clear Visibility on Retainers and Milestones</h2>
+        <ul>
+          <li>Record the agreed fee structure or procedural milestone schedule at case intake.</li>
+          <li>Track every installment so pending balances stay visible at a glance.</li>
+          <li>Keep receipts linked to the matter instead of hunting through email threads.</li>
+        </ul>
+
+        <h2>4. Conclusion</h2>
+        <p>You do not need bloated accounting software to run a healthy solo practice. Clear per-case fee and disbursement tracking ensures you collect every dollar earned.</p>
+      `
+    }
+  },
+  {
+    slug: 'estrategia-respaldos-locales-cifrados-oficina-legal',
+    coverImage: '/screenshots/showcase-cases.webp',
+    title: {
+      es: 'Estrategia 3-2-1 de respaldos locales para proteger tus expedientes ante fallos o ransomware',
+      en: 'The 3-2-1 Local Backup Strategy to Protect Legal Case Files Against Hardware Failure and Ransomware'
+    },
+    description: {
+      es: 'Aprende cómo aplicar la regla 3-2-1 con copias locales cifradas para blindar la información de tus clientes contra pérdida de equipo, robos o secuestro de datos.',
+      en: 'Learn how to apply the 3-2-1 rule with encrypted local backups to safeguard client records against hardware failure, theft, or ransomware.'
+    },
+    category: {
+      es: 'Privacidad y Seguridad',
+      en: 'Privacy & Security'
+    },
+    date: '2026-11-14',
+    readTime: {
+      es: '5 min de lectura',
+      en: '5 min read'
+    },
+    author: {
+      name: 'Equipo de Ingeniería de Lexbell',
+      role: {
+        es: 'Arquitectura de Privacidad y Seguridad Local',
+        en: 'Local Privacy & Security Architecture'
+      }
+    },
+    keywords: {
+      es: [
+        'respaldo local expedientes',
+        'regla 3-2-1 abogados',
+        'protección ransomware despacho',
+        'copia de seguridad cifrada',
+        'seguridad informática legal'
+      ],
+      en: [
+        '3-2-1 backup law firm',
+        'encrypted local legal backup',
+        'ransomware protection attorneys',
+        'legal data resilience'
+      ]
+    },
+    content: {
+      es: `
+        <p class="lead">Trabajar 100% local te protege de filtraciones masivas en la nube, pero solo si combinas esa soberanía con una rutina disciplinada de respaldos que proteja tu oficina ante un fallo de disco, robo o accidente.</p>
+
+        <h2>1. Qué es la regla 3-2-1 aplicada a un despacho jurídico</h2>
+        <ul>
+          <li><strong>3 copias de tus datos:</strong> tu base de trabajo activa en la computadora más dos copias de respaldo.</li>
+          <li><strong>2 soportes distintos:</strong> por ejemplo, el SSD interno de tu equipo y un disco externo cifrado (USB-C / SSD portátil).</li>
+          <li><strong>1 copia fuera de la oficina:</strong> un segundo disco cifrado guardado en tu domicilio o caja de seguridad, desconectado de la red.</li>
+        </ul>
+
+        <h2>2. Por qué una copia desconectada vence al ransomware</h2>
+        <p>Los ataques modernos de ransomware buscan y cifran también las carpetas sincronizadas automáticamente en la nube. Un respaldo físico desconectado (<em>air-gapped</em>) es completamente inaccesible para cualquier malware.</p>
+
+        <h2>3. Activa el cifrado de disco nativo</h2>
+        <p>En <strong>macOS</strong>, activa <em>FileVault</em>; en <strong>Windows</strong>, activa <em>BitLocker</em>. Así, incluso en el peor escenario de robo físico de tu portátil, nadie podrá leer un solo expediente sin tu clave.</p>
+
+        <h2>4. Conclusión</h2>
+        <p>Exportar un respaldo completo desde <strong>Lexbell</strong> toma segundos. Convertir ese hábito en una rutina semanal garantiza continuidad absoluta para tu práctica legal sin sacrificar la confidencialidad.</p>
+      `,
+      en: `
+        <p class="lead">Working 100% locally shields you from mass cloud breaches—provided you pair that ownership with a disciplined backup routine that protects your firm from drive failure, theft, or accidents.</p>
+
+        <h2>1. The 3-2-1 Rule for Legal Practices</h2>
+        <ul>
+          <li><strong>3 copies of your data:</strong> your live working database plus two independent backups.</li>
+          <li><strong>2 different media types:</strong> your computer's internal SSD plus an encrypted external SSD.</li>
+          <li><strong>1 off-site copy:</strong> a second encrypted drive stored at home or in a safe, physically disconnected from the internet.</li>
+        </ul>
+
+        <h2>2. Why an Offline Copy Defeats Ransomware</h2>
+        <p>Modern ransomware automatically encrypts synced cloud folders alongside local drives. A physically disconnected (<em>air-gapped</em>) backup cannot be touched by remote malware.</p>
+
+        <h2>3. Enable Full-Disk Encryption</h2>
+        <p>Turn on <em>FileVault</em> on <strong>macOS</strong> or <em>BitLocker</em> on <strong>Windows</strong>. Even if a laptop is lost or stolen, every case file remains unreadable without your credentials.</p>
+
+        <h2>4. Conclusion</h2>
+        <p>Creating a full local backup in <strong>Lexbell</strong> takes seconds. Turning that into a weekly habit gives your practice true resilience without surrendering client confidentiality.</p>
+      `
+    }
+  },
+  {
+    slug: 'gestion-audiencias-diligencias-sin-internet-tribunales',
+    coverImage: '/screenshots/showcase-tasks.webp',
+    title: {
+      es: 'Cómo consultar tus expedientes y audiencias en tribunales sin señal ni conexión a internet',
+      en: 'How to Access Case Files and Hearing Notes in Courthouses Without Signal or Internet'
+    },
+    description: {
+      es: 'Por qué las plataformas web fallan en salas de audiencia con mala cobertura y cómo una aplicación nativa offline garantiza acceso inmediato a tus escritos y fechas.',
+      en: 'Why browser-based legal software fails inside low-signal courtrooms and how a native offline desktop app guarantees instant access to briefs and dates.'
+    },
+    category: {
+      es: 'Práctica Procesal',
+      en: 'Court Practice'
+    },
+    date: '2026-11-05',
+    readTime: {
+      es: '4 min de lectura',
+      en: '4 min read'
+    },
+    author: {
+      name: 'Equipo Legal de Lexbell',
+      role: {
+        es: 'Especialistas en Derecho Procesal y LegalTech',
+        en: 'Specialists in Procedural Law and LegalTech'
+      }
+    },
+    keywords: {
+      es: [
+        'expedientes sin internet',
+        'software legal offline',
+        'audiencias judiciales sin señal',
+        'app abogados mac windows',
+        'litigio sin conexión'
+      ],
+      en: [
+        'offline legal software',
+        'courtroom without internet',
+        'offline case management',
+        'native legal desktop app'
+      ]
+    },
+    content: {
+      es: `
+        <p class="lead">Cualquier abogado litigante conoce la sensación: el juez pregunta por la fecha exacta de una notificación o por un anexo del inventario, abres el navegador y la página se queda cargando porque en el palacio de justicia no hay señal.</p>
+
+        <h2>1. El punto débil de las plataformas 100% web</h2>
+        <p>Las herramientas legales que dependen exclusivamente de un navegador y un servidor remoto se vuelven inutilizables justo en el momento de mayor presión: salas de audiencias con muros gruesos, desplazamientos a tribunales de provincia o cortes temporales de red.</p>
+
+        <h2>2. Ventajas reales de una arquitectura nativa offline</h2>
+        <ul>
+          <li><strong>Apertura en milisegundos:</strong> abres tu portátil y tus expedientes, notas de audiencia y PDFs responden al instante.</li>
+          <li><strong>Cero sesiones expiradas:</strong> nunca pierdes tiempo esperando un código SMS de verificación cuando no hay cobertura móvil.</li>
+          <li><strong>Registro inmediato de la nueva fecha:</strong> apenas el tribunal fija el próximo rol de audiencia, actualizas el calendario y las diligencias pendientes en el acto.</li>
+        </ul>
+
+        <h2>3. Checklist rápido antes de salir a audiencia</h2>
+        <p>La noche anterior, verifica que el expediente tenga vinculados el último escrito depositado, el inventario de documentos en PDF y la lista de tareas procesales. Al trabajar de forma local en <strong>Lexbell</strong>, todo viaja contigo automáticamente en tu equipo.</p>
+
+        <h2>4. Conclusión</h2>
+        <p>En sala de audiencias la seguridad y la rapidez proyectan autoridad. Contar con tus expedientes disponibles sin depender de la señal elimina un punto de fallo crítico en tu litigio diario.</p>
+      `,
+      en: `
+        <p class="lead">Every courtroom litigator knows the moment: the judge asks for the exact filing date of a notice or an exhibit number, you open your browser, and the spinner freezes because the courthouse has zero cell reception.</p>
+
+        <h2>1. The Hidden Fragility of Browser-Only Tools</h2>
+        <p>Legal platforms that rely exclusively on remote servers fail precisely under peak pressure—inside thick-walled courtrooms, during travel to regional venues, or during brief ISP outages.</p>
+
+        <h2>2. Real Advantages of Native Offline Architecture</h2>
+        <ul>
+          <li><strong>Millisecond access:</strong> open your laptop and your matters, hearing notes, and PDFs load instantaneously.</li>
+          <li><strong>No expired logins:</strong> never get locked out waiting for an SMS two-factor code in a dead zone.</li>
+          <li><strong>Immediate scheduling:</strong> the moment the judge announces the next hearing date, log it and attach follow-up tasks on the spot.</li>
+        </ul>
+
+        <h2>3. Quick Pre-Hearing Checklist</h2>
+        <p>The evening before court, confirm that the latest pleading, exhibit index PDF, and hearing checklist are attached to the matter. Because <strong>Lexbell</strong> runs natively on your machine, everything travels with you automatically.</p>
+
+        <h2>4. Conclusion</h2>
+        <p>Poise and speed in the courtroom build credibility. Keeping your case files available offline removes a critical single point of failure from daily litigation.</p>
+      `
+    }
   }
 ]
 
