@@ -293,28 +293,6 @@ const solutions = computed<SolutionItem[]>(() => {
         </div>
       </div>
     </section>
-
-    <section id="descargar" class="solutions-cta-section">
-      <div class="solutions-wrap">
-        <div class="cta-banner sap-cta-banner">
-          <h2 class="cta-title">
-            {{ isEn ? 'Organize your legal practice today' : 'Pon orden en tu oficina legal hoy mismo' }}
-          </h2>
-          <p class="cta-subtitle">
-            {{ isEn
-              ? 'Download Lexbell for Mac or Windows. Up to 50 active cases free, 100% local and private.'
-              : 'Descarga Lexbell para Mac o Windows. Hasta 50 expedientes activos gratis, 100% local y privado.'
-            }}
-          </p>
-          <div class="mt-6">
-            <AppDownload center />
-          </div>
-          <p class="cta-note">
-            {{ isEn ? 'Installs in under 1 minute · No credit card required' : 'Instalación en menos de 1 minuto · Sin tarjeta de crédito' }}
-          </p>
-        </div>
-      </div>
-    </section>
   </div>
 </template>
 
@@ -488,43 +466,5 @@ const solutions = computed<SolutionItem[]>(() => {
 
 .solution-secondary-btn:hover {
   border-color: var(--border-dark);
-}
-
-.solutions-cta-section {
-  padding: clamp(56px, 7vw, 88px) 0;
-  background: var(--bg);
-}
-
-.cta-banner {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 48px);
-  text-align: center;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-
-.cta-title {
-  font-size: clamp(26px, 3vw, 34px);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  color: var(--text);
-  margin: 10px auto 12px;
-}
-
-.cta-subtitle {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--text-muted);
-  max-width: 520px;
-  margin: 0 auto;
-}
-
-.cta-note {
-  margin-top: 16px;
-  font-size: 13px;
-  color: var(--text-light);
 }
 </style>

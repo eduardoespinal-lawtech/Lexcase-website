@@ -139,26 +139,6 @@ const tiles = computed(() => [
         </article>
       </div>
     </section>
-
-    <!-- ========= CTA FINAL DE DESCARGA ========= -->
-    <section class="section">
-      <div class="apple-wrap">
-        <div class="sap-cta-banner">
-          <h2 class="h-section">{{ locale === 'en' ? 'Download Lexbell for free' : 'Descarga Lexbell gratis ahora' }}</h2>
-          <p class="subtitle mt-4 mx-auto" style="max-width: 560px;">
-            {{ locale === 'en'
-              ? 'Start with up to 50 active cases on Mac or Windows. 100% local, offline, and no subscription required to start.'
-              : 'Comienza con hasta 50 expedientes activos en Mac o Windows. 100% local, sin internet y sin suscripción obligatoria para empezar.' }}
-          </p>
-          <div class="mt-8 flex justify-center">
-            <AppDownload center />
-          </div>
-          <p class="mt-3 text-[13px] font-medium text-[var(--text-light)]">
-            {{ locale === 'en' ? 'Free up to 50 cases · No credit card required' : 'Gratis hasta 50 casos · Sin tarjeta de crédito' }}
-          </p>
-        </div>
-      </div>
-    </section>
   </div>
 </template>
 

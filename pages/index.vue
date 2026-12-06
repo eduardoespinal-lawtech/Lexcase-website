@@ -399,30 +399,6 @@ const toggleFaq = (idx: number) => {
         </div>
       </div>
     </section>
-
-    <!-- =================== 5. CTA FINAL HORIZONTAL (ESTILO SAP) =================== -->
-    <section class="final-cta-section">
-      <div class="apple-wrap">
-        <div class="final-cta-box">
-          <div class="final-cta-copy">
-            <h2 class="final-cta-title">
-              {{ locale === 'en' ? 'Bring order to your legal practice today' : 'Pon orden en tu oficina legal hoy mismo' }}
-            </h2>
-            <p class="final-cta-sub">
-              {{ locale === 'en'
-                ? 'Download Lexbell for Mac or Windows. Up to 50 active cases free, 100% local and private.'
-                : 'Descarga Lexbell para Mac o Windows. Hasta 50 expedientes activos gratis, 100% local y privado.' }}
-            </p>
-            <p class="final-cta-note">
-              {{ locale === 'en' ? 'Installs in under 1 minute · No credit card required' : 'Instalación en menos de 1 minuto · Sin tarjeta de crédito' }}
-            </p>
-          </div>
-          <div class="final-cta-downloads">
-            <AppDownload />
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
 </template>
 
@@ -1027,65 +1003,5 @@ const toggleFaq = (idx: number) => {
 .sap-chevron-link:hover {
   gap: 8px;
   text-decoration: underline;
-}
-
-/* FINAL CTA SECTION (SAP HORIZONTAL PALE-BLUE BANNER) */
-.final-cta-section {
-  padding: clamp(56px, 6.5vw, 84px) 0;
-  background: var(--bg);
-}
-
-.final-cta-box {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 28px;
-  text-align: left;
-  background: #F0F6FF;
-  border: 1px solid rgba(0, 102, 204, 0.18);
-  border-radius: 6px;
-  padding: clamp(32px, 4.5vw, 48px);
-}
-
-@media (min-width: 960px) {
-  .final-cta-box {
-    flex-direction: row;
-    align-items: center;
-  }
-}
-
-.final-cta-copy {
-  max-width: 580px;
-}
-
-.final-cta-title {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  margin: 0 0 10px;
-  text-wrap: balance;
-}
-
-.final-cta-sub {
-  font-size: 16px;
-  color: var(--text-muted);
-  margin: 0;
-  line-height: 1.55;
-}
-
-.final-cta-downloads {
-  display: flex;
-  flex-shrink: 0;
-}
-
-.final-cta-note {
-  margin: 12px 0 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-light);
 }
 </style>

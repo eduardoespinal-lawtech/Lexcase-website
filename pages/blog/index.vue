@@ -160,29 +160,6 @@ function formatDate(iso: string) {
             </NuxtLink>
           </article>
         </div>
-
-        <!-- BLOG CTA BLOCK -->
-        <div class="blog-cta-box sap-cta-banner mt-14">
-          <div class="blog-cta-copy">
-            <span class="eyebrow">{{ isEn ? 'FREE DESKTOP APP' : 'SOFTWARE GRATUITO' }}</span>
-            <h2 class="blog-cta-heading">
-              {{ isEn ? 'Organize your cases and court deadlines offline' : 'Lleva tus expedientes y plazos sin depender de la nube' }}
-            </h2>
-            <p class="blog-cta-text">
-              {{ isEn
-                ? 'Start free with up to 50 active cases on Mac or Windows, or try our free court deadline calculator.'
-                : 'Empieza gratis hasta 50 expedientes en Mac o Windows, o usa nuestra calculadora gratuita de plazos procesales.' }}
-            </p>
-            <div class="mt-4">
-              <NuxtLink :to="localePath('calculadora-plazos')" class="blog-tool-link">
-                {{ isEn ? 'Open Deadline Calculator →' : 'Abrir Calculadora de Plazos →' }}
-              </NuxtLink>
-            </div>
-          </div>
-          <div class="blog-cta-actions">
-            <AppDownload center />
-          </div>
-        </div>
       </div>
     </section>
   </div>
@@ -407,60 +384,5 @@ function formatDate(iso: string) {
   color: var(--accent);
   display: inline-flex;
   align-items: center;
-}
-
-/* Blog CTA Box */
-.blog-cta-box {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: clamp(28px, 4vw, 44px);
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-  align-items: center;
-}
-
-@media (min-width: 860px) {
-  .blog-cta-box {
-    grid-template-columns: 1.25fr 1fr;
-    gap: 36px;
-  }
-}
-
-.blog-cta-heading {
-  font-size: clamp(22px, 2.6vw, 30px);
-  font-weight: 800;
-  color: var(--text);
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  margin: 0 0 10px;
-  text-wrap: balance;
-}
-
-.blog-cta-text {
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--text-muted);
-  margin: 0;
-  text-wrap: pretty;
-}
-
-.blog-tool-link {
-  display: inline-flex;
-  align-items: center;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.blog-tool-link:hover {
-  text-decoration: underline;
-}
-
-.blog-cta-actions {
-  display: flex;
-  justify-content: center;
 }
 </style>

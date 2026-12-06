@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 
 definePageMeta({ name: 'pricing' })
 
@@ -131,7 +132,7 @@ const pricingFaqs = computed(() => {
             <p class="pricing-period">{{ t(`home.${plan.key}Period`) }}</p>
 
             <a
-              href="#descargar"
+              :href="localePath('index') + '#descargar'"
               class="pricing-btn"
               :class="plan.featured ? 'pricing-btn-primary' : 'pricing-btn-outline'"
             >
@@ -155,24 +156,6 @@ const pricingFaqs = computed(() => {
               </li>
             </ul>
           </div>
-        </div>
-
-        <!-- CTA con botones oficiales de descarga -->
-        <div id="descargar" class="pricing-download-card sap-cta-banner">
-          <h2 class="pricing-download-title">
-            {{ locale === 'en' ? 'Bring order to your legal practice today' : 'Pon orden en tu oficina legal hoy mismo' }}
-          </h2>
-          <p class="pricing-download-sub">
-            {{ locale === 'en'
-              ? 'Download Lexbell for Mac or Windows. Free up to 50 active cases, 100% local and private.'
-              : 'Descarga Lexbell para Mac o Windows. Hasta 50 expedientes activos gratis, 100% local y privado.' }}
-          </p>
-          <div class="pricing-download-actions">
-            <AppDownload center />
-          </div>
-          <p class="pricing-download-note">
-            {{ locale === 'en' ? 'Installs in under 1 minute · No credit card required' : 'Instalación en menos de 1 minuto · Sin tarjeta de crédito' }}
-          </p>
         </div>
       </div>
     </section>
@@ -426,47 +409,6 @@ const pricingFaqs = computed(() => {
 .feature-check-badge.is-featured {
   background: var(--accent-soft);
   color: var(--accent);
-}
-
-.pricing-download-card {
-  max-width: 780px;
-  margin: 56px auto 0;
-  padding: clamp(32px, 5vw, 48px) clamp(24px, 4vw, 40px);
-  text-align: center;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  box-shadow: var(--shadow-card);
-}
-
-.pricing-download-title {
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.18;
-  color: var(--text);
-  margin: 10px 0 12px;
-  text-wrap: balance;
-}
-
-.pricing-download-sub {
-  font-size: 15.5px;
-  line-height: 1.55;
-  color: var(--text-muted);
-  max-width: 520px;
-  margin: 0 auto 24px;
-  text-wrap: pretty;
-}
-
-.pricing-download-actions {
-  display: flex;
-  justify-content: center;
-}
-
-.pricing-download-note {
-  font-size: 12.5px;
-  color: var(--text-light);
-  margin: 14px 0 0;
 }
 
 .pricing-faq-section {
