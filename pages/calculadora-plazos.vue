@@ -360,8 +360,8 @@ useHead(() => ({
 
 <template>
   <div class="calculator-page">
-    <!-- HERO SECTION (SOBER & BALANCED) -->
-    <section class="calc-hero">
+    <!-- HERO SECTION (SAP CORPORATE) -->
+    <section class="sap-page-hero">
       <div class="apple-wrap text-center">
         <h1 class="calc-title">
           {{ isEn ? 'Court Deadline Calculator' : 'Cómputo de Plazos Procesales' }}
@@ -687,7 +687,7 @@ useHead(() => ({
 
 /* BODY SECTION & CARD */
 .calc-body-section {
-  padding: 0 24px clamp(50px, 6vw, 70px);
+  padding: 36px 24px clamp(50px, 6vw, 70px);
   background: var(--bg);
 }
 

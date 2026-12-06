@@ -234,7 +234,7 @@ const solutions = computed<SolutionItem[]>(() => {
 
 <template>
   <div class="solutions-page">
-    <section class="solutions-hero">
+    <section class="sap-page-hero">
       <div class="solutions-wrap">
         <h1 class="solutions-hero-title">
           {{ isEn
@@ -303,8 +303,7 @@ const solutions = computed<SolutionItem[]>(() => {
 
     <section id="descargar" class="solutions-cta-section">
       <div class="solutions-wrap">
-        <div class="cta-banner">
-          <span class="eyebrow">{{ isEn ? 'START FREE TODAY' : 'EMPIEZA GRATIS HOY' }}</span>
+        <div class="cta-banner sap-cta-banner">
           <h2 class="cta-title">
             {{ isEn ? 'Organize your legal practice today' : 'Pon orden en tu oficina legal hoy mismo' }}
           </h2>

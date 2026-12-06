@@ -26,7 +26,7 @@ useHead(() => {
 
 <template>
   <div class="support-page">
-    <section class="section">
+    <section class="sap-page-hero">
       <div class="apple-wrap text-center">
         <h1 class="h-display">{{ t('support.title') }}</h1>
         <p class="subtitle mt-4 mx-auto" style="max-width: 680px;">{{ t('support.subtitle') }}</p>

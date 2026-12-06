@@ -139,7 +139,7 @@ const faqs = computed(() => [
 <template>
   <div class="vs-page">
     <!-- HERO -->
-    <section class="section">
+    <section class="sap-page-hero">
       <div class="apple-wrap text-center">
         <h1 class="h-display" style="text-wrap: balance;">
           {{ isEn ? 'The Private, Offline Alternative to Clio' : 'La Alternativa Privada y Offline a Clio' }}

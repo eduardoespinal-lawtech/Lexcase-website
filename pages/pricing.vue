@@ -105,7 +105,7 @@ const pricingFaqs = computed(() => {
 <template>
   <div class="pricing-page">
     <!-- Header Hero -->
-    <section class="pricing-hero">
+    <section class="sap-page-hero">
       <div class="pricing-wrap text-center max-w-3xl mx-auto">
         <h1 class="pricing-hero-title">{{ t('home.pricingTitle') }}</h1>
         <p class="pricing-hero-subtitle mt-4">
@@ -158,7 +158,7 @@ const pricingFaqs = computed(() => {
         </div>
 
         <!-- CTA con botones oficiales de descarga -->
-        <div id="descargar" class="pricing-download-card">
+        <div id="descargar" class="pricing-download-card sap-cta-banner">
           <h2 class="pricing-download-title">
             {{ locale === 'en' ? 'Bring order to your legal practice today' : 'Pon orden en tu oficina legal hoy mismo' }}
           </h2>

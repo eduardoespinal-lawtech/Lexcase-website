@@ -53,7 +53,7 @@ function formatDate(iso: string) {
 <template>
   <div class="blog-index-page">
     <!-- HERO HEADER -->
-    <section class="blog-hero-section">
+    <section class="sap-page-hero mb-10">
       <div class="apple-wrap text-center">
         <h1 class="blog-hero-title">{{ t('blog.title') }}</h1>
         <p class="subtitle mt-3 mx-auto" style="max-width: 640px;">
@@ -162,7 +162,7 @@ function formatDate(iso: string) {
         </div>
 
         <!-- BLOG CTA BLOCK -->
-        <div class="blog-cta-box mt-14">
+        <div class="blog-cta-box sap-cta-banner mt-14">
           <div class="blog-cta-copy">
             <span class="eyebrow">{{ isEn ? 'FREE DESKTOP APP' : 'SOFTWARE GRATUITO' }}</span>
             <h2 class="blog-cta-heading">
