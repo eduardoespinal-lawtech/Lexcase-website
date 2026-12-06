@@ -64,16 +64,7 @@ const tiles = computed(() => [
             </span>
           </div>
         </div>
-        <div class="apple-window-box">
-          <img
-            src="/screenshots/showcase-cases.webp?v=1.1.19"
-            :alt="locale === 'en' ? 'Cases in Lexbell' : 'Expedientes en Lexbell'"
-            class="apple-app-img"
-            loading="lazy"
-            width="2000"
-            height="1185"
-          />
-        </div>
+        <FeatureDiagram type="cases" />
       </div>
     </section>
 
@@ -85,15 +76,8 @@ const tiles = computed(() => [
           <h2 class="h-section mt-2">{{ t('features.sp2Title') }}</h2>
           <p class="subtitle mt-4">{{ t('features.sp2Body') }}</p>
         </div>
-        <div class="apple-window-box lg:order-1">
-          <img
-            src="/screenshots/showcase-calendar-month.webp?v=1.1.19"
-            :alt="locale === 'en' ? 'Procedural Calendar in Lexbell' : 'Agenda Procesal en Lexbell'"
-            class="apple-app-img"
-            loading="lazy"
-            width="2000"
-            height="1185"
-          />
+        <div class="lg:order-1">
+          <FeatureDiagram type="calendar" />
         </div>
       </div>
     </section>
@@ -106,16 +90,7 @@ const tiles = computed(() => [
           <h2 class="h-section mt-2">{{ t('features.sp3Title') }}</h2>
           <p class="subtitle mt-4">{{ t('features.sp3Body') }}</p>
         </div>
-        <div class="apple-window-box">
-          <img
-            src="/screenshots/showcase-docs.webp?v=1.1.19"
-            :alt="locale === 'en' ? 'Document Vault in Lexbell' : 'Bóveda de Documentos en Lexbell'"
-            class="apple-app-img"
-            loading="lazy"
-            width="2000"
-            height="1185"
-          />
-        </div>
+        <FeatureDiagram type="documents" />
       </div>
     </section>
 
@@ -127,15 +102,8 @@ const tiles = computed(() => [
           <h2 class="h-section mt-2">{{ t('features.sp5Title') }}</h2>
           <p class="subtitle mt-4">{{ t('features.sp5Body') }}</p>
         </div>
-        <div class="apple-window-box lg:order-1">
-          <img
-            src="/screenshots/showcase-connections.webp?v=1.1.19"
-            :alt="locale === 'en' ? 'Relationship and Conflict Map in Lexbell' : 'Mapa de Vínculos y Conflictos en Lexbell'"
-            class="apple-app-img"
-            loading="lazy"
-            width="2000"
-            height="1185"
-          />
+        <div class="lg:order-1">
+          <FeatureDiagram type="connections" />
         </div>
       </div>
     </section>
@@ -152,21 +120,12 @@ const tiles = computed(() => [
               : 'Visualiza al instante cuánto has cobrado, los gastos reembolsables y el saldo pendiente de cada expediente en DOP o USD, sin programas contables complejos.' }}
           </p>
         </div>
-        <div class="apple-window-box">
-          <img
-            src="/screenshots/showcase-billing.webp?v=1.1.19"
-            :alt="locale === 'en' ? 'Billing and Fees Control in Lexbell' : 'Facturación y Control de Honorarios en Lexbell'"
-            class="apple-app-img"
-            loading="lazy"
-            width="2000"
-            height="1185"
-          />
-        </div>
+        <FeatureDiagram type="billing" />
       </div>
     </section>
 
     <!-- ========= TILES · Y todo lo demás ========= -->
-    <section class="section section-gray">
+    <section class="section">
       <div class="apple-wrap text-center">
         <span class="eyebrow">{{ t('features.moreEyebrow') }}</span>
         <h2 class="h-section mt-2">{{ t('features.moreTitle') }}</h2>
@@ -229,32 +188,6 @@ const tiles = computed(() => [
   font-size: 13px;
   font-weight: 500;
   color: var(--text);
-}
-
-.apple-window-box {
-  width: 100%;
-  border-radius: 6px;
-  line-height: 0;
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.12),
-    0 12px 30px -4px rgba(0, 0, 0, 0.16),
-    0 32px 64px -14px rgba(0, 0, 0, 0.28);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.apple-window-box:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.15),
-    0 16px 36px -4px rgba(0, 0, 0, 0.20),
-    0 40px 75px -14px rgba(0, 0, 0, 0.32);
-}
-
-.apple-app-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 6px;
 }
 
 /* === Lista editorial numerada === */
