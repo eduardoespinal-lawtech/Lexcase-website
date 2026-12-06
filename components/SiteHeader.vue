@@ -33,7 +33,6 @@ const links = computed(() => [
   { to: localePath('solutions'), label: t('nav.solutions') },
   { to: localePath('features'), label: t('nav.features') },
   { to: localePath('pricing'), label: t('nav.pricing') },
-  { to: localePath('calculadora-plazos'), label: t('nav.calculator') },
   { to: localePath('blog'), label: t('nav.blog') }
 ])
 </script>
