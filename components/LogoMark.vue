@@ -1,7 +1,7 @@
 <script setup lang="ts">
 withDefaults(defineProps<{ light?: boolean; size?: number; iconOnly?: boolean }>(), {
   light: false,
-  size: 18,
+  size: 26,
   iconOnly: false
 })
 </script>
@@ -31,7 +31,7 @@ withDefaults(defineProps<{ light?: boolean; size?: number; iconOnly?: boolean }>
 .lexbell-wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   line-height: 1;
 }
 
@@ -41,9 +41,9 @@ withDefaults(defineProps<{ light?: boolean; size?: number; iconOnly?: boolean }>
 }
 
 .lexbell-text {
-  font-size: 18.5px;
+  font-size: 23px;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   line-height: 1;
 }
 

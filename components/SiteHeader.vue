@@ -155,8 +155,8 @@ const links = computed(() => [
 .header-pipe {
   color: var(--border-dark);
   font-weight: 300;
-  font-size: 16px;
-  margin: 0 10px;
+  font-size: 20px;
+  margin: 0 12px;
   user-select: none;
 }
 .header-product-tag {
