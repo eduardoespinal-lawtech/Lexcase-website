@@ -204,10 +204,6 @@ const links = computed(() => [
 .site-header-link:hover {
   color: var(--accent);
 }
-.site-header-link:hover::after {
-  transform: scaleX(1);
-  opacity: 1;
-}
 .router-link-exact-active.site-header-link,
 .site-header-link:active {
   font-weight: 600;
