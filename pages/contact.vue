@@ -35,22 +35,14 @@ useHead(() => {
     <section class="section section-gray">
       <div class="apple-wrap grid gap-6 md:grid-cols-2">
         <a href="mailto:support@lex-bell.com" class="contact-card contact-card-link">
-          <div class="contact-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
-          </div>
+          <span class="contact-num">01</span>
           <p class="contact-eyebrow">{{ t('contact.emailTitle') }}</p>
           <p class="contact-email">support@lex-bell.com</p>
           <p class="contact-hint">{{ t('contact.emailHint') }}</p>
         </a>
 
         <div class="contact-card">
-          <div class="contact-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-            </svg>
-          </div>
+          <span class="contact-num">02</span>
           <p class="contact-eyebrow">{{ t('contact.responseTitle') }}</p>
           <p class="contact-body">{{ t('contact.responseBody') }}</p>
         </div>
@@ -80,7 +72,7 @@ useHead(() => {
   border: 1px solid var(--border);
   border-radius: 5px;
   padding: 32px 28px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .contact-card-link {
@@ -89,30 +81,25 @@ useHead(() => {
 }
 
 .contact-card-link:hover {
-  transform: translateY(-2px);
   border-color: var(--border-dark);
-  box-shadow: var(--shadow-card);
 }
 
-.contact-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 5px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  color: var(--icon-color);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 18px;
+.contact-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 14px;
 }
 
 .contact-eyebrow {
+  font-family: var(--font-mono);
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  color: var(--text-light);
   margin: 0 0 10px;
 }
 

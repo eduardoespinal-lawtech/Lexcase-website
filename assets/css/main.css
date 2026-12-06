@@ -2,56 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-/* === Design tokens — Apple & Notion Minimalist System === */
+/* === Design tokens — Warm Editorial Legal System === */
 :root {
-  --bg:          #ffffff;
-  --bg-subtle:   #fafafa;
-  --bg-section:  #f7f7f5;
-  --bg-elevated: #f3f4f6;
-  --text:        #191919;
-  --text-muted:  #5f5e5b;
-  --text-light:  #6b7280;
-  --accent:      #0066cc;
-  --accent-hover:#0052a3;
-  --accent-soft: #f0f6ff;
-  --accent-border:#bfdbfe;
-  --border:      #ebebea;
-  --border-dark: #d3d3d0;
-  --card-bg:     #ffffff;
-  --header-bg:   #f7f7f5;
-  --header-border: transparent;
-  --brand-black: #050505;
-  --brand-black-hover: #262626;
-  --icon-color:  #191919;
-  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
+  --bg:          #FBF9F5;
+  --bg-subtle:   #F3EFE6;
+  --bg-section:  #F3EFE6;
+  --bg-elevated: #ECE7DC;
+  --text:        #141413;
+  --text-muted:  #524F49;
+  --text-light:  #757067;
+  --accent:      #1A4B8C;
+  --accent-hover:#143B6E;
+  --accent-soft: rgba(26, 75, 140, 0.08);
+  --accent-border: rgba(26, 75, 140, 0.25);
+  --border:      #E0DBD0;
+  --border-dark: #C8C1B4;
+  --card-bg:     #FFFFFF;
+  --header-bg:   rgba(251, 249, 245, 0.94);
+  --header-border: #E0DBD0;
+  --brand-black: #141413;
+  --brand-black-hover: #2E2D2A;
+  --icon-color:  #141413;
+  --shadow-card: none;
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans:    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 html.dark {
   color-scheme: dark;
-  --bg:          #0b0d12;
-  --bg-subtle:   #12151e;
-  --bg-section:  #11141c;
-  --bg-elevated: #1c212e;
-  --text:        #f3f4f6;
-  --text-muted:  #cbd5e1;
-  --text-light:  #94a3b8;
-  --accent:      #3b82f6;
-  --accent-hover:#60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.14);
-  --accent-border: rgba(96, 165, 250, 0.35);
-  --border:      #242936;
-  --border-dark: #333a4d;
-  --card-bg:     #161a24;
-  --header-bg:   #11141c;
-  --header-border: transparent;
-  --brand-black: #ffffff;
-  --brand-black-hover: #e5e7eb;
-  --icon-color:  #ffffff;
-  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --bg:          #141413;
+  --bg-subtle:   #1C1B19;
+  --bg-section:  #1A1917;
+  --bg-elevated: #242220;
+  --text:        #F5F2EB;
+  --text-muted:  #BDB7AA;
+  --text-light:  #8F897D;
+  --accent:      #6B9FE8;
+  --accent-hover:#8EB6EF;
+  --accent-soft: rgba(107, 159, 232, 0.12);
+  --accent-border: rgba(107, 159, 232, 0.3);
+  --border:      #2D2B27;
+  --border-dark: #3F3C36;
+  --card-bg:     #1A1917;
+  --header-bg:   rgba(20, 20, 19, 0.94);
+  --header-border: #2D2B27;
+  --brand-black: #F5F2EB;
+  --brand-black-hover: #E0DBD0;
+  --icon-color:  #F5F2EB;
+  --shadow-card: none;
 }
 
 ::selection {
-  background: #0066cc;
+  background: var(--accent);
   color: #ffffff;
 }
 
@@ -66,14 +69,9 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family:
-    -apple-system, BlinkMacSystemFont,
-    "SF Pro Display", "SF Pro Text",
-    "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
-  font-feature-settings: 'cv11', 'ss01', 'ss03';
-  line-height: 1.55;
-  letter-spacing: -0.011em;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
 }
 
 /* === Typographic scale & Balance (No orphan words) === */
@@ -95,26 +93,29 @@ p, .hero-p, .article-lead,
 }
 
 .h-display {
-  font-size: clamp(34px, 4vw, 48px);
-  line-height: 1.15;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4.4vw, 56px);
+  line-height: 1.05;
   letter-spacing: -0.03em;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
   text-wrap: balance;
 }
 
 .h-section {
-  font-size: clamp(28px, 3.2vw, 40px);
-  line-height: 1.18;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.5vw, 44px);
+  line-height: 1.08;
   letter-spacing: -0.025em;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
   text-wrap: balance;
 }
 
 .h-feature {
-  font-size: clamp(22px, 2.6vw, 34px);
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.5vw, 32px);
+  line-height: 1.15;
   letter-spacing: -0.02em;
   font-weight: 600;
   color: var(--text);
@@ -122,22 +123,24 @@ p, .hero-p, .article-lead,
 }
 
 .subtitle {
-  font-size: clamp(17px, 1.75vw, 20px);
-  line-height: 1.55;
+  font-size: clamp(16.5px, 1.6vw, 19px);
+  line-height: 1.6;
   letter-spacing: -0.01em;
   color: var(--text-muted);
   font-weight: 400;
   text-wrap: pretty;
 }
 
-.eyebrow {
+.eyebrow,
+.mono-index {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 11.5px;
   line-height: 1.2;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-muted);
-  font-weight: 600;
+  color: var(--text-light);
+  font-weight: 500;
   margin-bottom: 0.75rem;
 }
 
@@ -168,41 +171,34 @@ main > div > section.section:first-child {
   padding-top: clamp(52px, 6vw, 72px);
 }
 
-/* === SAP-Inspired Corporate Blue Page Hero === */
+/* === Editorial Page Hero (Warm Paper + 1px Rule) === */
 .sap-page-hero {
-  background: linear-gradient(125deg, #2563EB 0%, #1D4ED8 42%, #1E3A8A 78%, #172554 100%);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.15);
-  padding: clamp(52px, 6.5vw, 80px) clamp(24px, 4vw, 48px);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: clamp(56px, 6.5vw, 84px) clamp(24px, 4vw, 48px);
   text-align: center;
-}
-
-:root.dark .sap-page-hero {
-  background: linear-gradient(125deg, #1E3A8A 0%, #172554 48%, #0F172A 100%);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .sap-page-hero h1,
 .sap-page-hero .h-display {
-  color: #ffffff !important;
+  font-family: var(--font-display);
+  color: var(--text) !important;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 .sap-page-hero p,
 .sap-page-hero .subtitle {
-  color: rgba(255, 255, 255, 0.88) !important;
+  color: var(--text-muted) !important;
 }
 
-/* === SAP-Inspired Pale Blue CTA Banner === */
+/* === Editorial CTA Banner (1px Solid Stone Frame) === */
 .sap-cta-banner {
-  background: #F0F6FF !important;
-  border: 1px solid rgba(37, 99, 235, 0.16) !important;
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border) !important;
   border-radius: 6px;
   padding: clamp(36px, 5vw, 56px) 24px;
   text-align: center;
-}
-
-:root.dark .sap-cta-banner {
-  background: #161E31 !important;
-  border-color: rgba(59, 130, 246, 0.22) !important;
 }
 
 .section-gray {

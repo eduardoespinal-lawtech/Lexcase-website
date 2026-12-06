@@ -198,9 +198,10 @@ function formatDate(iso: string) {
 }
 
 .blog-hero-title {
-  font-size: clamp(34px, 4vw, 48px);
-  line-height: 1.15;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.2vw, 52px);
+  line-height: 1.06;
+  font-weight: 600;
   letter-spacing: -0.03em;
   color: var(--text);
   text-wrap: balance;
@@ -219,8 +220,6 @@ function formatDate(iso: string) {
 
 .featured-card:hover {
   border-color: var(--border-dark);
-  box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.08);
-  transform: translateY(-2px);
 }
 
 :root.dark .featured-card:hover {
@@ -353,9 +352,7 @@ function formatDate(iso: string) {
 }
 
 .post-card:hover {
-  transform: translateY(-2px);
   border-color: var(--border-dark);
-  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.08);
 }
 
 :root.dark .post-card:hover {

@@ -160,7 +160,6 @@ const toggleFaq = (idx: number) => {
 
         <!-- Columna Derecha: Captura de la aplicación -->
         <div class="hero-app-col">
-          <div class="hero-ambient-glow" aria-hidden="true"></div>
           <div class="hero-app-frame">
             <img
               src="/screenshots/showcase-tribunal.webp?v=1.1.22"
@@ -202,8 +201,11 @@ const toggleFaq = (idx: number) => {
               @click="activeTab = idx"
             >
               <div class="ms-acc-header">
-                <span class="ms-acc-label">{{ tab.label }}</span>
-                <svg class="ms-acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <span class="ms-acc-label-wrap">
+                  <span class="ms-acc-num">{{ String(idx + 1).padStart(2, '0') }}</span>
+                  <span class="ms-acc-label">{{ tab.label }}</span>
+                </span>
+                <svg class="ms-acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </div>
@@ -215,7 +217,6 @@ const toggleFaq = (idx: number) => {
           </div>
 
           <div class="ms-studio-stage">
-            <div class="ms-studio-glow" aria-hidden="true"></div>
             <div class="ms-3d-frame">
               <img
                 :key="showcaseTabs[activeTab].id"
@@ -405,22 +406,17 @@ const toggleFaq = (idx: number) => {
   color: var(--text);
 }
 
-/* === HERO SECTION (SAP ENTERPRISE CORPORATE BLUE) === */
+/* === HERO SECTION (WARM EDITORIAL LEGAL SYSTEM) === */
 .ms-hero-section {
   position: relative;
   min-height: calc(100vh - 64px);
   min-height: calc(100svh - 64px);
   display: flex;
   align-items: center;
-  background: linear-gradient(125deg, #2563EB 0%, #1D4ED8 42%, #1E3A8A 78%, #172554 100%);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.15);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
   overflow: hidden;
   padding: clamp(40px, 5.5vw, 68px) clamp(24px, 4vw, 48px);
-}
-
-:root.dark .ms-hero-section {
-  background: linear-gradient(125deg, #1E3A8A 0%, #172554 48%, #0F172A 100%);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .ms-hero-inner {
@@ -435,7 +431,7 @@ const toggleFaq = (idx: number) => {
 
 @media (min-width: 960px) {
   .ms-hero-inner {
-    grid-template-columns: 0.9fr 1.32fr;
+    grid-template-columns: 0.86fr 1.24fr;
   }
 }
 
@@ -447,29 +443,27 @@ const toggleFaq = (idx: number) => {
 }
 
 .ms-hero-title {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(36px, 4vw, 48px);
-  font-weight: 700;
-  line-height: 1.14;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.5vw, 56px);
+  font-weight: 600;
+  line-height: 1.05;
   letter-spacing: -0.03em;
-  color: #ffffff;
-  margin: 0 0 18px;
+  color: var(--text);
+  margin: 0 0 20px;
   max-width: 540px;
   text-wrap: balance;
-  -webkit-font-smoothing: antialiased;
 }
 
 .ms-hero-subtitle {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(18px, 1.85vw, 20.5px);
+  font-family: var(--font-sans);
+  font-size: clamp(17px, 1.7vw, 19.5px);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.55;
   letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--text-muted);
   margin: 0 0 28px;
-  max-width: 520px;
+  max-width: 500px;
   text-wrap: pretty;
-  -webkit-font-smoothing: antialiased;
 }
 
 .ms-hero-downloads {
@@ -482,9 +476,10 @@ const toggleFaq = (idx: number) => {
 
 .hero-trust-note {
   margin: 2px 0 0;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.74);
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-light);
+  font-weight: 400;
 }
 
 /* Columna Derecha: Captura de la aplicación con iluminación ambiental suave */
@@ -496,50 +491,15 @@ const toggleFaq = (idx: number) => {
   width: 100%;
 }
 
-.hero-ambient-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 95%;
-  height: 85%;
-  background: radial-gradient(ellipse at center, rgba(0, 102, 204, 0.16) 0%, rgba(59, 130, 246, 0.06) 50%, transparent 72%);
-  filter: blur(52px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-:root.dark .hero-ambient-glow {
-  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.28) 0%, rgba(99, 102, 241, 0.12) 50%, transparent 75%);
-}
-
 .hero-app-frame {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 660px;
-  border-radius: 5px;
+  max-width: 680px;
+  border-radius: 6px;
   overflow: hidden;
   background: var(--card-bg);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow:
-    0 24px 60px -14px rgba(15, 23, 42, 0.22),
-    0 8px 24px -6px rgba(15, 23, 42, 0.1);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-:root.dark .hero-app-frame {
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow:
-    0 28px 70px -14px rgba(0, 0, 0, 0.6),
-    0 8px 24px -6px rgba(0, 0, 0, 0.3);
-}
-
-.hero-app-frame:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 32px 76px -14px rgba(15, 23, 42, 0.26),
-    0 12px 28px -6px rgba(15, 23, 42, 0.14);
+  border: 1px solid var(--border-dark);
 }
 
 .hero-app-img {
@@ -832,9 +792,25 @@ const toggleFaq = (idx: number) => {
   gap: 12px;
 }
 
+.ms-acc-label-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.ms-acc-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.ms-acc-item.is-active .ms-acc-num {
+  color: var(--accent);
+}
+
 .ms-acc-label {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
   letter-spacing: -0.015em;
 }
@@ -877,37 +853,18 @@ const toggleFaq = (idx: number) => {
 .ms-studio-stage {
   position: relative;
   border-radius: 6px;
-  padding: clamp(24px, 3.5vw, 44px);
-  background: var(--bg-elevated);
+  padding: clamp(16px, 2.5vw, 28px);
+  background: var(--bg-subtle);
   border: 1px solid var(--border);
   overflow: hidden;
-}
-
-.ms-studio-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 75% 25%, rgba(59, 130, 246, 0.16), transparent 55%);
-  pointer-events: none;
 }
 
 .ms-3d-frame {
   position: relative;
-  border-radius: 6px;
+  border-radius: 5px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-dark);
   background: var(--card-bg);
-  transform: perspective(1600px) rotateY(-4deg) rotateX(2deg);
-  box-shadow:
-    18px 26px 56px -12px rgba(0, 0, 0, 0.35),
-    0 6px 18px -4px rgba(0, 0, 0, 0.18);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-}
-
-.ms-studio-stage:hover .ms-3d-frame {
-  transform: perspective(1600px) rotateY(0deg) rotateX(0deg) translateY(-2px);
-  box-shadow:
-    0 28px 64px -12px rgba(0, 0, 0, 0.4),
-    0 8px 20px -4px rgba(0, 0, 0, 0.2);
 }
 
 .showcase-img {
@@ -943,20 +900,12 @@ const toggleFaq = (idx: number) => {
 }
 
 .bento-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 28px 28px 0;
+  background: transparent;
+  border-top: 1px solid var(--border);
+  padding: 28px 0 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.bento-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card);
 }
 
 .bento-copy {
@@ -965,17 +914,19 @@ const toggleFaq = (idx: number) => {
 
 .bento-tag {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 8px;
 }
 
 .bento-title {
-  font-size: 20px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
   color: var(--text);
   letter-spacing: -0.02em;
   margin: 0 0 8px;
@@ -1026,7 +977,7 @@ const toggleFaq = (idx: number) => {
   text-decoration: underline;
 }
 
-/* FINAL CTA SECTION (SAP PALE BLUE BANNER) */
+/* FINAL CTA SECTION (WARM EDITORIAL BAND) */
 .final-cta-section {
   padding: clamp(48px, 6vw, 72px) 24px;
   background: var(--bg);
@@ -1036,23 +987,19 @@ const toggleFaq = (idx: number) => {
   max-width: 1280px;
   margin: 0 auto;
   text-align: center;
-  background: #F0F6FF;
-  border: 1px solid rgba(37, 99, 235, 0.16);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
   border-radius: 6px;
   padding: clamp(40px, 5.5vw, 60px) 24px;
 }
 
-:root.dark .final-cta-box {
-  background: #161E31;
-  border-color: rgba(59, 130, 246, 0.22);
-}
-
 .final-cta-title {
-  font-size: clamp(26px, 3.8vw, 38px);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.8vw, 44px);
+  font-weight: 600;
   color: var(--text);
   letter-spacing: -0.03em;
-  line-height: 1.15;
+  line-height: 1.08;
   margin: 0 0 12px;
   text-wrap: balance;
 }

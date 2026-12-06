@@ -344,10 +344,11 @@ const solutions = computed<SolutionItem[]>(() => {
 }
 
 .solutions-hero-title {
-  font-size: clamp(34px, 4vw, 48px);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.2vw, 52px);
+  font-weight: 600;
   letter-spacing: -0.03em;
-  line-height: 1.15;
+  line-height: 1.06;
   color: var(--text);
   max-width: 740px;
   margin: 10px auto 16px;
