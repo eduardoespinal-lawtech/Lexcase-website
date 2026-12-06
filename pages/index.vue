@@ -504,7 +504,7 @@ const toggleFaq = (idx: number) => {
   width: 100%;
   max-width: 700px;
   padding: 10px;
-  border-radius: 8px;
+  border-radius: 16px;
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.28);
   backdrop-filter: blur(10px);
@@ -516,16 +516,16 @@ const toggleFaq = (idx: number) => {
   position: relative;
   z-index: 1;
   width: 100%;
-  border-radius: 4px;
+  border-radius: 10px;
   overflow: hidden;
-  background: var(--card-bg);
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: transparent;
 }
 
 .hero-app-img {
   display: block;
   width: 100%;
   height: auto;
+  transform: scale(1.006);
 }
 
 /* SECCIONES BASE */
