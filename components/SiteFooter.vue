@@ -122,12 +122,13 @@ const legalLinks = computed(() => [
 
       <hr class="footer-divider" />
 
-      <!-- Sub-Footer: Copyright + Redes Sociales (Estilo SAP) -->
+      <!-- Sub-Footer: Copyright + Redes Sociales + Selector de Idioma (Estilo Big Tech) -->
       <div class="site-footer-bottom">
-        <div class="footer-copyright">
-          © {{ year }} Lexbell Technologies. {{ t('footer.rights') }}
-        </div>
-        <div class="footer-socials" aria-label="Redes sociales">
+        <div class="footer-bottom-left">
+          <div class="footer-copyright">
+            © {{ year }} Lexbell Technologies. {{ t('footer.rights') }}
+          </div>
+          <div class="footer-socials" aria-label="Redes sociales">
           <a
             href="https://www.instagram.com/golexbell/"
             target="_blank"
@@ -161,6 +162,11 @@ const legalLinks = computed(() => [
               <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z" />
             </svg>
           </button>
+          </div>
+        </div>
+
+        <div class="footer-bottom-right">
+          <LangSwitcher />
         </div>
       </div>
     </div>
@@ -281,11 +287,24 @@ const legalLinks = computed(() => [
 /* Sub-footer */
 .site-footer-bottom {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  font-size: 13px;
+  color: #354a5f;
+}
+
+.footer-bottom-left {
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 18px;
-  font-size: 13px;
-  color: #354a5f;
+}
+
+.footer-bottom-right {
+  display: flex;
+  align-items: center;
 }
 
 .footer-socials {

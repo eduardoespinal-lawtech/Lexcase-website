@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const localePath = useLocalePath()
 
 const open = ref(false)
@@ -68,9 +68,8 @@ const links = computed(() => [
         </nav>
       </div>
 
-      <!-- Derecha: Selector de Idioma + Botón Acción + Móvil -->
+      <!-- Derecha: Botón Acción + Móvil -->
       <div class="site-header-tail">
-        <LangSwitcher />
         <a :href="localePath('index') + '#descargar'" class="header-trial-btn">
           {{ t('nav.tryFree') }}
         </a>
@@ -106,10 +105,6 @@ const links = computed(() => [
           <a :href="localePath('index') + '#descargar'" class="site-header-mobile-cta" @click="open = false">
             {{ t('nav.tryFree') }}
           </a>
-          <div class="site-header-mobile-lang">
-            <span class="mobile-lang-label">{{ locale === 'es' ? 'Idioma' : 'Language' }}</span>
-            <LangSwitcher />
-          </div>
         </div>
       </nav>
     </Transition>
@@ -269,19 +264,6 @@ const links = computed(() => [
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-}
-
-.site-header-mobile-lang {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 0 6px;
-  margin-top: 4px;
-}
-.mobile-lang-label {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-muted);
 }
 
 .fade-enter-active, .fade-leave-active { transition: opacity .15s ease; }
