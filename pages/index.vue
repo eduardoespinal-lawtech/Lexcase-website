@@ -425,13 +425,14 @@ const toggleFaq = (idx: number) => {
     linear-gradient(115deg, #3A6BE0 0%, #4E39C4 48%, #6B39CC 100%);
   border-bottom: 1px solid rgba(15, 23, 42, 0.12);
   overflow: hidden;
-  padding: clamp(56px, 6.5vw, 88px) clamp(24px, 5vw, 72px);
+  padding: clamp(56px, 6.5vw, 88px) 0;
 }
 
 .ms-hero-inner {
   width: 100%;
-  max-width: 1340px;
+  max-width: 1280px;
   margin: 0 auto;
+  padding: 0 clamp(24px, 4vw, 48px);
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
