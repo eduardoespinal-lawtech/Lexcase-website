@@ -57,12 +57,12 @@ export default defineNuxtConfig({
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
         },
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=7' },
-        { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/icon.png?v=7' },
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=7', sizes: 'any' },
-        { rel: 'mask-icon', href: '/favicon.svg?v=7', color: '#1664D4' },
-        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=7' },
-        { rel: 'manifest', href: '/site.webmanifest?v=7' }
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=8' },
+        { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/icon.png?v=8' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=8', sizes: 'any' },
+        { rel: 'mask-icon', href: '/favicon.svg?v=8', color: '#1664D4' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=8' },
+        { rel: 'manifest', href: '/site.webmanifest?v=8' }
       ]
     }
   },
