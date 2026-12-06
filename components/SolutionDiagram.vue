@@ -1,218 +1,152 @@
 <script setup lang="ts">
-const props = defineProps<{
+defineProps<{
   type: 'litigation' | 'administrative' | 'immigration' | 'real-estate' | 'corporate' | string
 }>()
-
-const { locale } = useI18n()
-const isEn = computed(() => locale.value === 'en')
 </script>
 
 <template>
   <div class="sol-stage" aria-hidden="true">
     <div class="sol-stage-grid" />
 
-    <!-- 1. LITIGATION: DOCKET & PROCEDURAL TIMELINE -->
-    <div v-if="type === 'litigation'" class="sol-ui-window">
-      <div class="sol-ui-bar">
-        <span class="sol-ui-code">EXP-2026-0148</span>
-        <span class="sol-ui-status is-blue">{{ isEn ? 'Active Litigation' : 'En trámite' }}</span>
-      </div>
-      <div class="sol-ui-body">
-        <div class="sol-ui-heading">{{ isEn ? 'Civil Damages Claim — 2nd Chamber' : 'Demanda Civil en Reparación — 2da Sala' }}</div>
-        <div class="sol-ui-sub">{{ isEn ? 'Courtroom 4B · Civil & Commercial Court' : 'Tribunal de Primera Instancia · Distrito Nacional' }}</div>
+    <!-- 1. LITIGATION: CONCEPTUAL PROCEDURAL BALANCE & CHRONOLOGY -->
+    <svg v-if="type === 'litigation'" viewBox="0 0 480 340" fill="none" class="sol-svg">
+      <defs>
+        <linearGradient id="litGrad" x1="80" y1="60" x2="400" y2="280" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2563EB" />
+          <stop offset="100%" stop-color="#6232C9" />
+        </linearGradient>
+      </defs>
+      <!-- Subtle architectural circles -->
+      <circle cx="240" cy="170" r="118" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 6" />
+      <circle cx="240" cy="170" r="78" stroke="#DCE3EC" stroke-width="1" />
+      <!-- Central vertical pillar -->
+      <line x1="240" y1="64" x2="240" y2="276" stroke="#1E293B" stroke-width="1.5" />
+      <line x1="184" y1="276" x2="296" y2="276" stroke="#1E293B" stroke-width="2" />
+      <!-- Horizontal balance beam -->
+      <line x1="112" y1="126" x2="368" y2="126" stroke="url(#litGrad)" stroke-width="2.5" />
+      <circle cx="240" cy="126" r="7" fill="#FFFFFF" stroke="#0057D2" stroke-width="2.5" />
+      <!-- Left suspended geometric plate -->
+      <line x1="128" y1="126" x2="104" y2="196" stroke="#94A3B8" stroke-width="1.2" />
+      <line x1="128" y1="126" x2="152" y2="196" stroke="#94A3B8" stroke-width="1.2" />
+      <rect x="92" y="196" width="72" height="10" rx="2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" />
+      <rect x="104" y="176" width="48" height="14" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
+      <!-- Right suspended geometric plate -->
+      <line x1="352" y1="126" x2="328" y2="196" stroke="#94A3B8" stroke-width="1.2" />
+      <line x1="352" y1="126" x2="376" y2="196" stroke="#94A3B8" stroke-width="1.2" />
+      <rect x="316" y="196" width="72" height="10" rx="2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" />
+      <rect x="328" y="176" width="48" height="14" rx="2" fill="#F3F0FF" stroke="#6232C9" stroke-width="1.2" />
+      <!-- Nodes on beam -->
+      <circle cx="128" cy="126" r="4" fill="#2563EB" />
+      <circle cx="352" cy="126" r="4" fill="#6232C9" />
+    </svg>
 
-        <div class="sol-timeline">
-          <div class="sol-tl-row is-done">
-            <span class="sol-tl-dot" />
-            <span class="sol-tl-label">{{ isEn ? 'Complaint served' : 'Emplazamiento notificado' }}</span>
-            <span class="sol-tl-meta">04 Nov</span>
-          </div>
-          <div class="sol-tl-row is-active">
-            <span class="sol-tl-dot" />
-            <span class="sol-tl-label">{{ isEn ? 'Defense brief deadline' : 'Plazo escrito de defensa' }}</span>
-            <span class="sol-tl-pill">{{ isEn ? 'In 3 days' : 'En 3 días' }}</span>
-          </div>
-          <div class="sol-tl-row">
-            <span class="sol-tl-dot" />
-            <span class="sol-tl-label">{{ isEn ? 'Merits hearing' : 'Audiencia de fondo' }}</span>
-            <span class="sol-tl-meta">19 Dic</span>
-          </div>
-        </div>
+    <!-- 2. ADMINISTRATIVE & TAX: CONCEPTUAL LAYERED TIERS & FLOW -->
+    <svg v-else-if="type === 'administrative'" viewBox="0 0 480 340" fill="none" class="sol-svg">
+      <defs>
+        <linearGradient id="admGrad" x1="90" y1="70" x2="390" y2="270" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0057D2" />
+          <stop offset="100%" stop-color="#6232C9" />
+        </linearGradient>
+      </defs>
+      <!-- Orthogonal routing lines -->
+      <path d="M96 106 H156 M324 106 H384 V170 H348 M132 170 H96 V234 H156" stroke="#CBD5E1" stroke-width="1.5" />
+      <path d="M240 132 V146 M240 194 V208" stroke="url(#admGrad)" stroke-width="2" />
+      <!-- Top tier -->
+      <rect x="156" y="82" width="168" height="50" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+      <line x1="176" y1="101" x2="254" y2="101" stroke="#94A3B8" stroke-width="2" />
+      <line x1="176" y1="114" x2="224" y2="114" stroke="#CBD5E1" stroke-width="2" />
+      <circle cx="300" cy="107" r="5" fill="#CBD5E1" />
+      <!-- Middle active tier -->
+      <rect x="132" y="146" width="216" height="48" rx="4" fill="#EFF6FF" stroke="url(#admGrad)" stroke-width="1.8" />
+      <rect x="148" y="160" width="20" height="20" rx="3" fill="#0057D2" />
+      <line x1="184" y1="165" x2="296" y2="165" stroke="#1E3A8A" stroke-width="2.2" />
+      <line x1="184" y1="177" x2="256" y2="177" stroke="#60A5FA" stroke-width="2" />
+      <!-- Bottom tier -->
+      <rect x="156" y="208" width="168" height="50" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" />
+      <line x1="176" y1="227" x2="270" y2="227" stroke="#1E293B" stroke-width="2" />
+      <line x1="176" y1="240" x2="232" y2="240" stroke="#94A3B8" stroke-width="2" />
+      <circle cx="300" cy="233" r="5" fill="#6232C9" />
+      <!-- Precision corner nodes -->
+      <circle cx="96" cy="106" r="3.5" fill="#94A3B8" />
+      <circle cx="384" cy="170" r="3.5" fill="#2563EB" />
+      <circle cx="96" cy="234" r="3.5" fill="#6232C9" />
+    </svg>
 
-        <div class="sol-ui-footer-strip">
-          <span>{{ isEn ? 'Conflict check' : 'Control de conflictos' }}</span>
-          <span class="sol-ok-text">{{ isEn ? 'Verified locally' : 'Verificado en local' }}</span>
-        </div>
-      </div>
-    </div>
+    <!-- 3. IMMIGRATION: CONCEPTUAL MERIDIAN GLOBE & CONNECTED ORBITS -->
+    <svg v-else-if="type === 'immigration'" viewBox="0 0 480 340" fill="none" class="sol-svg">
+      <defs>
+        <linearGradient id="migGrad" x1="120" y1="70" x2="360" y2="270" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2563EB" />
+          <stop offset="100%" stop-color="#7E3FD6" />
+        </linearGradient>
+      </defs>
+      <!-- Wireframe meridian globe -->
+      <circle cx="240" cy="170" r="96" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+      <ellipse cx="240" cy="170" rx="48" ry="96" stroke="#DCE3EC" stroke-width="1.2" />
+      <ellipse cx="240" cy="170" rx="96" ry="34" stroke="#DCE3EC" stroke-width="1.2" />
+      <line x1="144" y1="170" x2="336" y2="170" stroke="#CBD5E1" stroke-width="1.2" />
+      <line x1="240" y1="74" x2="240" y2="266" stroke="#CBD5E1" stroke-width="1.2" />
+      <!-- Trajectory arc -->
+      <path d="M116 218 C 166 96, 314 96, 364 134" stroke="url(#migGrad)" stroke-width="2.5" stroke-linecap="round" />
+      <!-- Linked origin & destination nodes -->
+      <circle cx="116" cy="218" r="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" />
+      <circle cx="116" cy="218" r="3" fill="#1E293B" />
+      <circle cx="240" cy="124" r="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+      <circle cx="364" cy="134" r="9" fill="#F3F0FF" stroke="#6232C9" stroke-width="2.2" />
+      <circle cx="364" cy="134" r="3.5" fill="#6232C9" />
+    </svg>
 
-    <!-- 2. ADMINISTRATIVE & TAX: STATUTORY STAGES -->
-    <div v-else-if="type === 'administrative'" class="sol-ui-window">
-      <div class="sol-ui-bar">
-        <span class="sol-ui-code">ADM-2026-0092</span>
-        <span class="sol-ui-status is-indigo">{{ isEn ? 'Tax Appeal' : 'Recurso Tributario' }}</span>
-      </div>
-      <div class="sol-ui-body">
-        <div class="sol-ui-heading">{{ isEn ? 'Administrative Reconsideration' : 'Recurso de Reconsideración Fiscal' }}</div>
-        <div class="sol-ui-sub">{{ isEn ? 'Statutory term · Business days only' : 'Cómputo procesal · Solo días hábiles' }}</div>
+    <!-- 4. REAL ESTATE: CONCEPTUAL ARCHITECTURAL BLUEPRINT -->
+    <svg v-else-if="type === 'real-estate'" viewBox="0 0 480 340" fill="none" class="sol-svg">
+      <defs>
+        <linearGradient id="reGrad" x1="120" y1="80" x2="360" y2="260" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0057D2" />
+          <stop offset="100%" stop-color="#6232C9" />
+        </linearGradient>
+      </defs>
+      <!-- Outer blueprint plot -->
+      <rect x="96" y="76" width="288" height="188" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+      <!-- Dimension lines -->
+      <line x1="96" y1="58" x2="384" y2="58" stroke="#94A3B8" stroke-width="1" />
+      <line x1="96" y1="53" x2="96" y2="63" stroke="#94A3B8" stroke-width="1" />
+      <line x1="384" y1="53" x2="384" y2="63" stroke="#94A3B8" stroke-width="1" />
+      <!-- Architectural partitions -->
+      <rect x="116" y="96" width="128" height="148" rx="2" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.5" />
+      <rect x="256" y="96" width="108" height="72" rx="2" fill="#EFF6FF" stroke="url(#reGrad)" stroke-width="1.8" />
+      <rect x="256" y="180" width="108" height="64" rx="2" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" />
+      <!-- Internal structural geometry -->
+      <line x1="116" y1="168" x2="244" y2="168" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4" />
+      <path d="M180 168 A 28 28 0 0 1 208 140" stroke="#2563EB" stroke-width="1.5" />
+      <circle cx="256" cy="96" r="4" fill="#0057D2" />
+      <circle cx="364" cy="168" r="4" fill="#6232C9" />
+    </svg>
 
-        <div class="sol-steps">
-          <div class="sol-step is-done">
-            <span class="sol-step-num">01</span>
-            <span class="sol-step-name">{{ isEn ? 'Assessment' : 'Resolución' }}</span>
-          </div>
-          <div class="sol-step-line" />
-          <div class="sol-step is-active">
-            <span class="sol-step-num">02</span>
-            <span class="sol-step-name">{{ isEn ? 'Reconsideration' : 'Reconsideración' }}</span>
-          </div>
-          <div class="sol-step-line" />
-          <div class="sol-step">
-            <span class="sol-step-num">03</span>
-            <span class="sol-step-name">{{ isEn ? 'Court Appeal' : 'Demanda TSA' }}</span>
-          </div>
-        </div>
-
-        <div class="sol-doc-list">
-          <div class="sol-doc-row">
-            <span class="sol-doc-ext">PDF</span>
-            <span class="sol-doc-name">{{ isEn ? 'Tax_Resolution_042.pdf' : 'Resolucion_Fiscal_042.pdf' }}</span>
-            <span class="sol-tl-meta">2.4 MB</span>
-          </div>
-          <div class="sol-doc-row">
-            <span class="sol-doc-ext">DOCX</span>
-            <span class="sol-doc-name">{{ isEn ? 'Appeal_Brief_Final.docx' : 'Instancia_Recurso_Final.docx' }}</span>
-            <span class="sol-tl-pill">{{ isEn ? '15 bus. days' : '15 días hábiles' }}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. IMMIGRATION: FAMILY CASE & CONSULAR CHECKLIST -->
-    <div v-else-if="type === 'immigration'" class="sol-ui-window">
-      <div class="sol-ui-bar">
-        <span class="sol-ui-code">MIG-2026-0311</span>
-        <span class="sol-ui-status is-blue">{{ isEn ? 'Family Petition' : 'Grupo Familiar · 3' }}</span>
-      </div>
-      <div class="sol-ui-body">
-        <div class="sol-ui-heading">{{ isEn ? 'Residency & Consular Filing' : 'Expediente de Residencia y Cita Consular' }}</div>
-        <div class="sol-ui-sub">{{ isEn ? 'Linked family applicants · 100% local custody' : 'Solicitantes vinculados · Custodia 100% local' }}</div>
-
-        <div class="sol-kv-grid">
-          <div class="sol-kv-box">
-            <span class="sol-kv-label">{{ isEn ? 'Consular interview' : 'Cita consular' }}</span>
-            <strong class="sol-kv-val">{{ isEn ? 'In 14 days' : 'En 14 días' }}</strong>
-          </div>
-          <div class="sol-kv-box">
-            <span class="sol-kv-label">{{ isEn ? 'Passports valid' : 'Pasaportes vigentes' }}</span>
-            <strong class="sol-kv-val">3 / 3</strong>
-          </div>
-        </div>
-
-        <div class="sol-doc-list">
-          <div class="sol-doc-row">
-            <span class="sol-check-dot is-done" />
-            <span class="sol-doc-name">{{ isEn ? 'Apostilled civil certificates' : 'Actas civiles apostilladas' }}</span>
-            <span class="sol-tl-meta">{{ isEn ? 'Complete' : 'Listo' }}</span>
-          </div>
-          <div class="sol-doc-row">
-            <span class="sol-check-dot is-done" />
-            <span class="sol-doc-name">{{ isEn ? 'Financial sponsorship forms' : 'Declaración jurada de solvencia' }}</span>
-            <span class="sol-tl-meta">{{ isEn ? 'Complete' : 'Listo' }}</span>
-          </div>
-          <div class="sol-doc-row">
-            <span class="sol-check-dot is-pending" />
-            <span class="sol-doc-name">{{ isEn ? 'Medical examination packet' : 'Examen médico consular' }}</span>
-            <span class="sol-tl-pill">{{ isEn ? 'Pending' : 'Pendiente' }}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. REAL ESTATE: LEASE & PORTFOLIO LEDGER -->
-    <div v-else-if="type === 'real-estate'" class="sol-ui-window">
-      <div class="sol-ui-bar">
-        <span class="sol-ui-code">INM-2026-0054</span>
-        <span class="sol-ui-status is-indigo">{{ isEn ? 'Active Lease' : 'Contrato Vigente' }}</span>
-      </div>
-      <div class="sol-ui-body">
-        <div class="sol-ui-heading">{{ isEn ? 'Commercial Suite 8B — Piantini' : 'Local Comercial 8B — Piantini' }}</div>
-        <div class="sol-ui-sub">{{ isEn ? 'Title, lease renewals, and security deposit' : 'Título, renovaciones y control de depósito' }}</div>
-
-        <div class="sol-kv-grid is-three">
-          <div class="sol-kv-box">
-            <span class="sol-kv-label">{{ isEn ? 'Deposit' : 'Depósito' }}</span>
-            <strong class="sol-kv-val">2 {{ isEn ? 'mos' : 'meses' }}</strong>
-          </div>
-          <div class="sol-kv-box">
-            <span class="sol-kv-label">{{ isEn ? 'Renewal' : 'Renovación' }}</span>
-            <strong class="sol-kv-val">45 {{ isEn ? 'days' : 'días' }}</strong>
-          </div>
-          <div class="sol-kv-box">
-            <span class="sol-kv-label">{{ isEn ? 'Balance' : 'Estado' }}</span>
-            <strong class="sol-kv-val is-accent">{{ isEn ? 'Current' : 'Al día' }}</strong>
-          </div>
-        </div>
-
-        <div class="sol-doc-list">
-          <div class="sol-doc-row">
-            <span class="sol-doc-ext">PDF</span>
-            <span class="sol-doc-name">{{ isEn ? 'Signed_Lease_Agreement.pdf' : 'Contrato_Alquiler_Notariado.pdf' }}</span>
-            <span class="sol-tl-meta">1.8 MB</span>
-          </div>
-          <div class="sol-doc-row">
-            <span class="sol-doc-ext">PDF</span>
-            <span class="sol-doc-name">{{ isEn ? 'Property_Title_Deed.pdf' : 'Certificado_Titulo_Deslinde.pdf' }}</span>
-            <span class="sol-tl-meta">3.1 MB</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. CORPORATE: ENTITY GRAPH & GOVERNANCE -->
-    <div v-else class="sol-ui-window">
-      <div class="sol-ui-bar">
-        <span class="sol-ui-code">CORP-2026-0204</span>
-        <span class="sol-ui-status is-blue">{{ isEn ? 'Entity Graph' : 'Mapa Societario' }}</span>
-      </div>
-      <div class="sol-ui-body">
-        <div class="sol-ui-heading">{{ isEn ? 'Caribe Holdings, S.R.L.' : 'Inversiones del Caribe, S.R.L.' }}</div>
-        <div class="sol-ui-sub">{{ isEn ? 'Shareholders, managers, and conflict mapping' : 'Socios, gerentes y mapa de conflictos' }}</div>
-
-        <div class="sol-graph">
-          <svg viewBox="0 0 420 132" fill="none" class="sol-graph-svg">
-            <line x1="210" y1="36" x2="86" y2="96" stroke="#CBD5E1" stroke-width="1.5" />
-            <line x1="210" y1="36" x2="210" y2="96" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 3" />
-            <line x1="210" y1="36" x2="334" y2="96" stroke="#CBD5E1" stroke-width="1.5" />
-
-            <rect x="128" y="8" width="164" height="34" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" />
-            <text x="210" y="29" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">
-              {{ isEn ? 'Holding Entity' : 'Sociedad Matriz' }}
-            </text>
-
-            <rect x="24" y="86" width="124" height="34" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2" />
-            <text x="86" y="107" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="500" font-family="Plus Jakarta Sans, sans-serif">
-              {{ isEn ? 'Managing Partner' : 'Gerente General' }}
-            </text>
-
-            <rect x="156" y="86" width="108" height="34" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2" />
-            <text x="210" y="107" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="500" font-family="Plus Jakarta Sans, sans-serif">
-              {{ isEn ? 'Board Minutes' : 'Actas Asamblea' }}
-            </text>
-
-            <rect x="272" y="86" width="124" height="34" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2" />
-            <text x="334" y="107" text-anchor="middle" fill="#374151" font-size="10.5" font-weight="500" font-family="Plus Jakarta Sans, sans-serif">
-              {{ isEn ? 'Subsidiary LLC' : 'Filial Operativa' }}
-            </text>
-          </svg>
-        </div>
-
-        <div class="sol-ui-footer-strip">
-          <span>{{ isEn ? 'Mercantile registry' : 'Registro Mercantil' }}</span>
-          <span class="sol-ok-text">{{ isEn ? 'Renewed · 2026' : 'Vigente · 2026' }}</span>
-        </div>
-      </div>
-    </div>
+    <!-- 5. CORPORATE: CONCEPTUAL CONSTELLATION & ENTITY NETWORK -->
+    <svg v-else viewBox="0 0 480 340" fill="none" class="sol-svg">
+      <defs>
+        <linearGradient id="corpGrad" x1="110" y1="70" x2="370" y2="270" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2563EB" />
+          <stop offset="100%" stop-color="#6232C9" />
+        </linearGradient>
+      </defs>
+      <!-- Outer ring -->
+      <circle cx="240" cy="170" r="106" stroke="#DCE3EC" stroke-width="1.2" stroke-dasharray="4 6" />
+      <!-- Connecting edges -->
+      <line x1="240" y1="170" x2="146" y2="112" stroke="#CBD5E1" stroke-width="1.5" />
+      <line x1="240" y1="170" x2="338" y2="112" stroke="url(#corpGrad)" stroke-width="2" />
+      <line x1="240" y1="170" x2="146" y2="234" stroke="url(#corpGrad)" stroke-width="2" />
+      <line x1="240" y1="170" x2="338" y2="234" stroke="#CBD5E1" stroke-width="1.5" />
+      <line x1="146" y1="112" x2="338" y2="112" stroke="#E2E8F0" stroke-width="1.2" />
+      <line x1="146" y1="234" x2="338" y2="234" stroke="#E2E8F0" stroke-width="1.2" />
+      <!-- Satellite geometric nodes -->
+      <rect x="128" y="94" width="36" height="36" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5" />
+      <rect x="320" y="94" width="36" height="36" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" />
+      <rect x="128" y="216" width="36" height="36" rx="4" fill="#F3F0FF" stroke="#6232C9" stroke-width="1.6" />
+      <rect x="320" y="216" width="36" height="36" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+      <!-- Central hub -->
+      <rect x="212" y="142" width="56" height="56" rx="6" fill="#FFFFFF" stroke="url(#corpGrad)" stroke-width="2.2" />
+      <rect x="228" y="158" width="24" height="24" rx="3" fill="url(#corpGrad)" />
+    </svg>
   </div>
 </template>
 
@@ -220,10 +154,13 @@ const isEn = computed(() => locale.value === 'en')
 .sol-stage {
   position: relative;
   width: 100%;
-  padding: clamp(22px, 3vw, 34px);
-  background: #F3F5F8;
+  aspect-ratio: 480 / 340;
+  background: #F6F8FB;
   border: 1px solid var(--border);
   border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
@@ -231,321 +168,17 @@ const isEn = computed(() => locale.value === 'en')
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
   background-size: 28px 28px;
   pointer-events: none;
 }
 
-.sol-ui-window {
+.sol-svg {
   position: relative;
   z-index: 1;
-  background: #FFFFFF;
-  border: 1px solid #D8DEE6;
-  border-radius: 6px;
-  box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.08);
-  overflow: hidden;
-}
-
-.sol-ui-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  background: #F8FAFC;
-  border-bottom: 1px solid #E5E7EB;
-}
-
-.sol-ui-code {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #475569;
-  letter-spacing: 0.03em;
-}
-
-.sol-ui-status {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.sol-ui-status.is-blue {
-  background: #EFF6FF;
-  color: #0057D2;
-  border: 1px solid rgba(0, 87, 210, 0.18);
-}
-
-.sol-ui-status.is-indigo {
-  background: #F3F0FF;
-  color: #5B21B6;
-  border: 1px solid rgba(91, 33, 182, 0.18);
-}
-
-.sol-ui-body {
-  padding: 20px 18px 18px;
-}
-
-.sol-ui-heading {
-  font-size: 15.5px;
-  font-weight: 700;
-  color: #111827;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
-}
-
-.sol-ui-sub {
-  font-size: 12.5px;
-  color: #6B7280;
-  margin-top: 3px;
-  margin-bottom: 18px;
-}
-
-/* Timeline */
-.sol-timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.sol-tl-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
-  border: 1px solid #E5E7EB;
-  border-radius: 5px;
-  background: #FFFFFF;
-}
-
-.sol-tl-row.is-active {
-  background: #F0F6FF;
-  border-color: rgba(0, 102, 204, 0.35);
-}
-
-.sol-tl-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #CBD5E1;
-  flex-shrink: 0;
-}
-
-.sol-tl-row.is-done .sol-tl-dot {
-  background: #0F172A;
-}
-
-.sol-tl-row.is-active .sol-tl-dot {
-  background: #0066CC;
-}
-
-.sol-tl-label {
-  font-size: 13px;
-  font-weight: 500;
-  color: #1F2937;
-  flex: 1;
-}
-
-.sol-tl-row.is-active .sol-tl-label {
-  font-weight: 600;
-  color: #111827;
-}
-
-.sol-tl-meta {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: #6B7280;
-}
-
-.sol-tl-pill {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: #0057D2;
-  background: #DBEAFE;
-  padding: 2px 7px;
-  border-radius: 4px;
-}
-
-/* Steps */
-.sol-steps {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 16px;
-}
-
-.sol-step {
-  flex: 1;
-  padding: 8px 10px;
-  border: 1px solid #E5E7EB;
-  border-radius: 5px;
-  background: #FAFAFA;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.sol-step.is-done {
-  background: #FFFFFF;
-  border-color: #CBD5E1;
-}
-
-.sol-step.is-active {
-  background: #F0F6FF;
-  border-color: #0066CC;
-}
-
-.sol-step-num {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: #6B7280;
-}
-
-.sol-step.is-active .sol-step-num {
-  color: #0066CC;
-  font-weight: 600;
-}
-
-.sol-step-name {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #111827;
-}
-
-.sol-step-line {
-  width: 12px;
-  height: 1px;
-  background: #CBD5E1;
-  flex-shrink: 0;
-}
-
-/* KV Grid */
-.sol-kv-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.sol-kv-grid.is-three {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.sol-kv-box {
-  padding: 10px 12px;
-  background: #F8FAFC;
-  border: 1px solid #E5E7EB;
-  border-radius: 5px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.sol-kv-label {
-  font-size: 11px;
-  color: #6B7280;
-}
-
-.sol-kv-val {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #111827;
-}
-
-.sol-kv-val.is-accent {
-  color: #0066CC;
-}
-
-/* Doc list */
-.sol-doc-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.sol-doc-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 11px;
-  border: 1px solid #E5E7EB;
-  border-radius: 5px;
-  background: #FFFFFF;
-}
-
-.sol-doc-ext {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 3px;
-  background: #F1F5F9;
-  color: #334155;
-  flex-shrink: 0;
-}
-
-.sol-doc-name {
-  font-size: 12.5px;
-  font-weight: 500;
-  color: #1F2937;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.sol-check-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  flex-shrink: 0;
-}
-
-.sol-check-dot.is-done {
-  background: #0066CC;
-}
-
-.sol-check-dot.is-pending {
-  background: #CBD5E1;
-}
-
-/* Graph */
-.sol-graph {
-  margin-bottom: 14px;
-  padding: 8px;
-  background: #F8FAFC;
-  border: 1px solid #E5E7EB;
-  border-radius: 5px;
-}
-
-.sol-graph-svg {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
-}
-
-/* Footer strip */
-.sol-ui-footer-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 12px;
-  border-top: 1px solid #E5E7EB;
-  font-size: 12px;
-  color: #6B7280;
-}
-
-.sol-ok-text {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #0057D2;
 }
 </style>
