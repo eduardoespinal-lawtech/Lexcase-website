@@ -240,35 +240,6 @@ const toggleFaq = (idx: number) => {
             />
           </svg>
 
-          <!-- Acento flotante inferior derecho (monograma Lexbell mini en cristal) -->
-          <svg
-            class="hero-glass-mark hero-glass-mark-br"
-            viewBox="-24 -24 630 630"
-            fill="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="glassBodyBr" x1="0" y1="0" x2="582" y2="582" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.54" />
-                <stop offset="100%" stop-color="#E9D5FF" stop-opacity="0.22" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M16,122 H106 A16,16 0 0 1 122,138 V444 A16,16 0 0 0 138,460 H444 A16,16 0 0 1 460,476 V566 A16,16 0 0 1 444,582 H16 A16,16 0 0 1 0,566 V138 A16,16 0 0 1 16,122 Z"
-              fill="url(#glassBodyBr)"
-              stroke="#FFFFFF"
-              stroke-opacity="0.88"
-              stroke-width="18"
-            />
-            <path
-              d="M190,0 H566 A16,16 0 0 1 582,16 V392 A16,16 0 0 1 566,408 H476 A16,16 0 0 1 460,392 V138 A16,16 0 0 0 444,122 H190 A16,16 0 0 1 174,106 V16 A16,16 0 0 1 190,0 Z"
-              fill="url(#glassBodyBr)"
-              stroke="#FFFFFF"
-              stroke-opacity="0.92"
-              stroke-width="18"
-            />
-          </svg>
-
           <div class="hero-glass-bezel">
             <div class="hero-app-frame">
               <img
@@ -584,16 +555,6 @@ const toggleFaq = (idx: number) => {
   animation: lexbellFloatB 8.5s ease-in-out infinite;
 }
 
-.hero-glass-mark-br {
-  bottom: -22px;
-  right: 26px;
-  width: 44px;
-  height: 44px;
-  z-index: 3;
-  filter: drop-shadow(0 10px 18px rgba(18, 12, 58, 0.36));
-  animation: lexbellFloatA 6.2s ease-in-out infinite reverse;
-}
-
 @keyframes lexbellFloatA {
   0%, 100% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(0, -8px, 0); }
@@ -606,8 +567,7 @@ const toggleFaq = (idx: number) => {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-glass-mark-tr,
-  .hero-glass-mark-bl,
-  .hero-glass-mark-br {
+  .hero-glass-mark-bl {
     animation: none;
   }
 }
