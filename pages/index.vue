@@ -433,11 +433,10 @@ const toggleFaq = (idx: number) => {
   color: var(--text);
 }
 
-/* === HERO SECTION (SAP CORPORATE ENTERPRISE BLUE) === */
+/* === HERO SECTION (SAP EXACT MARGINS, SCALE & MULTI-TONE MESH) === */
 .ms-hero-section {
   position: relative;
-  min-height: calc(100vh - 64px);
-  min-height: calc(100svh - 64px);
+  min-height: clamp(580px, 74vh, 720px);
   display: flex;
   align-items: center;
   background-color: #2B45B8;
@@ -450,22 +449,22 @@ const toggleFaq = (idx: number) => {
     linear-gradient(115deg, #3A6BE0 0%, #4E39C4 48%, #6B39CC 100%);
   border-bottom: 1px solid rgba(15, 23, 42, 0.12);
   overflow: hidden;
-  padding: clamp(44px, 5.5vw, 72px) clamp(24px, 4vw, 48px);
+  padding: clamp(56px, 6.5vw, 88px) clamp(24px, 5vw, 72px);
 }
 
 .ms-hero-inner {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1340px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
-  gap: clamp(32px, 4vw, 56px);
+  gap: clamp(36px, 4.5vw, 64px);
 }
 
 @media (min-width: 960px) {
   .ms-hero-inner {
-    grid-template-columns: 0.88fr 1.28fr;
+    grid-template-columns: 1fr 1.08fr;
   }
 }
 
@@ -478,25 +477,25 @@ const toggleFaq = (idx: number) => {
 
 .ms-hero-title {
   font-family: var(--font-display);
-  font-size: clamp(36px, 4.1vw, 50px);
+  font-size: clamp(36px, 3.8vw, 54px);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
   color: #ffffff;
-  margin: 0 0 18px;
-  max-width: 540px;
+  margin: 0 0 22px;
+  max-width: 600px;
   text-wrap: balance;
 }
 
 .ms-hero-subtitle {
   font-family: var(--font-sans);
-  font-size: clamp(17px, 1.7vw, 19.5px);
+  font-size: clamp(18px, 1.55vw, 22px);
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.48;
   letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.88);
-  margin: 0 0 28px;
-  max-width: 500px;
+  color: rgba(255, 255, 255, 0.94);
+  margin: 0 0 32px;
+  max-width: 580px;
   text-wrap: pretty;
 }
 
