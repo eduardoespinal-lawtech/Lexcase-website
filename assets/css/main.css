@@ -11,8 +11,9 @@
   --text:        #111827;
   --text-muted:  #4B5563;
   --text-light:  #6B7280;
-  --accent:      #0066CC;
-  --accent-hover:#0052A3;
+  --accent:      #0057D2;
+  --accent-hover:#0040B0;
+  --link-hover:  #002A86;
   --accent-soft: #F0F6FF;
   --accent-border: rgba(0, 102, 204, 0.22);
   --border:      #E5E7EB;
@@ -221,7 +222,12 @@ main > div > section.section:first-child {
   color: var(--text);
 }
 
-/* === Links & Buttons === */
+/* === Links & Buttons (SAP Interactive States) === */
+a {
+  text-underline-offset: 3px;
+  transition: color 0.25s ease;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
@@ -254,29 +260,14 @@ button:focus-visible {
 .prose-legal ul { list-style: disc; padding-left: 1.4rem; margin: 0.7rem 0; }
 .prose-legal li { margin: 0.25rem 0; }
 .prose-legal strong { color: var(--text); font-weight: 600; }
-.prose-legal a { color: var(--accent); text-decoration: none; }
-.prose-legal a:hover { text-decoration: underline; }
-
-/* === Global Dark Mode Utility Overrides === */
-html.dark .bg-white { background-color: var(--card-bg) !important; }
-html.dark .bg-gray-50,
-html.dark .bg-slate-50 { background-color: var(--bg-subtle) !important; }
-html.dark .bg-gray-100,
-html.dark .bg-slate-100 { background-color: var(--bg-elevated) !important; }
-html.dark .text-ink,
-html.dark .text-gray-900,
-html.dark .text-slate-900 { color: var(--text) !important; }
-html.dark .text-gray-800,
-html.dark .text-gray-700,
-html.dark .text-slate-700 { color: #e2e8f0 !important; }
-html.dark .text-gray-600,
-html.dark .text-gray-500,
-html.dark .text-slate-600 { color: var(--text-muted) !important; }
-html.dark .border-gray-100,
-html.dark .border-gray-200,
-html.dark .border-slate-200 { border-color: var(--border) !important; }
-
-/* Crisp high-contrast icons in dark mode (never muted gray) */
-html.dark svg:not([data-keep-color]) {
-  color: inherit;
+.prose-legal a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.25s ease;
+}
+.prose-legal a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
 }

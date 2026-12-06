@@ -997,10 +997,13 @@ const toggleFaq = (idx: number) => {
   font-weight: 600;
   color: var(--accent);
   text-decoration: none;
-  transition: gap 0.15s ease, opacity 0.15s ease;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.25s ease, gap 0.2s ease;
 }
 
 .sap-chevron-link:hover {
+  color: var(--link-hover);
   gap: 8px;
   text-decoration: underline;
 }

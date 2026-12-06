@@ -207,14 +207,18 @@ const legalLinks = computed(() => [
 }
 
 .footer-link {
-  color: var(--text-muted);
+  color: #354a5f;
   font-size: 13.5px;
   text-decoration: none;
-  transition: color 0.15s ease;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.2s ease;
 }
 
-.footer-link:hover {
-  color: var(--accent);
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: var(--link-hover);
+  text-decoration: underline;
 }
 
 .footer-btn {
@@ -257,11 +261,12 @@ const legalLinks = computed(() => [
   font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .footer-top-btn:hover {
-  color: var(--accent);
-  border-color: var(--border-dark);
+  color: var(--accent-hover);
+  background: #eaecee;
+  border-color: #475e75;
 }
 </style>
