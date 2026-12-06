@@ -157,23 +157,14 @@ const links = computed(() => [
   background: var(--header-bg);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid transparent;
-  transition: background-color 0.25s ease, backdrop-filter 0.25s ease, -webkit-backdrop-filter 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .site-header.is-scrolled {
-  border-bottom-color: var(--border);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 :root.dark .site-header.is-scrolled {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-}
-/* En la portada cuando no hay scroll y el menú móvil está cerrado: transparente para fundirse con el fondo del hero */
-.site-header.is-home:not(.is-scrolled):not(.is-open) {
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-bottom-color: transparent;
-  box-shadow: none;
 }
 .site-header-inner {
   max-width: 1280px;

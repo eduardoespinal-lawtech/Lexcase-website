@@ -179,7 +179,7 @@ const toggleFaq = (idx: number) => {
     <!-- =================== 1.5 PRODUCT SHOWCASE INTERACTIVO (MICROSOFT 365 STYLE) =================== -->
     <section class="showcase-section" id="producto">
       <div class="showcase-wide-wrap">
-        <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="max-w-2xl mb-10">
           <h2 class="h-section">{{ locale === 'en' ? 'Built for clarity, speed, and zero clutter' : 'Diseñada para trabajar con claridad y rapidez' }}</h2>
           <p class="subtitle mt-3">
             {{ locale === 'en'
@@ -241,6 +241,10 @@ const toggleFaq = (idx: number) => {
                   ? 'Chronological list highlighting deadlines in 3, 4, or 5 days so nothing slips through.'
                   : 'Vista cronológica con alertas visuales ("En 3 días", "En 4 días") para que ningún término te tome por sorpresa.' }}
               </p>
+              <NuxtLink :to="localePath('features')" class="sap-chevron-link">
+                <span>{{ locale === 'en' ? 'Explore features' : 'Conocer más' }}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </NuxtLink>
             </div>
             <div class="bento-media">
               <img
@@ -263,6 +267,10 @@ const toggleFaq = (idx: number) => {
                   ? 'Instant search across clients, opposing parties, and attorneys with full case history.'
                   : 'Encuentra al instante clientes, contrapartes y abogados relacionados junto a todos sus expedientes.' }}
               </p>
+              <NuxtLink :to="localePath('solutions')" class="sap-chevron-link">
+                <span>{{ locale === 'en' ? 'View legal solutions' : 'Ver soluciones' }}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </NuxtLink>
             </div>
             <div class="bento-media">
               <img
@@ -397,23 +405,22 @@ const toggleFaq = (idx: number) => {
   color: var(--text);
 }
 
-/* === HERO SECTION === */
+/* === HERO SECTION (SAP ENTERPRISE CORPORATE BLUE) === */
 .ms-hero-section {
   position: relative;
-  margin-top: -64px;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - 64px);
+  min-height: calc(100svh - 64px);
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, #e3e8f8 0%, #edf1fc 50%, #e1e7f6 100%);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: linear-gradient(125deg, #2563EB 0%, #1D4ED8 42%, #1E3A8A 78%, #172554 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.15);
   overflow: hidden;
-  padding: calc(clamp(32px, 4vw, 48px) + 64px) clamp(24px, 4vw, 48px) clamp(40px, 5vw, 64px);
+  padding: clamp(40px, 5.5vw, 68px) clamp(24px, 4vw, 48px);
 }
 
 :root.dark .ms-hero-section {
-  background: linear-gradient(135deg, #0f1422 0%, #161c2e 50%, #101423 100%);
-  border-bottom-color: rgba(255, 255, 255, 0.06);
+  background: linear-gradient(125deg, #1E3A8A 0%, #172554 48%, #0F172A 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .ms-hero-inner {
@@ -445,32 +452,24 @@ const toggleFaq = (idx: number) => {
   font-weight: 700;
   line-height: 1.14;
   letter-spacing: -0.03em;
-  color: #1b1b1b;
+  color: #ffffff;
   margin: 0 0 18px;
   max-width: 540px;
   text-wrap: balance;
   -webkit-font-smoothing: antialiased;
 }
 
-:root.dark .ms-hero-title {
-  color: #f8fafc;
-}
-
 .ms-hero-subtitle {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(18px, 1.85vw, 21px);
+  font-size: clamp(18px, 1.85vw, 20.5px);
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: -0.01em;
-  color: #424242;
+  color: rgba(255, 255, 255, 0.88);
   margin: 0 0 28px;
   max-width: 520px;
   text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
-}
-
-:root.dark .ms-hero-subtitle {
-  color: #94a3b8;
 }
 
 .ms-hero-downloads {
@@ -484,12 +483,8 @@ const toggleFaq = (idx: number) => {
 .hero-trust-note {
   margin: 2px 0 0;
   font-size: 13px;
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.74);
   font-weight: 500;
-}
-
-:root.dark .hero-trust-note {
-  color: #94a3b8;
 }
 
 /* Columna Derecha: Captura de la aplicación con iluminación ambiental suave */
@@ -1014,21 +1009,42 @@ const toggleFaq = (idx: number) => {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
 }
 
-/* FINAL CTA SECTION */
+.sap-chevron-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  transition: gap 0.15s ease, opacity 0.15s ease;
+}
+
+.sap-chevron-link:hover {
+  gap: 8px;
+  text-decoration: underline;
+}
+
+/* FINAL CTA SECTION (SAP PALE BLUE BANNER) */
 .final-cta-section {
-  padding: clamp(56px, 7vw, 84px) 24px;
+  padding: clamp(48px, 6vw, 72px) 24px;
   background: var(--bg);
-  border-top: 1px solid var(--border);
 }
 
 .final-cta-box {
-  max-width: 780px;
+  max-width: 1280px;
   margin: 0 auto;
   text-align: center;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
+  background: #F0F6FF;
+  border: 1px solid rgba(37, 99, 235, 0.16);
   border-radius: 6px;
-  padding: clamp(36px, 5vw, 56px) 24px;
+  padding: clamp(40px, 5.5vw, 60px) 24px;
+}
+
+:root.dark .final-cta-box {
+  background: #161E31;
+  border-color: rgba(59, 130, 246, 0.22);
 }
 
 .final-cta-title {
