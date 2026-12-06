@@ -236,8 +236,8 @@ const toggleFaq = (idx: number) => {
       </div>
     </section>
 
-    <!-- =================== 2. FLUJOS CLAVE (BAND GRIS SUAVE ESTILO SAP) =================== -->
-    <section class="section section-gray">
+    <!-- =================== 2. FLUJOS CLAVE =================== -->
+    <section class="section">
       <div class="apple-wrap">
         <div class="max-w-2xl mb-12">
           <h2 class="h-section">
@@ -308,7 +308,7 @@ const toggleFaq = (idx: number) => {
     </section>
 
     <!-- =================== 3. TABLA COMPARATIVA DE ARQUITECTURA =================== -->
-    <section class="section">
+    <section class="section section-gray">
       <div class="apple-wrap compare-wrap">
         <div class="max-w-2xl mb-12">
           <h2 class="h-section">{{ t('home.compareTitle') }}</h2>
@@ -361,7 +361,7 @@ const toggleFaq = (idx: number) => {
     </section>
 
     <!-- =================== 4. PREGUNTAS FRECUENTES (SPLIT 2 COLUMNAS) =================== -->
-    <section class="section section-gray" id="faq">
+    <section class="section" id="faq">
       <div class="apple-wrap">
         <div class="faq-split-layout">
           <div class="faq-split-intro">

@@ -413,7 +413,7 @@ const pricingFaqs = computed(() => {
 
 .pricing-faq-section {
   padding: clamp(60px, 7vw, 84px) 0;
-  background: var(--bg-section);
+  background: var(--bg);
   border-top: 1px solid var(--border);
 }
 

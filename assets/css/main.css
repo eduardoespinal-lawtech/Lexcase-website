@@ -176,6 +176,13 @@ main > div > section.section:first-child {
   border-bottom: 1px solid var(--border);
 }
 
+/* Guarantee every page ends on crisp white right before the #EFF2F5 footer */
+main > div > section:last-of-type:not(.sap-page-hero),
+main > section:last-of-type:not(.sap-page-hero) {
+  background: var(--bg) !important;
+  border-bottom: none !important;
+}
+
 /* === Comparison Table === */
 .compare-table-wrap {
   width: 100%;

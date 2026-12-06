@@ -256,7 +256,7 @@ const solutions = computed<SolutionItem[]>(() => {
       :id="sol.id"
       :key="sol.id"
       class="solution-row"
-      :class="{ 'is-alt': idx % 2 === 0 }"
+      :class="{ 'is-alt': idx % 2 === 1 }"
     >
       <div class="solutions-wrap">
         <div class="solution-grid" :class="{ 'is-reversed': idx % 2 === 1 }">

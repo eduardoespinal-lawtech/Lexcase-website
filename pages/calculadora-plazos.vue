@@ -1147,7 +1147,7 @@ useHead(() => ({
 /* FAQ SECTION */
 .calc-faq-section {
   padding: clamp(60px, 7vw, 84px) 24px;
-  background: var(--bg-section);
+  background: var(--bg);
   border-top: 1px solid var(--border);
 }
 
