@@ -502,11 +502,11 @@ const toggleFaq = (idx: number) => {
 }
 
 .hero-trust-note {
-  margin: 2px 0 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.78);
-  font-weight: 400;
+  margin: 4px 0 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
 }
 
 /* Columna Derecha: Captura de la aplicación con iluminación ambiental suave */
@@ -773,14 +773,6 @@ const toggleFaq = (idx: number) => {
 
 .faq-answer p {
   margin: 0;
-}
-
-/* HERO TRUST NOTE */
-.hero-trust-note {
-  margin: 10px 0 0;
-  font-size: 13px;
-  color: var(--text-light);
-  font-weight: 500;
 }
 
 /* PRODUCT SHOWCASE (MICROSOFT 365 SPLIT + 3D STUDIO) */
