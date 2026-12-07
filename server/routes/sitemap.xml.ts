@@ -25,7 +25,6 @@ const entries: Entry[] = [
   { es: '/blog/estrategia-respaldos-locales-cifrados-oficina-legal/', en: '/en/blog/estrategia-respaldos-locales-cifrados-oficina-legal/', priority: '0.8' },
   { es: '/blog/gestion-audiencias-diligencias-sin-internet-tribunales/', en: '/en/blog/gestion-audiencias-diligencias-sin-internet-tribunales/', priority: '0.8' },
   { es: '/soporte/',                                                en: '/en/support/',                                               priority: '0.7' },
-  { es: '/contacto/',                                               en: '/en/contact/',                                               priority: '0.7' },
   { es: '/faq/',                                                    en: '/en/faq/',                                                   priority: '0.7' },
   { es: '/privacidad/',                                             en: '/en/privacy/',                                               priority: '0.5' },
   { es: '/terminos/',                                               en: '/en/terms/',                                                 priority: '0.5' },

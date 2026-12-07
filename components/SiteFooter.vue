@@ -33,7 +33,7 @@ const resourceLinks = computed(() => [
 ])
 
 const legalLinks = computed(() => [
-  { to: localePath('contact'), label: t('nav.contact') },
+  { href: 'mailto:support@lex-bell.com', label: t('nav.contact') },
   { to: localePath('support'), label: t('nav.support') },
   { to: localePath('terms'), label: t('nav.termsOfUse') },
   { to: localePath('privacy'), label: t('nav.privacyPolicy') },
@@ -113,6 +113,7 @@ const legalLinks = computed(() => [
                 >
                   {{ link.label }}
                 </button>
+                <a v-else-if="link.href" :href="link.href" class="footer-link">{{ link.label }}</a>
                 <NuxtLink v-else :to="link.to" class="footer-link">{{ link.label }}</NuxtLink>
               </li>
             </ul>
