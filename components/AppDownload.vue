@@ -42,7 +42,7 @@ const msBadgeSrc = computed(() => {
         target="_blank"
         rel="noopener noreferrer"
         class="store-badge-link"
-        :title="locale === 'en' ? 'Download on the Mac App Store' : 'Consíguelo en el Mac App Store'"
+        :aria-label="locale === 'en' ? 'Download on the Mac App Store' : 'Consíguelo en el Mac App Store'"
         @click="onStoreClick('apple')"
       >
         <img
@@ -61,7 +61,7 @@ const msBadgeSrc = computed(() => {
         target="_blank"
         rel="noopener noreferrer"
         class="store-badge-link"
-        :title="locale === 'en' ? 'Get it from Microsoft' : 'Obtener de Microsoft'"
+        :aria-label="locale === 'en' ? 'Get it from Microsoft' : 'Descargar desde Microsoft Store'"
         @click="onStoreClick('microsoft')"
       >
         <img
