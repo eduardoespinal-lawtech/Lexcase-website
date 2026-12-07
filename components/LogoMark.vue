@@ -45,6 +45,7 @@ withDefaults(defineProps<{ light?: boolean; size?: number; iconOnly?: boolean }>
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
+  transform: translateY(1px);
 }
 
 .lexbell-mark-accent {
