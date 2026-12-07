@@ -313,8 +313,13 @@ const toggleFaq = (idx: number) => {
           <table class="compare-table" :aria-label="locale === 'en' ? 'Comparison of Lexbell versus cloud software and spreadsheets' : 'Comparativa de Lexbell frente a la nube y hojas de cálculo'">
             <thead>
               <tr>
-                <th style="width: 22%;">{{ t('home.compareColFeature') }}</th>
-                <th class="lexbell-col" style="width: 30%;">{{ t('home.compareColLexbell') }}</th>
+                <th class="compare-th-feature" style="width: 22%;">{{ t('home.compareColFeature') }}</th>
+                <th class="lexbell-col" style="width: 30%;">
+                  <div class="compare-brand-header">
+                    <span class="compare-brand-pill">Lexbell</span>
+                    <span class="compare-brand-badge">{{ locale === 'en' ? 'Recommended' : 'Recomendado' }}</span>
+                  </div>
+                </th>
                 <th style="width: 24%;">{{ t('home.compareColCloud') }}</th>
                 <th style="width: 24%;">{{ t('home.compareColManual') }}</th>
               </tr>
@@ -646,24 +651,50 @@ const toggleFaq = (idx: number) => {
   border-bottom: none;
 }
 
+.compare-th-feature {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-light) !important;
+}
+
 .compare-feature-cell {
   font-weight: 600;
   color: var(--text) !important;
 }
 
 .compare-table th.lexbell-col {
-  background: var(--bg-elevated);
-  color: var(--text);
+  background: var(--accent-soft);
+  border-left: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+}
+
+.compare-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.compare-brand-pill {
+  font-size: 18px;
   font-weight: 700;
-  border-left: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-  box-shadow: inset 0 2px 0 var(--text);
+  color: var(--accent);
+}
+
+.compare-brand-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 5px;
 }
 
 .compare-table td.lexbell-col {
   background: var(--bg-elevated);
-  border-left: 1px solid var(--border);
-  border-right: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
 }
 
 .compare-cell {
@@ -693,7 +724,7 @@ const toggleFaq = (idx: number) => {
 }
 
 .compare-badge.is-check {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .compare-badge.is-cross,
