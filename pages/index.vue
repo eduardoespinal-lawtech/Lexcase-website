@@ -315,10 +315,7 @@ const toggleFaq = (idx: number) => {
               <tr>
                 <th class="compare-th-feature" style="width: 22%;">{{ t('home.compareColFeature') }}</th>
                 <th class="lexbell-col" style="width: 30%;">
-                  <div class="compare-brand-header">
-                    <span class="compare-brand-pill">Lexbell</span>
-                    <span class="compare-brand-badge">{{ locale === 'en' ? 'Recommended' : 'Recomendado' }}</span>
-                  </div>
+                  <span class="compare-brand-pill">Lexbell</span>
                 </th>
                 <th style="width: 24%;">{{ t('home.compareColCloud') }}</th>
                 <th style="width: 24%;">{{ t('home.compareColManual') }}</th>
@@ -636,15 +633,6 @@ const toggleFaq = (idx: number) => {
   color: var(--text-muted);
   vertical-align: middle;
   line-height: 1.5;
-  transition: background-color 0.15s ease;
-}
-
-.compare-table tbody tr:hover td {
-  background: var(--bg-subtle);
-}
-
-.compare-table tbody tr:hover td.lexbell-col {
-  background: var(--bg-elevated);
 }
 
 .compare-table tr:last-child td {
@@ -668,27 +656,10 @@ const toggleFaq = (idx: number) => {
   border-right: 2px solid var(--accent);
 }
 
-.compare-brand-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 .compare-brand-pill {
   font-size: 18px;
   font-weight: 700;
   color: var(--accent);
-}
-
-.compare-brand-badge {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  background: var(--accent);
-  color: #ffffff;
-  padding: 2px 8px;
-  border-radius: 5px;
 }
 
 .compare-table td.lexbell-col {
