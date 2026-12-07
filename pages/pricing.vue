@@ -57,10 +57,12 @@ const compareGroups = computed<CompareGroup[]>(() => {
         id: 'cases',
         title: 'Case Files & Practice Management',
         rows: [
-          { label: 'Active case files', free: 'Up to 50', pro: 'Unlimited' },
-          { label: 'All 6 legal practice modules', free: true, pro: true },
-          { label: 'Client & counterparty directory', free: true, pro: true },
+          { label: 'Case files (active + archived)', free: 'Up to 50', pro: 'Unlimited' },
+          { label: 'Multi-country immigration matters', free: 'Base country', pro: 'Multi-country' },
           { label: 'Visual relationship & conflict-of-interest map', free: false, pro: true },
+          { label: 'Client & counterparty directory', free: true, pro: true },
+          { label: 'Basic case notes', free: true, pro: true },
+          { label: 'Rich notes with embedded images', free: false, pro: true },
           { label: 'Instant local full-text search', free: true, pro: true }
         ]
       },
@@ -76,22 +78,23 @@ const compareGroups = computed<CompareGroup[]>(() => {
       },
       {
         id: 'privacy',
-        title: 'Documents & Local Privacy',
+        title: 'Documents, Attachments & Security',
         rows: [
-          { label: '100% local on-disk storage (Mac & Windows)', free: true, pro: true },
-          { label: 'Works 100% offline with zero internet', free: true, pro: true },
-          { label: 'Local folders & instant PDF previews', free: true, pro: true },
+          { label: '100% local on-disk storage & offline mode', free: true, pro: true },
+          { label: 'Document & image attachments', free: 'Up to 50 MB', pro: 'No size limit' },
+          { label: 'Video attachments inside cases', free: false, pro: true },
+          { label: 'App lock (PIN / password protection)', free: false, pro: true },
           { label: 'Zero third-party cloud & zero telemetry', free: true, pro: true }
         ]
       },
       {
         id: 'billing',
-        title: 'Fees, Backups & Support',
+        title: 'Billing, Backups & Integrations',
         rows: [
           { label: 'Fees, disbursements & balances (USD / DOP)', free: true, pro: true },
           { label: 'Manual full local backup export', free: true, pro: true },
-          { label: 'Automatic backups to external drive', free: false, pro: true },
-          { label: 'Email support', free: 'Standard', pro: 'Priority' }
+          { label: 'Automatic scheduled backups', free: false, pro: true },
+          { label: 'MCP integration (AI & external clients)', free: false, pro: true }
         ]
       }
     ]
@@ -102,10 +105,12 @@ const compareGroups = computed<CompareGroup[]>(() => {
       id: 'cases',
       title: 'Expedientes y Gestión Jurídica',
       rows: [
-        { label: 'Expedientes activos', free: 'Hasta 50', pro: 'Ilimitados' },
-        { label: 'Todos los módulos de práctica legal', free: true, pro: true },
+        { label: 'Expedientes (activos + archivados)', free: 'Hasta 50', pro: 'Ilimitados' },
+        { label: 'Expedientes de Migración multipaís', free: 'País base', pro: 'Multipaís' },
+        { label: 'Mapa visual de relaciones y conflictos', free: false, pro: true },
         { label: 'Directorio de clientes y contrapartes', free: true, pro: true },
-        { label: 'Mapa visual de vínculos y detección de conflictos', free: false, pro: true },
+        { label: 'Notas básicas por expediente', free: true, pro: true },
+        { label: 'Notas enriquecidas con imágenes', free: false, pro: true },
         { label: 'Búsqueda local instantánea', free: true, pro: true }
       ]
     },
@@ -121,22 +126,23 @@ const compareGroups = computed<CompareGroup[]>(() => {
     },
     {
       id: 'privacy',
-      title: 'Documentos y Privacidad Local',
+      title: 'Documentos, Adjuntos y Seguridad',
       rows: [
-        { label: 'Almacenamiento 100% local en tu disco (Mac y Windows)', free: true, pro: true },
-        { label: 'Funciona 100% sin internet ni navegador', free: true, pro: true },
-        { label: 'Carpetas locales y vista previa instantánea de PDFs', free: true, pro: true },
+        { label: 'Almacenamiento 100% local y modo offline', free: true, pro: true },
+        { label: 'Adjuntos de documentos e imágenes', free: 'Hasta 50 MB', pro: 'Sin límite' },
+        { label: 'Adjuntos de video en expedientes', free: false, pro: true },
+        { label: 'Bloqueo de la app (seguridad adicional)', free: false, pro: true },
         { label: 'Cero servidores en la nube y cero telemetría', free: true, pro: true }
       ]
     },
     {
       id: 'billing',
-      title: 'Honorarios, Respaldos y Soporte',
+      title: 'Honorarios, Respaldos e Integraciones',
       rows: [
         { label: 'Control de honorarios, gastos y saldos (DOP / USD)', free: true, pro: true },
         { label: 'Exportación manual de respaldo completo', free: true, pro: true },
-        { label: 'Respaldos automáticos a disco externo', free: false, pro: true },
-        { label: 'Soporte por correo electrónico', free: 'Estándar', pro: 'Prioritario' }
+        { label: 'Copias de seguridad automáticas', free: false, pro: true },
+        { label: 'Integración MCP (conexión con clientes IA)', free: false, pro: true }
       ]
     }
   ]
@@ -256,19 +262,19 @@ const pricingFaqs = computed(() => {
                 <ul class="pricing-features">
                   <li>
                     <svg class="feat-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
-                    <span>{{ t('home.freePlanFeature1') }}</span>
+                    <span>{{ isEn ? 'Up to 50 cases (active + archived)' : 'Hasta 50 expedientes (activos + archivados)' }}</span>
                   </li>
                   <li>
                     <svg class="feat-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
-                    <span>{{ t('home.freePlanFeature2') }}</span>
+                    <span>{{ isEn ? 'Calendar, deadlines, tasks, notes & billing' : 'Calendario, plazos, tareas, notas y honorarios' }}</span>
                   </li>
                   <li>
                     <svg class="feat-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
-                    <span>{{ t('home.freePlanFeature3') }}</span>
+                    <span>{{ isEn ? 'Document & image attachments up to 50 MB' : 'Adjuntos de documentos e imágenes hasta 50 MB' }}</span>
                   </li>
                   <li>
                     <svg class="feat-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
-                    <span>{{ t('home.freePlanFeature4') }}</span>
+                    <span>{{ isEn ? '100% local & offline on Mac and Windows' : '100% local y sin internet en Mac y Windows' }}</span>
                   </li>
                 </ul>
 
@@ -305,19 +311,19 @@ const pricingFaqs = computed(() => {
                 <ul class="pricing-features">
                   <li>
                     <svg class="feat-check is-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
-                    <span>{{ t('home.proFeature1') }}</span>
+                    <span>{{ isEn ? 'Unlimited cases & multi-country immigration' : 'Expedientes ilimitados y Migración multipaís' }}</span>
                   </li>
                   <li>
                     <svg class="feat-check is-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
-                    <span>{{ t('home.proFeature2') }}</span>
+                    <span>{{ isEn ? 'Unlimited attachments + video & rich notes with images' : 'Adjuntos sin límite + video y notas con imágenes' }}</span>
                   </li>
                   <li>
                     <svg class="feat-check is-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
-                    <span>{{ t('home.proFeature3') }}</span>
+                    <span>{{ isEn ? 'Relationship map, app lock & automatic backups' : 'Mapa de relaciones, bloqueo de app y copias automáticas' }}</span>
                   </li>
                   <li>
                     <svg class="feat-check is-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
-                    <span>{{ billingCycle === 'annual' ? t('home.proAnnualExtra') : t('home.proMonthlyExtra') }}</span>
+                    <span>{{ isEn ? 'MCP integration for AI & external clients' : 'Integración MCP para conectar clientes de IA' }}</span>
                   </li>
                 </ul>
 
