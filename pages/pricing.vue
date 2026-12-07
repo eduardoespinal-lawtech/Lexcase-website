@@ -23,46 +23,137 @@ useHead(() => {
   }
 })
 
-const proFeatures = [
-  'home.proFeature1',
-  'home.proFeature2',
-  'home.proFeature3'
-]
+const isEn = computed(() => locale.value === 'en')
+const billingCycle = ref<'annual' | 'monthly'>('annual')
+const onlyDiffs = ref(false)
 
-const plans = [
-  {
-    id: 'free',
-    key: 'freePlan',
-    intro: null,
-    features: ['home.freePlanFeature1', 'home.freePlanFeature2', 'home.freePlanFeature3', 'home.freePlanFeature4'],
-    cta: 'home.freePlanCTA',
-    featured: false
-  },
-  {
-    id: 'annual',
-    key: 'proAnnual',
-    intro: 'home.proFeaturesIntro',
-    features: [...proFeatures, 'home.proAnnualExtra'],
-    cta: 'home.proCTA',
-    featured: true
-  },
-  {
-    id: 'monthly',
-    key: 'proMonthly',
-    intro: 'home.proFeaturesIntro',
-    features: [...proFeatures, 'home.proMonthlyExtra'],
-    cta: 'home.proCTA',
-    featured: false
-  }
-]
-
-const openFaq = ref<number | null>(null)
-const toggleFaq = (idx: number) => {
-  openFaq.value = openFaq.value === idx ? null : idx
+interface CompareRow {
+  label: string
+  free: boolean | string
+  pro: boolean | string
 }
 
+interface CompareGroup {
+  id: string
+  title: string
+  rows: CompareRow[]
+}
+
+const openGroups = ref<Record<string, boolean>>({
+  cases: true,
+  calendar: true,
+  privacy: true,
+  billing: true
+})
+
+const toggleGroup = (id: string) => {
+  openGroups.value[id] = !openGroups.value[id]
+}
+
+const compareGroups = computed<CompareGroup[]>(() => {
+  if (isEn.value) {
+    return [
+      {
+        id: 'cases',
+        title: 'Case Files & Practice Management',
+        rows: [
+          { label: 'Active case files', free: 'Up to 50', pro: 'Unlimited' },
+          { label: 'All 6 legal practice modules', free: true, pro: true },
+          { label: 'Client & counterparty directory', free: true, pro: true },
+          { label: 'Visual relationship & conflict-of-interest map', free: false, pro: true },
+          { label: 'Instant local full-text search', free: true, pro: true }
+        ]
+      },
+      {
+        id: 'calendar',
+        title: 'Court Calendar, Hearings & Deadlines',
+        rows: [
+          { label: 'Monthly & chronological hearing agenda', free: true, pro: true },
+          { label: 'Automatic business-day deadline calculation', free: true, pro: true },
+          { label: 'Native offline desktop notifications', free: true, pro: true },
+          { label: 'Procedural task checklists per case', free: true, pro: true }
+        ]
+      },
+      {
+        id: 'privacy',
+        title: 'Documents & Local Privacy',
+        rows: [
+          { label: '100% local on-disk storage (Mac & Windows)', free: true, pro: true },
+          { label: 'Works 100% offline with zero internet', free: true, pro: true },
+          { label: 'Local folders & instant PDF previews', free: true, pro: true },
+          { label: 'Zero third-party cloud & zero telemetry', free: true, pro: true }
+        ]
+      },
+      {
+        id: 'billing',
+        title: 'Fees, Backups & Support',
+        rows: [
+          { label: 'Fees, disbursements & balances (USD / DOP)', free: true, pro: true },
+          { label: 'Manual full local backup export', free: true, pro: true },
+          { label: 'Automatic backups to external drive', free: false, pro: true },
+          { label: 'Email support', free: 'Standard', pro: 'Priority' }
+        ]
+      }
+    ]
+  }
+
+  return [
+    {
+      id: 'cases',
+      title: 'Expedientes y Gestión Jurídica',
+      rows: [
+        { label: 'Expedientes activos', free: 'Hasta 50', pro: 'Ilimitados' },
+        { label: 'Todos los módulos de práctica legal', free: true, pro: true },
+        { label: 'Directorio de clientes y contrapartes', free: true, pro: true },
+        { label: 'Mapa visual de vínculos y detección de conflictos', free: false, pro: true },
+        { label: 'Búsqueda local instantánea', free: true, pro: true }
+      ]
+    },
+    {
+      id: 'calendar',
+      title: 'Agenda, Audiencias y Plazos',
+      rows: [
+        { label: 'Calendario mensual y vista cronológica', free: true, pro: true },
+        { label: 'Cálculo automático de plazos en días hábiles', free: true, pro: true },
+        { label: 'Alertas nativas sin conexión a internet', free: true, pro: true },
+        { label: 'Listas de tareas y diligencias por caso', free: true, pro: true }
+      ]
+    },
+    {
+      id: 'privacy',
+      title: 'Documentos y Privacidad Local',
+      rows: [
+        { label: 'Almacenamiento 100% local en tu disco (Mac y Windows)', free: true, pro: true },
+        { label: 'Funciona 100% sin internet ni navegador', free: true, pro: true },
+        { label: 'Carpetas locales y vista previa instantánea de PDFs', free: true, pro: true },
+        { label: 'Cero servidores en la nube y cero telemetría', free: true, pro: true }
+      ]
+    },
+    {
+      id: 'billing',
+      title: 'Honorarios, Respaldos y Soporte',
+      rows: [
+        { label: 'Control de honorarios, gastos y saldos (DOP / USD)', free: true, pro: true },
+        { label: 'Exportación manual de respaldo completo', free: true, pro: true },
+        { label: 'Respaldos automáticos a disco externo', free: false, pro: true },
+        { label: 'Soporte por correo electrónico', free: 'Estándar', pro: 'Prioritario' }
+      ]
+    }
+  ]
+})
+
+const visibleGroups = computed<CompareGroup[]>(() => {
+  if (!onlyDiffs.value) return compareGroups.value
+  return compareGroups.value
+    .map(group => ({
+      ...group,
+      rows: group.rows.filter(r => r.free !== r.pro)
+    }))
+    .filter(group => group.rows.length > 0)
+})
+
 const pricingFaqs = computed(() => {
-  if (locale.value === 'en') {
+  if (isEn.value) {
     return [
       {
         q: 'Do I need to enter a credit card to try the 15-day Pro trial?',
@@ -115,47 +206,265 @@ const pricingFaqs = computed(() => {
       </div>
     </section>
 
-    <!-- Cards de Precios -->
+    <!-- Cards de Precios (Estilo Proton adaptado a paleta clara Lexbell) -->
     <section class="pricing-cards-section">
       <div class="pricing-wrap">
-        <div class="pricing-grid">
-          <div
-            v-for="plan in plans"
-            :key="plan.id"
-            class="pricing-card"
-            :class="{ 'is-featured': plan.featured }"
-          >
-            <span v-if="plan.featured" class="pricing-badge">{{ t('home.proBadge') }}</span>
-            <h2 class="pricing-name">{{ t(`home.${plan.key}Title`) }}</h2>
-            <p class="pricing-desc">{{ t(`home.${plan.key}Desc`) }}</p>
-            <div class="pricing-price">{{ t(`home.${plan.key}Price`) }}</div>
-            <p class="pricing-period">{{ t(`home.${plan.key}Period`) }}</p>
-
-            <a
-              :href="localePath('index') + '#descargar'"
-              class="pricing-btn"
-              :class="plan.featured ? 'pricing-btn-primary' : 'pricing-btn-outline'"
-            >
-              {{ t(plan.cta) }}
-            </a>
-            <p class="pricing-note">
-              <template v-if="plan.intro">{{ t('home.proTrialNote') }}</template>
-            </p>
-
-            <div class="pricing-divider"></div>
-
-            <p v-if="plan.intro" class="pricing-intro">{{ t(plan.intro) }}</p>
-            <ul class="pricing-features">
-              <li v-for="feature in plan.features" :key="feature">
-                <span class="feature-check-badge" :class="{ 'is-featured': plan.featured }" aria-hidden="true">
-                  <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
-                  </svg>
-                </span>
-                <span>{{ t(feature) }}</span>
-              </li>
-            </ul>
+        <div class="pricing-cards-container">
+          <!-- Selector Mensual / Anual -->
+          <div class="billing-toggle-row">
+            <div class="billing-toggle" role="group" :aria-label="isEn ? 'Billing cycle' : 'Ciclo de facturación'">
+              <button
+                type="button"
+                class="billing-toggle-btn"
+                :class="{ 'is-active': billingCycle === 'monthly' }"
+                @click="billingCycle = 'monthly'"
+              >
+                {{ isEn ? 'Monthly' : 'Mensual' }}
+              </button>
+              <button
+                type="button"
+                class="billing-toggle-btn"
+                :class="{ 'is-active': billingCycle === 'annual' }"
+                @click="billingCycle = 'annual'"
+              >
+                <span>{{ isEn ? 'Annual' : 'Anual' }}</span>
+                <span class="billing-save-pill">-47%</span>
+              </button>
+            </div>
           </div>
+
+          <!-- Grid 2 Tarjetas Limpias -->
+          <div class="pricing-grid">
+            <!-- Plan Gratuito -->
+            <div class="pricing-card">
+              <div class="pricing-card-body">
+                <div class="pricing-card-head">
+                  <h2 class="pricing-name">{{ t('home.freePlanTitle') }}</h2>
+                </div>
+                <p class="pricing-desc">{{ t('home.freePlanDesc') }}</p>
+
+                <div class="pricing-price-line">
+                  <span class="pricing-price">US$0</span>
+                  <span class="pricing-unit">{{ isEn ? '/ forever' : '/ para siempre' }}</span>
+                </div>
+
+                <a :href="localePath('index') + '#descargar'" class="pricing-btn pricing-btn-outline">
+                  {{ t('home.freePlanCTA') }}
+                </a>
+
+                <p class="pricing-intro">{{ isEn ? 'Includes these features:' : 'Incluye estas funciones:' }}</p>
+                <ul class="pricing-features">
+                  <li>
+                    <svg class="feat-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                    <span>{{ t('home.freePlanFeature1') }}</span>
+                  </li>
+                  <li>
+                    <svg class="feat-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                    <span>{{ t('home.freePlanFeature2') }}</span>
+                  </li>
+                  <li>
+                    <svg class="feat-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                    <span>{{ t('home.freePlanFeature3') }}</span>
+                  </li>
+                  <li>
+                    <svg class="feat-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                    <span>{{ t('home.freePlanFeature4') }}</span>
+                  </li>
+                </ul>
+
+                <div class="pricing-card-foot">
+                  {{ isEn ? 'Free forever up to 50 cases. No credit card required.' : 'Gratis para siempre hasta 50 casos. Sin tarjeta de crédito.' }}
+                </div>
+              </div>
+            </div>
+
+            <!-- Plan Pro (Destacado estilo Proton) -->
+            <div class="pricing-card is-featured">
+              <div class="pricing-featured-bar">
+                {{ isEn ? 'RECOMMENDED' : 'RECOMENDADO' }}
+              </div>
+              <div class="pricing-card-body">
+                <div class="pricing-card-head">
+                  <h2 class="pricing-name">Lexbell Pro</h2>
+                  <span v-if="billingCycle === 'annual'" class="pricing-discount-tag">-47%</span>
+                </div>
+                <p class="pricing-desc">
+                  {{ billingCycle === 'annual' ? t('home.proAnnualDesc') : t('home.proMonthlyDesc') }}
+                </p>
+
+                <div class="pricing-price-line">
+                  <span class="pricing-price">{{ billingCycle === 'annual' ? 'US$4.16' : 'US$7.99' }}</span>
+                  <span class="pricing-unit">{{ isEn ? '/ month' : '/ al mes' }}</span>
+                </div>
+
+                <a :href="localePath('index') + '#descargar'" class="pricing-btn pricing-btn-primary">
+                  {{ t('home.proCTA') }}
+                </a>
+
+                <p class="pricing-intro">{{ t('home.proFeaturesIntro') }}</p>
+                <ul class="pricing-features">
+                  <li>
+                    <svg class="feat-check is-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                    <span>{{ t('home.proFeature1') }}</span>
+                  </li>
+                  <li>
+                    <svg class="feat-check is-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                    <span>{{ t('home.proFeature2') }}</span>
+                  </li>
+                  <li>
+                    <svg class="feat-check is-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                    <span>{{ t('home.proFeature3') }}</span>
+                  </li>
+                  <li>
+                    <svg class="feat-check is-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                    <span>{{ billingCycle === 'annual' ? t('home.proAnnualExtra') : t('home.proMonthlyExtra') }}</span>
+                  </li>
+                </ul>
+
+                <div class="pricing-card-foot">
+                  <template v-if="billingCycle === 'annual'">
+                    {{ isEn ? 'Billed US$49.99 for 12 months via Mac App Store or Microsoft Store.' : 'Se paga US$49.99 por 12 meses en Mac App Store o Microsoft Store.' }}
+                  </template>
+                  <template v-else>
+                    {{ isEn ? 'Billed US$7.99 monthly. Cancel anytime from your store.' : 'Se paga US$7.99 al mes. Cancela cuando quieras desde tu tienda.' }}
+                  </template>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barra inferior de tarjetas (Comparar planes + Garantía) -->
+          <div class="pricing-meta-bar">
+            <a href="#comparar-planes" class="compare-jump-link">
+              <span>{{ isEn ? 'Compare plans' : 'Comparar planes' }}</span>
+              <span aria-hidden="true">›</span>
+            </a>
+            <span class="pricing-meta-note">
+              {{ isEn ? '15-day free Pro trial · No credit card required' : '15 días de prueba Pro gratis · Sin tarjeta de crédito' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparador de Planes (Estilo Proton) -->
+    <section id="comparar-planes" class="compare-plans-section">
+      <div class="pricing-wrap">
+        <div class="compare-header-bar">
+          <h2 class="compare-section-title">
+            {{ isEn ? 'Compare our plans' : 'Compara nuestros planes' }}
+          </h2>
+
+          <div class="compare-controls">
+            <div class="billing-toggle" role="group" :aria-label="isEn ? 'Billing cycle' : 'Ciclo de facturación'">
+              <button
+                type="button"
+                class="billing-toggle-btn"
+                :class="{ 'is-active': billingCycle === 'monthly' }"
+                @click="billingCycle = 'monthly'"
+              >
+                {{ isEn ? 'Monthly' : 'Mensual' }}
+              </button>
+              <button
+                type="button"
+                class="billing-toggle-btn"
+                :class="{ 'is-active': billingCycle === 'annual' }"
+                @click="billingCycle = 'annual'"
+              >
+                <span>{{ isEn ? 'Annual' : 'Anual' }}</span>
+                <span class="billing-save-pill">-47%</span>
+              </button>
+            </div>
+
+            <label class="diff-switch-label">
+              <span>{{ isEn ? 'Show differences only' : 'Mostrar solo las diferencias' }}</span>
+              <button
+                type="button"
+                role="switch"
+                :aria-checked="onlyDiffs"
+                class="diff-switch"
+                :class="{ 'is-on': onlyDiffs }"
+                @click="onlyDiffs = !onlyDiffs"
+              >
+                <span class="diff-switch-thumb" />
+              </button>
+            </label>
+          </div>
+        </div>
+
+        <div class="compare-matrix-box">
+          <table class="compare-matrix-table">
+            <thead>
+              <tr class="matrix-head-row">
+                <th class="matrix-col-feature"></th>
+                <th class="matrix-col-plan">
+                  <div class="matrix-plan-name">{{ t('home.freePlanTitle') }}</div>
+                  <div class="matrix-plan-price">
+                    <strong>US$0</strong>
+                    <span>{{ isEn ? '/ forever' : '/ para siempre' }}</span>
+                  </div>
+                  <a :href="localePath('index') + '#descargar'" class="matrix-cta matrix-cta-outline">
+                    {{ t('home.freePlanCTA') }}
+                  </a>
+                </th>
+                <th class="matrix-col-plan is-pro">
+                  <div class="matrix-plan-name">Lexbell Pro</div>
+                  <div class="matrix-plan-price">
+                    <strong>{{ billingCycle === 'annual' ? 'US$4.16' : 'US$7.99' }}</strong>
+                    <span>{{ isEn ? '/ month' : '/ al mes' }}</span>
+                  </div>
+                  <a :href="localePath('index') + '#descargar'" class="matrix-cta matrix-cta-primary">
+                    {{ t('home.proCTA') }}
+                  </a>
+                </th>
+              </tr>
+            </thead>
+
+            <tbody v-for="group in visibleGroups" :key="group.id">
+              <tr class="matrix-group-row">
+                <td colspan="3">
+                  <button
+                    type="button"
+                    class="matrix-group-trigger"
+                    :aria-expanded="openGroups[group.id]"
+                    @click="toggleGroup(group.id)"
+                  >
+                    <span class="matrix-group-title">{{ group.title }}</span>
+                    <span class="matrix-group-toggle" aria-hidden="true">
+                      {{ openGroups[group.id] ? '−' : '+' }}
+                    </span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr
+                v-for="(row, rIdx) in group.rows"
+                v-show="openGroups[group.id]"
+                :key="`${group.id}-${rIdx}`"
+                class="matrix-data-row"
+              >
+                <td class="matrix-label-cell">{{ row.label }}</td>
+                <td class="matrix-value-cell">
+                  <span v-if="row.free === true" class="matrix-icon is-yes" :aria-label="isEn ? 'Included' : 'Incluido'">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                  </span>
+                  <span v-else-if="row.free === false" class="matrix-icon is-no" :aria-label="isEn ? 'Not included' : 'No incluido'">
+                    <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7" /></svg>
+                  </span>
+                  <span v-else class="matrix-text-val">{{ row.free }}</span>
+                </td>
+                <td class="matrix-value-cell is-pro-cell">
+                  <span v-if="row.pro === true" class="matrix-icon is-yes" :aria-label="isEn ? 'Included' : 'Incluido'">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                  </span>
+                  <span v-else-if="row.pro === false" class="matrix-icon is-no" :aria-label="isEn ? 'Not included' : 'No incluido'">
+                    <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7" /></svg>
+                  </span>
+                  <span v-else class="matrix-text-val is-strong">{{ row.pro }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -164,7 +473,7 @@ const pricingFaqs = computed(() => {
     <section class="pricing-faq-section">
       <div class="pricing-wrap">
         <SapFaqList
-          :title="locale === 'en' ? 'Frequently asked questions' : 'Preguntas frecuentes'"
+          :title="isEn ? 'Frequently asked questions' : 'Preguntas frecuentes'"
           :items="pricingFaqs"
         />
       </div>
@@ -184,136 +493,201 @@ const pricingFaqs = computed(() => {
   padding: 0 var(--sap-gutter);
 }
 
-.pricing-hero {
-  padding: clamp(52px, 6vw, 72px) 0 40px;
-  background: var(--bg-section);
-  border-bottom: 1px solid var(--border);
-}
-
 .pricing-hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(36px, 4.2vw, 52px);
-  font-weight: 600;
+  font-size: clamp(32px, 4.5vw, 48px);
+  font-weight: 800;
+  line-height: 1.08;
   letter-spacing: -0.03em;
-  line-height: 1.06;
-  color: var(--text);
-  margin-top: 10px;
+  color: #ffffff;
+  margin: 0;
   text-wrap: balance;
 }
 
 .pricing-hero-subtitle {
-  font-size: clamp(17px, 1.75vw, 20px);
-  font-weight: 400;
+  font-size: clamp(16px, 1.8vw, 19px);
   line-height: 1.55;
-  letter-spacing: -0.01em;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
   text-wrap: pretty;
 }
 
+/* === CARDS SECTION === */
 .pricing-cards-section {
-  padding: clamp(60px, 8vw, 84px) 0;
+  padding: clamp(44px, 5vw, 68px) 0 clamp(60px, 7vw, 84px);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.pricing-cards-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.billing-toggle-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 28px;
+}
+
+.billing-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  background: #ffffff;
+  border: 1px solid var(--border-dark);
+  border-radius: 999px;
+  gap: 4px;
+}
+
+.billing-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.billing-toggle-btn.is-active {
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+.billing-save-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .pricing-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
-  max-width: 1040px;
-  margin: 0 auto;
+  gap: 24px;
+  align-items: stretch;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 820px) {
   .pricing-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
   }
 }
 
 .pricing-card {
   position: relative;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 34px 28px;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-card);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.pricing-card:hover {
-  border-color: var(--border-dark);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
 }
 
 .pricing-card.is-featured {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  box-shadow: inset 0 3px 0 var(--accent);
+  border: 2px solid var(--accent);
+  box-shadow: 0 14px 36px rgba(0, 87, 210, 0.12);
 }
 
-.pricing-card.is-featured:hover {
-  border-color: var(--border-dark);
-}
-
-.pricing-badge {
-  position: absolute;
-  top: -12px;
-  left: 28px;
-  padding: 3px 10px;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.pricing-featured-bar {
   background: var(--accent);
   color: #ffffff;
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pricing-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 30px 28px 24px;
+}
+
+.pricing-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .pricing-name {
-  font-size: 20px;
+  font-family: var(--font-display);
+  font-size: 23px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
-  margin: 0 0 6px;
+  margin: 0;
+}
+
+.pricing-discount-tag {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .pricing-desc {
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 14.5px;
   color: var(--text-muted);
-  margin: 0 0 24px;
+  margin: 8px 0 22px;
+  line-height: 1.5;
+}
+
+.pricing-price-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 22px;
 }
 
 .pricing-price {
-  font-size: 40px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 44px);
+  font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1;
   color: var(--text);
 }
 
-.pricing-period {
-  font-size: 13px;
+.pricing-unit {
+  font-size: 14px;
   color: var(--text-muted);
-  margin: 8px 0 24px;
+  font-weight: 500;
 }
 
 .pricing-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 20px;
-  border-radius: 5px;
-  font-size: 14px;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 999px;
+  font-size: 14.5px;
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .pricing-btn-primary {
   background: var(--accent);
   color: #ffffff;
-  border: 1px solid var(--accent);
+  border: 1.5px solid var(--accent);
 }
 
 .pricing-btn-primary:hover {
@@ -322,34 +696,21 @@ const pricingFaqs = computed(() => {
 }
 
 .pricing-btn-outline {
-  background: var(--card-bg);
-  color: var(--text);
-  border: 1px solid var(--border-dark);
+  background: #ffffff;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
 }
 
 .pricing-btn-outline:hover {
-  border-color: var(--text);
-}
-
-.pricing-note {
-  min-height: 18px;
-  font-size: 12.5px;
-  color: var(--text-light);
-  text-align: center;
-  margin: 10px 0 0;
-}
-
-.pricing-divider {
-  height: 1px;
-  background: var(--border);
-  margin: 24px 0;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
 }
 
 .pricing-intro {
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text);
-  margin: 0 0 14px;
+  margin: 26px 0 14px;
 }
 
 .pricing-features {
@@ -358,7 +719,7 @@ const pricingFaqs = computed(() => {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .pricing-features li {
@@ -366,86 +727,322 @@ const pricingFaqs = computed(() => {
   align-items: flex-start;
   gap: 10px;
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.48;
   color: var(--text-muted);
 }
 
-.feature-check-badge {
+.feat-check {
   flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
-  border-radius: 999px;
-  background: var(--bg-elevated);
-  color: var(--icon-color);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  margin-top: 3px;
+  color: #475569;
 }
 
-.feature-check-badge.is-featured {
-  background: var(--accent-soft);
+.feat-check.is-accent {
   color: var(--accent);
 }
 
-.pricing-faq-section {
-  padding: clamp(60px, 7vw, 84px) 0;
-  background: var(--bg);
+.pricing-card-foot {
+  margin-top: auto;
+  padding-top: 22px;
+  margin-top: 28px;
   border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-light);
+  text-align: center;
 }
 
-.faq-accordion {
+.pricing-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 4px;
+}
+
+.compare-jump-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.compare-jump-link:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+.pricing-meta-note {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* === COMPARADOR DE PLANES (PROTON STYLE) === */
+.compare-plans-section {
+  padding: clamp(64px, 7.5vw, 96px) 0;
+  background: var(--bg);
+}
+
+.compare-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.compare-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0;
+}
+
+.compare-controls {
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.diff-switch-label {
+  display: inline-flex;
+  align-items: center;
   gap: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
 }
 
-.faq-item {
-  background: var(--card-bg);
+.diff-switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-elevated);
+  padding: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.diff-switch.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.diff-switch-thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.diff-switch.is-on .diff-switch-thumb {
+  transform: translateX(18px);
+}
+
+.compare-matrix-box {
+  width: 100%;
+  overflow-x: auto;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-  transition: border-color 0.15s ease;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
 }
 
-.faq-item.is-open {
-  border-color: var(--border-dark);
+.compare-matrix-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: left;
 }
 
-.faq-question-btn {
+.matrix-head-row th {
+  padding: 28px 24px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  background: #ffffff;
+}
+
+.matrix-col-feature {
+  width: 44%;
+}
+
+.matrix-col-plan {
+  width: 28%;
+  border-left: 1px solid var(--border);
+}
+
+.matrix-col-plan.is-pro {
+  background: #f8fbff;
+}
+
+.matrix-plan-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.matrix-col-plan.is-pro .matrix-plan-name {
+  color: var(--accent);
+}
+
+.matrix-plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+
+.matrix-plan-price strong {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.matrix-plan-price span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.matrix-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.matrix-cta-outline {
+  background: #ffffff;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+}
+
+.matrix-cta-outline:hover {
+  background: var(--accent-soft);
+}
+
+.matrix-cta-primary {
+  background: var(--accent);
+  color: #ffffff;
+  border: 1.5px solid var(--accent);
+}
+
+.matrix-cta-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.matrix-group-row td {
+  padding: 0;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.matrix-group-trigger {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 22px;
+  padding: 15px 24px;
   background: transparent;
   border: none;
   cursor: pointer;
   text-align: left;
-  font-size: 15.5px;
-  font-weight: 600;
+}
+
+.matrix-group-title {
+  font-size: 15px;
+  font-weight: 700;
   color: var(--text);
-  gap: 16px;
 }
 
-.faq-chevron {
-  transition: transform 0.2s ease;
-  flex-shrink: 0;
-  color: var(--icon-color);
+.matrix-group-toggle {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--accent);
 }
 
-.faq-item.is-open .faq-chevron {
-  transform: rotate(180deg);
+.matrix-data-row td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
 }
 
-.faq-answer {
-  padding: 0 22px 20px;
-  font-size: 14.5px;
-  line-height: 1.6;
+.matrix-label-cell {
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.matrix-value-cell {
+  text-align: center;
+  border-left: 1px solid var(--border);
+}
+
+.matrix-value-cell.is-pro-cell {
+  background: #fafcff;
+}
+
+.matrix-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+}
+
+.matrix-icon.is-yes {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.matrix-icon.is-no {
+  background: var(--bg-elevated);
+  color: var(--text-light);
+}
+
+.matrix-text-val {
+  font-size: 13.5px;
+  font-weight: 500;
   color: var(--text-muted);
 }
 
-.faq-answer p {
-  margin: 0;
+.matrix-text-val.is-strong {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* === FAQ DE PRECIOS === */
+.pricing-faq-section {
+  padding: clamp(60px, 7vw, 84px) 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
 }
 </style>
