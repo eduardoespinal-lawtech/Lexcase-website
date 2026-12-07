@@ -191,13 +191,6 @@ const toggleFaq = (idx: number) => {
               stroke-linejoin="round"
               filter="url(#glassGlowTr)"
             />
-            <path
-              d="M202,24 H564 A12,12 0 0 1 576,36 V452"
-              stroke="#FFFFFF"
-              stroke-opacity="0.72"
-              stroke-width="6"
-              stroke-linecap="round"
-            />
           </svg>
 
           <!-- Pieza inferior izquierda (L de Lexbell en cristal 3D traslúcido) -->
@@ -230,13 +223,6 @@ const toggleFaq = (idx: number) => {
               stroke-width="14"
               stroke-linejoin="round"
               filter="url(#glassGlowBl)"
-            />
-            <path
-              d="M24,148 V564 A12,12 0 0 0 36,576 H402"
-              stroke="#FFFFFF"
-              stroke-opacity="0.68"
-              stroke-width="6"
-              stroke-linecap="round"
             />
           </svg>
 
