@@ -51,7 +51,6 @@ const links = computed(() => [
       <div class="site-header-left">
         <NuxtLink :to="localePath('index')" class="site-header-brand" :aria-label="t('common.brand')">
           <LogoMark />
-          <span class="header-product-tag">{{ t('nav.productTag') }}</span>
         </NuxtLink>
 
         <nav class="site-header-nav" aria-label="Primary">
@@ -136,23 +135,14 @@ const links = computed(() => [
 .site-header-left {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 38px;
   flex: 1;
 }
 .site-header-brand {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
   text-decoration: none;
   color: var(--text);
-}
-.header-product-tag {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-muted);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  transform: translateY(1px);
 }
 .site-header-nav {
   display: none;
