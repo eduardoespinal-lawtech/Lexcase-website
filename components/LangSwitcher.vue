@@ -92,23 +92,21 @@ onUnmounted(() => {
 .lang-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   height: 36px;
-  padding: 0 12px;
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.12);
+  padding: 0 4px;
+  background: transparent;
+  border: none;
   border-radius: 6px;
-  color: #223548;
-  font-size: 13px;
+  color: #354a5f;
+  font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .lang-trigger:hover {
   color: var(--accent);
-  border-color: var(--border-dark);
-  background: #f8fafc;
 }
 
 .lang-globe {
