@@ -261,19 +261,23 @@ const pricingFaqs = computed(() => {
                 <p class="pricing-intro">{{ isEn ? 'Includes these features:' : 'Incluye estas funciones:' }}</p>
                 <ul class="pricing-features">
                   <li>
-                    <svg class="feat-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                    <svg class="feat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>
                     <span>{{ isEn ? 'Up to 50 cases (active + archived)' : 'Hasta 50 expedientes (activos + archivados)' }}</span>
                   </li>
                   <li>
-                    <svg class="feat-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
-                    <span>{{ isEn ? 'Calendar, deadlines, tasks, notes & billing' : 'Calendario, plazos, tareas, notas y honorarios' }}</span>
+                    <svg class="feat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+                    <span>{{ isEn ? 'Calendar, deadlines, tasks & basic notes' : 'Calendario, plazos, tareas y notas básicas' }}</span>
                   </li>
                   <li>
-                    <svg class="feat-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                    <svg class="feat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" /></svg>
+                    <span>{{ isEn ? 'Fees, expenses & balances tracking' : 'Control de honorarios, gastos y saldos' }}</span>
+                  </li>
+                  <li>
+                    <svg class="feat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><polyline points="14 2 14 8 20 8" /></svg>
                     <span>{{ isEn ? 'Document & image attachments up to 50 MB' : 'Adjuntos de documentos e imágenes hasta 50 MB' }}</span>
                   </li>
                   <li>
-                    <svg class="feat-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                    <svg class="feat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
                     <span>{{ isEn ? '100% local & offline on Mac and Windows' : '100% local y sin internet en Mac y Windows' }}</span>
                   </li>
                 </ul>
@@ -310,19 +314,31 @@ const pricingFaqs = computed(() => {
                 <p class="pricing-intro">{{ t('home.proFeaturesIntro') }}</p>
                 <ul class="pricing-features">
                   <li>
-                    <svg class="feat-check is-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
-                    <span>{{ isEn ? 'Unlimited cases & multi-country immigration' : 'Expedientes ilimitados y Migración multipaís' }}</span>
+                    <svg class="feat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg>
+                    <span>{{ isEn ? 'Unlimited case files & clients' : 'Expedientes y clientes ilimitados' }}</span>
                   </li>
                   <li>
-                    <svg class="feat-check is-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
-                    <span>{{ isEn ? 'Unlimited attachments + video & rich notes with images' : 'Adjuntos sin límite + video y notas con imágenes' }}</span>
+                    <svg class="feat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
+                    <span>{{ isEn ? 'Multi-country immigration matters' : 'Migración multipaís' }}</span>
                   </li>
                   <li>
-                    <svg class="feat-check is-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
-                    <span>{{ isEn ? 'Relationship map, app lock & automatic backups' : 'Mapa de relaciones, bloqueo de app y copias automáticas' }}</span>
+                    <svg class="feat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2" /><path d="m16 10 6-3v10l-6-3Z" /></svg>
+                    <span>{{ isEn ? 'Unlimited attachments, video & rich notes with images' : 'Adjuntos sin límite, video y notas con imágenes' }}</span>
                   </li>
                   <li>
-                    <svg class="feat-check is-accent" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                    <svg class="feat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5" /><circle cx="5" cy="19" r="2.5" /><circle cx="19" cy="19" r="2.5" /><line x1="10.8" y1="7.2" x2="6.2" y2="16.8" /><line x1="13.2" y1="7.2" x2="17.8" y2="16.8" /><line x1="7.5" y1="19" x2="16.5" y2="19" /></svg>
+                    <span>{{ isEn ? 'Visual relationship & conflict-of-interest map' : 'Mapa de relaciones y detección de conflictos' }}</span>
+                  </li>
+                  <li>
+                    <svg class="feat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                    <span>{{ isEn ? 'App lock security protection' : 'Bloqueo de la app con seguridad adicional' }}</span>
+                  </li>
+                  <li>
+                    <svg class="feat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" /><path d="M16 16h5v5" /></svg>
+                    <span>{{ isEn ? 'Automatic scheduled backups' : 'Copias de seguridad automáticas' }}</span>
+                  </li>
+                  <li>
+                    <svg class="feat-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
                     <span>{{ isEn ? 'MCP integration for AI & external clients' : 'Integración MCP para conectar clientes de IA' }}</span>
                   </li>
                 </ul>
@@ -730,20 +746,15 @@ const pricingFaqs = computed(() => {
 
 .pricing-features li {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
   font-size: 14px;
   line-height: 1.48;
-  color: var(--text-muted);
+  color: #334155;
 }
 
-.feat-check {
+.feat-icon {
   flex-shrink: 0;
-  margin-top: 3px;
-  color: #475569;
-}
-
-.feat-check.is-accent {
   color: var(--accent);
 }
 
