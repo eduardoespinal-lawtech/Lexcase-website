@@ -8,57 +8,57 @@ const showcaseTabs = computed(() => {
   return [
     {
       id: 'cases',
+      diagram: 'cases' as const,
       label: isEn ? 'Case Files' : 'Expedientes',
       title: isEn ? 'Every case detail in one structured view' : 'Todo tu expediente en una sola vista estructurada',
       desc: isEn
         ? 'Courts, procedural steps, opposing parties, and linked contacts organized locally.'
-        : 'Tribunales, trámites, partes procesales y contactos vinculados con claridad instantánea.',
-      img: '/screenshots/showcase-tribunal.webp'
+        : 'Tribunales, trámites, partes procesales y contactos vinculados con claridad instantánea.'
     },
     {
       id: 'calendar',
+      diagram: 'calendar' as const,
       label: isEn ? 'Calendar' : 'Calendario',
       title: isEn ? 'Never miss a hearing or statutory deadline' : 'Control visual de audiencias y plazos fatales',
       desc: isEn
         ? 'Monthly court calendar with native alerts that work even without internet.'
-        : 'Vista mensual de audiencias y términos procesales con alertas nativas sin conexión.',
-      img: '/screenshots/showcase-calendar-month.webp'
+        : 'Vista mensual de audiencias y términos procesales con alertas nativas sin conexión.'
     },
     {
       id: 'docs',
+      diagram: 'documents' as const,
       label: isEn ? 'Documents' : 'Documentos',
       title: isEn ? 'Folders and instant PDF previews on your disk' : 'Carpetas y vista previa de PDFs directo en tu disco',
       desc: isEn
         ? 'Organize pleadings, deeds, and exhibits locally without uploading client files to the cloud.'
-        : 'Organiza escritos, certificaciones y anexos sin subir los documentos de tus clientes a la nube.',
-      img: '/screenshots/showcase-docs.webp'
+        : 'Organiza escritos, certificaciones y anexos sin subir los documentos de tus clientes a la nube.'
     },
     {
       id: 'billing',
+      diagram: 'billing' as const,
       label: isEn ? 'Billing' : 'Facturación',
       title: isEn ? 'Track fees, expenses, and pending balances' : 'Control total de honorarios, gastos y saldos',
       desc: isEn
         ? 'Monitor collected fees, client advances, and pending balances in USD or DOP.'
-        : 'Visualiza honorarios cobrados, suplidos y cuentas por cobrar por expediente en DOP o USD.',
-      img: '/screenshots/showcase-billing.webp'
+        : 'Visualiza honorarios cobrados, suplidos y cuentas por cobrar por expediente en DOP o USD.'
     },
     {
       id: 'tasks',
+      diagram: 'tasks' as const,
       label: isEn ? 'Tasks' : 'Tareas',
       title: isEn ? 'Procedural checklists grouped by case' : 'Diligencias y tareas pendientes por caso',
       desc: isEn
         ? 'Keep every filing, notification, and court follow-up tracked to completion.'
-        : 'No dejes ninguna notificación, depósito o gestión procesal pendiente en el día a día.',
-      img: '/screenshots/showcase-tasks.webp'
+        : 'No dejes ninguna notificación, depósito o gestión procesal pendiente en el día a día.'
     },
     {
       id: 'connections',
+      diagram: 'connections' as const,
       label: isEn ? 'Conflict Map' : 'Conexiones',
       title: isEn ? 'Visual network of cases, companies, and parties' : 'Mapa visual de relaciones y conflictos de interés',
       desc: isEn
         ? 'Spot connections between clients, counterparties, and related cases in seconds.'
-        : 'Detecta vínculos entre clientes, empresas y contrapartes antes de aceptar un nuevo caso.',
-      img: '/screenshots/showcase-connections.webp'
+        : 'Detecta vínculos entre clientes, empresas y contrapartes antes de aceptar un nuevo caso.'
     }
   ]
 })
@@ -314,16 +314,8 @@ const toggleFaq = (idx: number) => {
           </div>
 
           <div class="ms-studio-stage">
-            <div class="ms-3d-frame">
-              <img
-                :key="showcaseTabs[activeTab].id"
-                :src="showcaseTabs[activeTab].img"
-                :alt="showcaseTabs[activeTab].title"
-                class="showcase-img"
-                width="2000"
-                height="1185"
-                loading="lazy"
-              />
+            <div :key="showcaseTabs[activeTab].id" class="ms-diagram-frame">
+              <FeatureDiagram :type="showcaseTabs[activeTab].diagram" />
             </div>
           </div>
         </div>
@@ -875,21 +867,10 @@ const toggleFaq = (idx: number) => {
   width: 100%;
 }
 
-.ms-3d-frame {
+.ms-diagram-frame {
   position: relative;
   border-radius: 12px;
   overflow: hidden;
-  background: transparent;
-  box-shadow:
-    0 0 0 1px rgba(15, 23, 42, 0.08),
-    0 20px 50px -14px rgba(15, 23, 42, 0.16);
-}
-
-.showcase-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  transform: scale(1.005);
   animation: showcaseFadeIn 0.25s ease-out;
 }
 

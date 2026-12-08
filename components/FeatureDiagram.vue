@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-  type: 'cases' | 'calendar' | 'documents' | 'connections' | 'billing'
+  type: 'cases' | 'calendar' | 'documents' | 'connections' | 'billing' | 'tasks'
 }>()
 </script>
 
@@ -181,7 +181,40 @@ defineProps<{
       <circle cx="240" cy="170" r="4" fill="#FFFFFF" />
     </svg>
 
-    <!-- 5. BILLING: CONCEPTUAL LEDGER GEOMETRY & BALANCE FLOW -->
+    <!-- 5. TASKS: CONCEPTUAL PROCEDURAL CHECKLIST & PROGRESSION RAIL -->
+    <svg v-else-if="type === 'tasks'" viewBox="0 0 480 340" fill="none" class="feat-svg">
+      <defs>
+        <linearGradient id="featTaskGrad" x1="100" y1="68" x2="380" y2="272" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0057D2" />
+          <stop offset="100%" stop-color="#6232C9" />
+        </linearGradient>
+      </defs>
+      <!-- Outer blueprint frame -->
+      <rect x="96" y="64" width="288" height="212" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+      <!-- Vertical progression rail -->
+      <line x1="142" y1="108" x2="142" y2="232" stroke="#CBD5E1" stroke-width="1.8" stroke-dasharray="4 4" />
+      <line x1="142" y1="108" x2="142" y2="170" stroke="url(#featTaskGrad)" stroke-width="2.4" />
+
+      <!-- Row 1: Completed milestone -->
+      <rect x="172" y="90" width="186" height="36" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3" />
+      <circle cx="142" cy="108" r="11" fill="#0057D2" />
+      <path d="M137.5 108 L140.8 111.2 L147 104.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="190" y1="108" x2="316" y2="108" stroke="#1E3A8A" stroke-width="2.2" stroke-linecap="round" />
+
+      <!-- Row 2: Active in-progress milestone -->
+      <rect x="172" y="152" width="186" height="36" rx="4" fill="#F3F0FF" stroke="url(#featTaskGrad)" stroke-width="1.6" />
+      <circle cx="142" cy="170" r="11" fill="#FFFFFF" stroke="url(#featTaskGrad)" stroke-width="2.4" />
+      <circle cx="142" cy="170" r="4.5" fill="#6232C9" />
+      <line x1="190" y1="165" x2="334" y2="165" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="190" y1="176" x2="278" y2="176" stroke="#7E3FD6" stroke-width="2" stroke-linecap="round" />
+
+      <!-- Row 3: Upcoming queued milestone -->
+      <rect x="172" y="214" width="186" height="36" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+      <circle cx="142" cy="232" r="11" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8" />
+      <line x1="190" y1="232" x2="296" y2="232" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+    </svg>
+
+    <!-- 6. BILLING: CONCEPTUAL LEDGER GEOMETRY & BALANCE FLOW -->
     <svg v-else viewBox="0 0 480 340" fill="none" class="feat-svg">
       <defs>
         <linearGradient id="featBillGrad" x1="100" y1="80" x2="380" y2="260" gradientUnits="userSpaceOnUse">
