@@ -158,82 +158,65 @@ const toggleFaq = (idx: number) => {
           </div>
         </div>
 
-        <!-- Columna Derecha: Captura de la aplicación con marco traslúcido y piezas 3D de vidrio Lexbell -->
+        <!-- Columna Derecha: Captura de la aplicación con elementos legales flotantes estilo Internxt -->
         <div class="hero-app-col">
-          <!-- Pieza superior derecha (7 de Lexbell en cristal 3D traslúcido) -->
-          <svg
-            class="hero-glass-mark hero-glass-mark-tr"
-            viewBox="146 -16 470 520"
-            fill="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="glassBodyTr" x1="162" y1="0" x2="600" y2="488" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52" />
-                <stop offset="48%" stop-color="#D8C4FF" stop-opacity="0.22" />
-                <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.34" />
-              </linearGradient>
-              <linearGradient id="glassRimTr" x1="162" y1="0" x2="600" y2="488" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
-                <stop offset="50%" stop-color="#E9D5FF" stop-opacity="0.55" />
-                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.88" />
-              </linearGradient>
-              <filter id="glassGlowTr" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1E1054" flood-opacity="0.34" />
-                <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#E9D5FF" flood-opacity="0.35" />
-              </filter>
-            </defs>
-            <path
-              d="M190,0 H572 A28,28 0 0 1 600,28 V460 A28,28 0 0 1 572,488 H476 A28,28 0 0 1 448,460 V172 A20,20 0 0 0 428,152 H190 A28,28 0 0 1 162,124 V28 A28,28 0 0 1 190,0 Z"
-              fill="url(#glassBodyTr)"
-              stroke="url(#glassRimTr)"
-              stroke-width="14"
-              stroke-linejoin="round"
-              filter="url(#glassGlowTr)"
-            />
-          </svg>
+          <!-- 1. Carpeta azul flotante (superior izquierda) -->
+          <div class="hero-float hero-float-folder" aria-hidden="true">
+            <svg width="58" height="48" viewBox="0 0 64 52" fill="none">
+              <defs>
+                <linearGradient id="folderBack" x1="0" y1="0" x2="64" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8" />
+                  <stop offset="100%" stop-color="#0284C7" />
+                </linearGradient>
+                <linearGradient id="folderFront" x1="0" y1="10" x2="64" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7DD3FC" />
+                  <stop offset="100%" stop-color="#38BDF8" />
+                </linearGradient>
+              </defs>
+              <path d="M4 10C4 6.68629 6.68629 4 10 4H24.3431C25.9344 4 27.4606 4.63214 28.5858 5.75736L32.2426 9.41421C32.6177 9.78929 33.1264 10 33.6569 10H54C57.3137 10 60 12.6863 60 16V42C60 45.3137 57.3137 48 54 48H10C6.68629 48 4 45.3137 4 42V10Z" fill="url(#folderBack)" />
+              <rect x="4" y="14" width="56" height="34" rx="6" fill="url(#folderFront)" />
+              <line x1="8" y1="18" x2="56" y2="18" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+          </div>
 
-          <!-- Pieza inferior izquierda (L de Lexbell en cristal 3D traslúcido) -->
-          <svg
-            class="hero-glass-mark hero-glass-mark-bl"
-            viewBox="-16 96 470 520"
-            fill="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="glassBodyBl" x1="0" y1="112" x2="438" y2="600" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46" />
-                <stop offset="52%" stop-color="#C4B5FD" stop-opacity="0.18" />
-                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.38" />
-              </linearGradient>
-              <linearGradient id="glassRimBl" x1="0" y1="112" x2="438" y2="600" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
-                <stop offset="50%" stop-color="#DDD6FE" stop-opacity="0.48" />
-                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.90" />
-              </linearGradient>
-              <filter id="glassGlowBl" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#151042" flood-opacity="0.34" />
-                <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#BFDBFE" flood-opacity="0.3" />
-              </filter>
-            </defs>
-            <path
-              d="M28,112 H124 A28,28 0 0 1 152,140 V428 A20,20 0 0 0 172,448 H410 A28,28 0 0 1 438,476 V572 A28,28 0 0 1 410,600 H28 A28,28 0 0 1 0,572 V140 A28,28 0 0 1 28,112 Z"
-              fill="url(#glassBodyBl)"
-              stroke="url(#glassRimBl)"
-              stroke-width="14"
-              stroke-linejoin="round"
-              filter="url(#glassGlowBl)"
-            />
-          </svg>
+          <!-- 2. Documento PDF flotante (superior derecha) -->
+          <div class="hero-float hero-float-pdf" aria-hidden="true">
+            <span class="float-doc-badge is-pdf">PDF</span>
+            <span class="float-doc-line w-full" />
+            <span class="float-doc-line w-3/4" />
+          </div>
+
+          <!-- 3. Tarjeta flotante de archivo local (inferior izquierda, estilo Internxt) -->
+          <div class="hero-float hero-float-card" aria-hidden="true">
+            <div class="float-card-thumb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="13" y2="17" />
+              </svg>
+            </div>
+            <div class="float-card-info">
+              <span class="float-card-name">{{ locale === 'en' ? 'Motion_Brief.pdf' : 'Escrito_Demanda.pdf' }}</span>
+              <span class="float-card-meta">{{ locale === 'en' ? '100% local · 2.4 MB' : '100% local · 2.4 MB' }}</span>
+            </div>
+          </div>
+
+          <!-- 4. Tile DOCX flotante (inferior derecha) -->
+          <div class="hero-float hero-float-doc" aria-hidden="true">
+            <span class="float-doc-badge is-doc">DOC</span>
+            <span class="float-doc-line w-full" />
+            <span class="float-doc-line w-2/3" />
+          </div>
 
           <div class="hero-glass-bezel">
             <div class="hero-app-frame">
               <img
-                src="/screenshots/showcase-tribunal.webp?v=1.1.22"
+                src="/screenshots/hero-app-v2.png"
                 :alt="locale === 'en' ? 'Lexbell Desktop App Interface' : 'Interfaz de la aplicación Lexbell'"
                 class="hero-app-img"
-                width="2000"
-                height="1185"
+                width="960"
+                height="568"
                 loading="eager"
                 fetchpriority="high"
               />
@@ -478,51 +461,142 @@ const toggleFaq = (idx: number) => {
   box-shadow: 0 28px 60px -14px rgba(10, 22, 68, 0.45);
 }
 
-.hero-glass-mark {
+.hero-float {
   display: none;
   position: absolute;
   pointer-events: none;
   user-select: none;
+  z-index: 3;
   will-change: transform;
 }
 
 @media (min-width: 1024px) {
-  .hero-glass-mark {
-    display: block;
+  .hero-float {
+    display: flex;
   }
 }
 
-.hero-glass-mark-tr {
-  top: -30px;
-  right: -28px;
-  width: 78px;
-  height: 78px;
-  z-index: 3;
-  animation: lexbellFloatA 7s ease-in-out infinite;
+.hero-float-folder {
+  top: -28px;
+  left: -26px;
+  filter: drop-shadow(0 16px 24px rgba(10, 22, 68, 0.34));
+  animation: lexbellFloatA 7.2s ease-in-out infinite;
 }
 
-.hero-glass-mark-bl {
-  bottom: -28px;
-  left: -26px;
-  width: 74px;
-  height: 74px;
-  z-index: 3;
+.hero-float-pdf,
+.hero-float-doc {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 54px;
+  padding: 10px 8px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 18px 34px -8px rgba(10, 22, 68, 0.36);
+}
+
+.hero-float-pdf {
+  top: -22px;
+  right: -18px;
+  animation: lexbellFloatB 8s ease-in-out infinite;
+}
+
+.hero-float-doc {
+  bottom: -20px;
+  right: -14px;
+  animation: lexbellFloatA 6.8s ease-in-out infinite reverse;
+}
+
+.float-doc-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.float-doc-badge.is-pdf {
+  background: #dc2626;
+}
+
+.float-doc-badge.is-doc {
+  background: #0057d2;
+}
+
+.float-doc-line {
+  display: block;
+  height: 3.5px;
+  border-radius: 99px;
+  background: #e2e8f0;
+}
+
+.hero-float-card {
+  bottom: -24px;
+  left: -30px;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 22px 42px -10px rgba(10, 22, 68, 0.38);
   animation: lexbellFloatB 8.5s ease-in-out infinite;
+}
+
+.float-card-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #0057d2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.float-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.float-card-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.float-card-meta {
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 @keyframes lexbellFloatA {
   0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -8px, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
 }
 
 @keyframes lexbellFloatB {
   0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, 7px, 0); }
+  50% { transform: translate3d(0, 6px, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-glass-mark-tr,
-  .hero-glass-mark-bl {
+  .hero-float-folder,
+  .hero-float-pdf,
+  .hero-float-doc,
+  .hero-float-card {
     animation: none;
   }
 }
