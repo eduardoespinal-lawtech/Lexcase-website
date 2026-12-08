@@ -158,55 +158,102 @@ const toggleFaq = (idx: number) => {
           </div>
         </div>
 
-        <!-- Columna Derecha: Captura de la aplicación con elementos legales flotantes estilo Internxt -->
+        <!-- Columna Derecha: Captura de la aplicación con cascada de íconos reales estilo Internxt -->
         <div class="hero-app-col">
-          <!-- 1. Carpeta azul flotante (superior izquierda) -->
-          <div class="hero-float hero-float-folder" aria-hidden="true">
-            <svg width="58" height="48" viewBox="0 0 64 52" fill="none">
+          <!-- 1. Carpeta real macOS -->
+          <div class="hero-float hero-float-1" aria-hidden="true">
+            <svg width="56" height="46" viewBox="0 0 64 52" fill="none">
               <defs>
-                <linearGradient id="folderBack" x1="0" y1="0" x2="64" y2="52" gradientUnits="userSpaceOnUse">
+                <linearGradient id="macFolderBack" x1="32" y1="4" x2="32" y2="48" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#38BDF8" />
                   <stop offset="100%" stop-color="#0284C7" />
                 </linearGradient>
-                <linearGradient id="folderFront" x1="0" y1="10" x2="64" y2="52" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#7DD3FC" />
-                  <stop offset="100%" stop-color="#38BDF8" />
+                <linearGradient id="macFolderFront" x1="32" y1="13" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8AD8FF" />
+                  <stop offset="50%" stop-color="#5AC4FA" />
+                  <stop offset="100%" stop-color="#299BE8" />
                 </linearGradient>
               </defs>
-              <path d="M4 10C4 6.68629 6.68629 4 10 4H24.3431C25.9344 4 27.4606 4.63214 28.5858 5.75736L32.2426 9.41421C32.6177 9.78929 33.1264 10 33.6569 10H54C57.3137 10 60 12.6863 60 16V42C60 45.3137 57.3137 48 54 48H10C6.68629 48 4 45.3137 4 42V10Z" fill="url(#folderBack)" />
-              <rect x="4" y="14" width="56" height="34" rx="6" fill="url(#folderFront)" />
-              <line x1="8" y1="18" x2="56" y2="18" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round" />
+              <path d="M4 10C4 6.686 6.686 4 10 4H23.6C25.3 4 26.9 4.7 28 5.9L31.4 9.6C31.9 10.1 32.6 10.4 33.3 10.4H54C57.314 10.4 60 13.086 60 16.4V42C60 45.314 57.314 48 54 48H10C6.686 48 4 45.314 4 42V10Z" fill="url(#macFolderBack)" />
+              <rect x="4" y="13.5" width="56" height="34.5" rx="6" fill="url(#macFolderFront)" />
+              <line x1="8" y1="16.5" x2="56" y2="16.5" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round" />
             </svg>
           </div>
 
-          <!-- 2. Documento PDF flotante (superior derecha) -->
-          <div class="hero-float hero-float-pdf" aria-hidden="true">
-            <span class="float-doc-badge is-pdf">PDF</span>
-            <span class="float-doc-line w-full" />
-            <span class="float-doc-line w-3/4" />
+          <!-- 2. PDF real (hoja doblada + banda roja PDF) -->
+          <div class="hero-float hero-float-2" aria-hidden="true">
+            <svg width="46" height="54" viewBox="0 0 48 56" fill="none">
+              <path d="M8 2H31L44 15V50C44 52.209 42.209 54 40 54H8C5.791 54 4 52.209 4 50V6C4 3.791 5.791 2 8 2Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+              <path d="M31 2V11C31 13.209 32.791 15 35 15H44L31 2Z" fill="#E2E8F0" />
+              <rect x="8" y="21" width="32" height="14" rx="3" fill="#DC2626" />
+              <text x="24" y="31" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, sans-serif">PDF</text>
+              <line x1="10" y1="41" x2="36" y2="41" stroke="#CBD5E1" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="10" y1="46.5" x2="28" y2="46.5" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
           </div>
 
-          <!-- 3. Tarjeta flotante de archivo local (inferior izquierda, estilo Internxt) -->
-          <div class="hero-float hero-float-card" aria-hidden="true">
-            <div class="float-card-thumb">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="8" y1="13" x2="16" y2="13" />
-                <line x1="8" y1="17" x2="13" y2="17" />
-              </svg>
-            </div>
-            <div class="float-card-info">
-              <span class="float-card-name">{{ locale === 'en' ? 'Motion_Brief.pdf' : 'Escrito_Demanda.pdf' }}</span>
-              <span class="float-card-meta">{{ locale === 'en' ? '100% local · 2.4 MB' : '100% local · 2.4 MB' }}</span>
-            </div>
+          <!-- 3. Documento Word real (hoja azul W) -->
+          <div class="hero-float hero-float-3" aria-hidden="true">
+            <svg width="46" height="54" viewBox="0 0 48 56" fill="none">
+              <path d="M8 2H31L44 15V50C44 52.209 42.209 54 40 54H8C5.791 54 4 52.209 4 50V6C4 3.791 5.791 2 8 2Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+              <path d="M31 2V11C31 13.209 32.791 15 35 15H44L31 2Z" fill="#DBEAFE" />
+              <rect x="8" y="21" width="16" height="16" rx="3.5" fill="#1D4ED8" />
+              <text x="16" y="32.5" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, sans-serif">W</text>
+              <line x1="28" y1="24" x2="38" y2="24" stroke="#93C5FD" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="28" y1="29.5" x2="38" y2="29.5" stroke="#93C5FD" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="28" y1="35" x2="35" y2="35" stroke="#BFDBFE" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="10" y1="43" x2="38" y2="43" stroke="#CBD5E1" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="10" y1="48" x2="30" y2="48" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
           </div>
 
-          <!-- 4. Tile DOCX flotante (inferior derecha) -->
-          <div class="hero-float hero-float-doc" aria-hidden="true">
-            <span class="float-doc-badge is-doc">DOC</span>
-            <span class="float-doc-line w-full" />
-            <span class="float-doc-line w-2/3" />
+          <!-- 4. Nota real (estilo Apple Notes con cabecera amarilla) -->
+          <div class="hero-float hero-float-4" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 52 52" fill="none">
+              <defs>
+                <linearGradient id="notesTop" x1="26" y1="2" x2="26" y2="16" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FCD34D" />
+                  <stop offset="100%" stop-color="#F59E0B" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="48" height="48" rx="11" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+              <path d="M2 13C2 6.925 6.925 2 13 2H39C45.075 2 50 6.925 50 13V16H2V13Z" fill="url(#notesTop)" />
+              <line x1="10" y1="24" x2="42" y2="24" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="10" y1="32" x2="42" y2="32" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="10" y1="40" x2="32" y2="40" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- 5. Seguridad real (escudo con candado cifrado) -->
+          <div class="hero-float hero-float-5" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 52 52" fill="none">
+              <defs>
+                <linearGradient id="secTile" x1="6" y1="4" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#10B981" />
+                  <stop offset="100%" stop-color="#059669" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="48" height="48" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+              <path d="M26 9L39 14.5V25C39 33.4 33.4 40.3 26 43C18.6 40.3 13 33.4 13 25V14.5L26 9Z" fill="url(#secTile)" />
+              <rect x="21" y="24.5" width="10" height="8" rx="2" fill="#FFFFFF" />
+              <path d="M23 24.5V22A3 3 0 0 1 29 22V24.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- 6. IA real (destello MCP / Inteligencia Artificial) -->
+          <div class="hero-float hero-float-6" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 52 52" fill="none">
+              <defs>
+                <linearGradient id="aiGrad" x1="8" y1="8" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3B82F6" />
+                  <stop offset="55%" stop-color="#6366F1" />
+                  <stop offset="100%" stop-color="#A855F7" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="48" height="48" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+              <path d="M24 11C24.8 18.6 27.4 21.2 35 22C27.4 22.8 24.8 25.4 24 33C23.2 25.4 20.6 22.8 13 22C20.6 21.2 23.2 18.6 24 11Z" fill="url(#aiGrad)" />
+              <path d="M36 28C36.4 31.4 37.6 32.6 41 33C37.6 33.4 36.4 34.6 36 38C35.6 34.6 34.4 33.4 31 33C34.4 32.6 35.6 31.4 36 28Z" fill="url(#aiGrad)" />
+            </svg>
           </div>
 
           <div class="hero-glass-bezel">
@@ -474,6 +521,7 @@ const toggleFaq = (idx: number) => {
   user-select: none;
   z-index: 3;
   will-change: transform;
+  filter: drop-shadow(0 16px 26px rgba(10, 22, 68, 0.34));
 }
 
 @media (min-width: 1024px) {
@@ -482,110 +530,40 @@ const toggleFaq = (idx: number) => {
   }
 }
 
-.hero-float-folder {
-  top: -16px;
-  left: -6px;
-  filter: drop-shadow(0 16px 24px rgba(10, 22, 68, 0.34));
+.hero-float-1 {
+  top: -22px;
+  left: -10px;
   animation: lexbellFloatA 7.2s ease-in-out infinite;
 }
 
-.hero-float-pdf,
-.hero-float-doc {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  width: 52px;
-  padding: 9px 8px;
-  background: #ffffff;
-  border-radius: 10px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 18px 34px -8px rgba(10, 22, 68, 0.36);
+.hero-float-2 {
+  top: 42px;
+  left: 30px;
+  animation: lexbellFloatB 8.1s ease-in-out infinite;
 }
 
-.hero-float-pdf {
-  top: 52px;
+.hero-float-3 {
+  top: 112px;
+  left: -12px;
+  animation: lexbellFloatA 6.9s ease-in-out infinite reverse;
+}
+
+.hero-float-4 {
+  top: 184px;
   left: 28px;
-  animation: lexbellFloatB 8s ease-in-out infinite;
+  animation: lexbellFloatB 7.8s ease-in-out infinite;
 }
 
-.hero-float-doc {
-  top: 120px;
-  left: 0px;
-  animation: lexbellFloatA 6.8s ease-in-out infinite reverse;
+.hero-float-5 {
+  bottom: 72px;
+  left: -10px;
+  animation: lexbellFloatA 8.4s ease-in-out infinite;
 }
 
-.float-doc-badge {
-  display: inline-block;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  padding: 2px 5px;
-  border-radius: 4px;
-  color: #ffffff;
-  line-height: 1.1;
-}
-
-.float-doc-badge.is-pdf {
-  background: #dc2626;
-}
-
-.float-doc-badge.is-doc {
-  background: #0057d2;
-}
-
-.float-doc-line {
-  display: block;
-  height: 3.5px;
-  border-radius: 99px;
-  background: #e2e8f0;
-}
-
-.hero-float-card {
-  bottom: 24px;
-  left: 14px;
-  align-items: center;
-  gap: 11px;
-  padding: 11px 14px;
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 22px 42px -10px rgba(10, 22, 68, 0.38);
-  animation: lexbellFloatB 8.5s ease-in-out infinite;
-}
-
-.float-card-thumb {
-  width: 40px;
-  height: 40px;
-  border-radius: 9px;
-  background: #eff6ff;
-  color: #0057d2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.float-card-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  text-align: left;
-}
-
-.float-card-name {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #0f172a;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.float-card-meta {
-  font-size: 11px;
-  font-weight: 500;
-  color: #64748b;
-  line-height: 1.2;
-  white-space: nowrap;
+.hero-float-6 {
+  bottom: 2px;
+  left: 28px;
+  animation: lexbellFloatB 7.1s ease-in-out infinite reverse;
 }
 
 @keyframes lexbellFloatA {
@@ -599,10 +577,12 @@ const toggleFaq = (idx: number) => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-float-folder,
-  .hero-float-pdf,
-  .hero-float-doc,
-  .hero-float-card {
+  .hero-float-1,
+  .hero-float-2,
+  .hero-float-3,
+  .hero-float-4,
+  .hero-float-5,
+  .hero-float-6 {
     animation: none;
   }
 }
