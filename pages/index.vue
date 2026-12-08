@@ -438,13 +438,19 @@ const toggleFaq = (idx: number) => {
   font-weight: 500;
 }
 
-/* Columna Derecha: Captura de la aplicación con piezas flotantes de cristal 3D Lexbell */
+/* Columna Derecha: Captura de la aplicación con cascada asimétrica izquierda estilo Internxt */
 .hero-app-col {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .hero-app-col {
+    padding-left: 64px;
+  }
 }
 
 .hero-glass-bezel {
@@ -477,8 +483,8 @@ const toggleFaq = (idx: number) => {
 }
 
 .hero-float-folder {
-  top: -28px;
-  left: -26px;
+  top: -16px;
+  left: -6px;
   filter: drop-shadow(0 16px 24px rgba(10, 22, 68, 0.34));
   animation: lexbellFloatA 7.2s ease-in-out infinite;
 }
@@ -488,8 +494,8 @@ const toggleFaq = (idx: number) => {
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-  width: 54px;
-  padding: 10px 8px;
+  width: 52px;
+  padding: 9px 8px;
   background: #ffffff;
   border-radius: 10px;
   border: 1px solid rgba(15, 23, 42, 0.08);
@@ -497,14 +503,14 @@ const toggleFaq = (idx: number) => {
 }
 
 .hero-float-pdf {
-  top: -22px;
-  right: -18px;
+  top: 52px;
+  left: 28px;
   animation: lexbellFloatB 8s ease-in-out infinite;
 }
 
 .hero-float-doc {
-  bottom: -20px;
-  right: -14px;
+  top: 120px;
+  left: 0px;
   animation: lexbellFloatA 6.8s ease-in-out infinite reverse;
 }
 
@@ -535,8 +541,8 @@ const toggleFaq = (idx: number) => {
 }
 
 .hero-float-card {
-  bottom: -24px;
-  left: -30px;
+  bottom: 24px;
+  left: 14px;
   align-items: center;
   gap: 11px;
   padding: 11px 14px;
