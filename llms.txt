@@ -26,7 +26,7 @@
 - [Blog Jurídico y Guías Procesales](https://lex-bell.com/blog/): Artículos sobre cómputo de plazos procesales en días hábiles, secreto profesional en la nube y legaltech.
 - [Preguntas Frecuentes (FAQ)](https://lex-bell.com/faq/): Seguridad, privacidad local, copias de seguridad, requisitos técnicos y licencias.
 - [Centro de Soporte](https://lex-bell.com/soporte/): Asistencia técnica directa y guías de uso.
-- [Contacto](https://lex-bell.com/contacto/): Comunicación con el equipo técnico y comercial.
+- [Contacto](mailto:support@lex-bell.com): Comunicación directa con el equipo técnico y comercial.
 
 ### English Canonical URLs
 - [Homepage (EN)](https://lex-bell.com/en/): Private desktop legal practice management software.

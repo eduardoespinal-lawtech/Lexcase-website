@@ -13,7 +13,7 @@ useHead(() => {
     : 'Blog Jurídico: Legaltech, Privacidad y Práctica Procesal — Lexbell'
   const desc = isEn
     ? 'Practical guides and insights on court deadlines, legal confidentiality, law firm management, and modern legal tech.'
-    : 'Artículos y guías prácticas sobre computo de plazos procesales, secreto profesional, gestión de despachos y legaltech.'
+    : 'Artículos y guías prácticas sobre cómputo de plazos procesales, secreto profesional, gestión de despachos y legaltech.'
 
   return {
     title,

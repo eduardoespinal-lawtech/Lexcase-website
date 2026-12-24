@@ -33,14 +33,14 @@ useHead(() => ({
     { property: 'og:site_name', content: 'Lexbell' },
     { property: 'og:locale', content: locale.value === 'es' ? 'es_DO' : 'en_US' },
     { property: 'og:locale:alternate', content: locale.value === 'es' ? 'en_US' : 'es_DO' },
-    { property: 'og:image', content: 'https://lex-bell.com/og-image.png' },
+    { property: 'og:image', content: 'https://lex-bell.com/og-image.png?v=7' },
     { property: 'og:image:width', content: '1200' },
     { property: 'og:image:height', content: '630' },
     { property: 'og:image:type', content: 'image/png' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: defaultTitle.value },
     { name: 'twitter:description', content: t('seo.defaultDescription') },
-    { name: 'twitter:image', content: 'https://lex-bell.com/og-image.png' }
+    { name: 'twitter:image', content: 'https://lex-bell.com/og-image.png?v=7' }
   ],
   link: [
     { rel: 'canonical', href: currentUrl.value },

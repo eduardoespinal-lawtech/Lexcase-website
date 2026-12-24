@@ -88,7 +88,7 @@ useHead(() => {
   const desc = isEn
     ? 'Private desktop legal practice management software for Mac & Windows. Manage cases, court deadlines, clients, and documents 100% offline on your device.'
     : 'Software privado de gestión de expedientes para abogados en Mac y Windows. Organiza casos, clientes, plazos judiciales y documentos 100% locales en tu equipo.'
-  const heroImg = '/screenshots/showcase-tribunal.webp?v=1.1.22'
+  const heroImg = '/screenshots/hero-app-v2.png'
 
   return {
     title,
@@ -103,7 +103,7 @@ useHead(() => {
       {
         rel: 'preload',
         as: 'image',
-        type: 'image/webp',
+        type: 'image/png',
         href: heroImg,
         fetchpriority: 'high'
       }
@@ -127,11 +127,6 @@ useHead(() => {
     ]
   }
 })
-
-const openFaq = ref<number | null>(null)
-const toggleFaq = (idx: number) => {
-  openFaq.value = openFaq.value === idx ? null : idx
-}
 </script>
 
 <template>

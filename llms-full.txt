@@ -141,4 +141,4 @@ A continuación se detallan las consultas reales que los usuarios introducen en 
 - Blog: https://lex-bell.com/blog/
 - FAQ: https://lex-bell.com/faq/
 - Soporte: https://lex-bell.com/soporte/
-- Contacto: https://lex-bell.com/contacto/
+- Contacto: mailto:support@lex-bell.com
