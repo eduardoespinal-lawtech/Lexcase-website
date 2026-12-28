@@ -17,10 +17,12 @@ export const useAnalytics = () => {
           destination: storeUrl,
           value: 1
         })
-        // Direct Google Ads conversion trigger
+        // Direct Google Ads conversion trigger ("Clic descarga Lexbell")
         if (config.public.googleAdsId) {
           ;(window as any).gtag('event', 'conversion', {
-            send_to: config.public.googleAdsId,
+            send_to: `${config.public.googleAdsId}/lunACIDw_tYdEOevlvQq`,
+            value: 1.0,
+            currency: 'USD',
             event_category: 'download',
             platform: platform
           })
