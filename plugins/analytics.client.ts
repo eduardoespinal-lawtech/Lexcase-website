@@ -7,26 +7,43 @@ export default defineNuxtPlugin(() => {
   const metaPixelId = (config.public.metaPixelId || '').trim()
   const clarityId = (config.public.clarityId || '').trim()
 
-  let isInitialized = false
+  let googleTagInitialized = false
+  let optionalTrackersInitialized = false
 
-  const initAnalytics = () => {
-    if (isInitialized) return
-    isInitialized = true
+  // 1. Initialize Google Tag (GA4 + Google Ads) immediately using Google Consent Mode v2
+  //    so Google Ads can verify AW-11517925351 and record cookieless conversion pings
+  //    even before banner interaction, while upgrading to full cookies on consent.
+  const initGoogleTag = (hasConsent: boolean) => {
+    if (googleTagInitialized || (!googleTagId && !googleAdsId)) return
+    googleTagInitialized = true
 
-    // 1. Initialize Google Tag (GA4 / Google Ads)
-    if (googleTagId && !document.getElementById('google-tag-script')) {
+    const primaryTagId = googleTagId || googleAdsId
+    ;(window as any).dataLayer = (window as any).dataLayer || []
+    function gtag(..._args: any[]) {
+      ;(window as any).dataLayer.push(arguments)
+    }
+    ;(window as any).gtag = gtag
+
+    const state = hasConsent ? 'granted' : 'denied'
+    gtag('consent', 'default', {
+      ad_storage: state,
+      ad_user_data: state,
+      ad_personalization: state,
+      analytics_storage: state,
+      wait_for_update: 500
+    })
+    gtag('set', 'url_passthrough', true)
+
+    if (!document.getElementById('google-tag-script')) {
       const script = document.createElement('script')
       script.id = 'google-tag-script'
       script.async = true
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleTagId)}`
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(primaryTagId)}`
       document.head.appendChild(script)
+    }
 
-      ;(window as any).dataLayer = (window as any).dataLayer || []
-      function gtag(..._args: any[]) {
-        ;(window as any).dataLayer.push(arguments)
-      }
-      ;(window as any).gtag = gtag
-      gtag('js', new Date())
+    gtag('js', new Date())
+    if (googleTagId) {
       gtag('config', googleTagId, {
         send_page_view: false
       })
@@ -35,10 +52,26 @@ export default defineNuxtPlugin(() => {
         page_location: window.location.href,
         page_title: document.title
       })
-      if (googleAdsId) {
-        gtag('config', googleAdsId)
-      }
     }
+    if (googleAdsId) {
+      gtag('config', googleAdsId)
+    }
+  }
+
+  const initAnalytics = () => {
+    if (!googleTagInitialized) {
+      initGoogleTag(true)
+    } else if ((window as any).gtag) {
+      ;(window as any).gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted'
+      })
+    }
+
+    if (optionalTrackersInitialized) return
+    optionalTrackersInitialized = true
 
     // 2. Initialize Meta Pixel (Facebook / Instagram)
     if (metaPixelId && !document.getElementById('meta-pixel-script')) {
@@ -95,14 +128,17 @@ export default defineNuxtPlugin(() => {
   const { init, consent } = useCookieConsent()
   init()
 
-  if (consent.value?.analytics === true) {
+  const hasAnalyticsConsent = consent.value?.analytics === true
+  initGoogleTag(hasAnalyticsConsent)
+
+  if (hasAnalyticsConsent) {
     initAnalytics()
   }
 
   // Registrar vistas de página en navegación SPA de Nuxt para GA4
   const router = useRouter()
   router.afterEach((to) => {
-    if (isInitialized && googleTagId && (window as any).gtag) {
+    if (googleTagInitialized && googleTagId && (window as any).gtag) {
       nextTick(() => {
         ;(window as any).gtag('event', 'page_view', {
           page_path: to.fullPath,
